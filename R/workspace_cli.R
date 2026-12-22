@@ -33,13 +33,30 @@ agentr_workspace_paths <- function(workspace) {
 #' domain-specific content.
 #'
 #' @param workspace Workspace root directory.
-#' @param comment Optional workspace note.
-#' @param create_readme Whether to create a minimal workspace README.
+#' @param comment Optional lifecycle workspace note.
+#' @param create_readme Whether to create a lifecycle workspace README.
+#' @param mode Use `"operating"` to install only the minimal AGENTS.md template,
+#'   preserving existing instructions. The default is `"lifecycle"`.
 #'
-#' @return Named list of created workspace paths.
+#' @return Named workspace paths; operating mode returns `root` and `agents`.
 #' @export
-init_agentr_workspace <- function(workspace, comment = NULL, create_readme = TRUE) {
+init_agentr_workspace <- function(workspace, comment = NULL, create_readme = TRUE,
+                                  mode = c("lifecycle", "operating")) {
   paths <- agentr_workspace_paths(workspace)
+  if (match.arg(mode) == "operating") {
+    if (!is.null(comment)) stop("Workspace comments apply only to lifecycle mode.", call. = FALSE)
+    agents <- file.path(paths$root, "AGENTS.md")
+    if (dir.exists(agents)) stop("Expected a file at ", agents, call. = FALSE)
+    if (!file.exists(agents)) {
+      template <- system.file("templates", "operating", "AGENTS.md",
+                              package = "agentr", mustWork = TRUE)
+      if (!dir.exists(paths$root)) dir.create(paths$root, recursive = TRUE)
+      if (!file.copy(template, agents, overwrite = FALSE)) {
+        stop("Could not initialize ", agents, call. = FALSE)
+      }
+    }
+    return(invisible(list(root = paths$root, agents = agents)))
+  }
   dirs <- unlist(paths[c(
     "root", "specs", "proposal_states", "prompts", "initial_prompts",
     "revision_prompts", "implementation_prompts", "reviews", "traces",

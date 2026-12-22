@@ -6,6 +6,10 @@ interfaces, proposals, and review artifacts so a coding assistant can inspect a
 project, infer or revise specs, render review HTML, and implement code against
 approved designs.
 
+A persistent agent can also operate directly from a human assignment in a
+fresh coding-assistant session. Start with a workspace containing `AGENTS.md`
+and add durable records as needed. See the [operating guide and two-session example](https://github.com/OliverLDS/agentr/blob/main/inst/guides/operating_workspace.md).
+
 `agentr` is not a provider-specific LLM client, communication backend,
 domain-specific agent, or full execution engine. It supplies the spec shapes,
 renderers, validators, prompt contracts, and guidance that make agentic systems

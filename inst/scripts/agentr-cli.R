@@ -45,7 +45,7 @@ print_help <- function() {
     "  Rscript inst/scripts/agentr-cli.R <command> --workspace PATH [options]\n",
     "\n",
     "Commands:\n",
-    "  init --workspace PATH [--comment TEXT_OR_FILE]\n",
+    "  init --workspace PATH [--mode lifecycle|operating] [--comment TEXT_OR_FILE]\n",
     "  init-states --workspace PATH [--agent-spec PATH]\n",
     "  build-initial-prompt --workspace PATH --target TARGET --comment TEXT_OR_FILE [--out PATH]\n",
     "  apply-initial-message --workspace PATH --target TARGET --message RESPONSE_JSON [--comment TEXT_OR_FILE]\n",
@@ -69,7 +69,7 @@ print_help <- function() {
 print_command_help <- function(cmd) {
   text <- switch(
     cmd,
-    init = "init --workspace PATH [--comment TEXT_OR_FILE]\nCreate workspace directories and an optional README note.",
+    init = "init --workspace PATH [--mode lifecycle|operating] [--comment TEXT_OR_FILE]\nOperating mode installs only AGENTS.md. Comments apply to lifecycle mode.",
     "init-states" = "init-states --workspace PATH [--agent-spec PATH]\nCreate workflow, memory, knowledge, and scaffolder proposal states.",
     "build-initial-prompt" = "build-initial-prompt --workspace PATH --target TARGET --comment TEXT_OR_FILE [--out PATH]\nWrite an initial manual-LLM prompt.",
     "apply-initial-message" = "apply-initial-message --workspace PATH --target TARGET --message RESPONSE_JSON [--comment TEXT_OR_FILE]\nApply an initial constrained JSON response into proposal state.",
@@ -145,7 +145,8 @@ cmd_init <- function(args) {
   if (!is.null(comment)) {
     comment <- read_arg_text(comment)
   }
-  paths <- init_agentr_workspace(workspace, comment = comment)
+  paths <- init_agentr_workspace(workspace, comment = comment,
+                                 mode = command_option(args, "mode", default = "lifecycle"))
   paths$root
 }
 

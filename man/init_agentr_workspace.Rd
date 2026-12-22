@@ -4,17 +4,21 @@
 \alias{init_agentr_workspace}
 \title{Initialize a generic \code{agentr} lifecycle workspace}
 \usage{
-init_agentr_workspace(workspace, comment = NULL, create_readme = TRUE)
+init_agentr_workspace(workspace, comment = NULL, create_readme = TRUE,
+  mode = c("lifecycle", "operating"))
 }
 \arguments{
 \item{workspace}{Workspace root directory.}
 
-\item{comment}{Optional workspace note.}
+\item{comment}{Optional lifecycle workspace note.}
 
-\item{create_readme}{Whether to create a minimal workspace README.}
+\item{create_readme}{Whether to create a lifecycle workspace README.}
+
+\item{mode}{Use \code{"operating"} to install only the minimal AGENTS.md template,
+preserving existing instructions. The default is \code{"lifecycle"}.}
 }
 \value{
-Named list of created workspace paths.
+Named workspace paths; operating mode returns \code{root} and \code{agents}.
 }
 \description{
 Creates workspace-scoped directories for specs, proposal states, prompts,

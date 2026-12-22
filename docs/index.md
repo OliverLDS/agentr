@@ -9,6 +9,7 @@ is not a runtime execution engine.
 
 ## Start Here
 
+- [Operating a persistent workspace](../inst/guides/operating_workspace.md)
 - [Architecture](agent_architecture.md)
 - [Workflow Spec](workflow_spec.md)
 - [MemorySpec](memory_spec.md)

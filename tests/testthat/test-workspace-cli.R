@@ -1,3 +1,16 @@
+test_that("operating mode starts minimal and preserves existing instructions", {
+  workspace <- tempfile()
+  on.exit(unlink(workspace, recursive = TRUE), add = TRUE)
+  paths <- init_agentr_workspace(workspace, mode = "operating")
+  expect_identical(list.files(workspace), "AGENTS.md")
+  expect_true(any(grepl("memory/", readLines(paths$agents), fixed = TRUE)))
+  writeLines("Custom instructions", paths$agents)
+  writeLines("Existing project", file.path(workspace, "README.md"))
+  init_agentr_workspace(workspace, mode = "operating")
+  expect_identical(readLines(paths$agents), "Custom instructions")
+  expect_identical(readLines(file.path(workspace, "README.md")), "Existing project")
+})
+
 test_that("agentr workspace initializes generic lifecycle directories", {
   workspace <- tempfile("agentr_workspace_")
   on.exit(unlink(workspace, recursive = TRUE), add = TRUE)
