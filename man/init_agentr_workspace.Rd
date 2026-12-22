@@ -4,8 +4,12 @@
 \alias{init_agentr_workspace}
 \title{Initialize an operating or lifecycle workspace}
 \usage{
-init_agentr_workspace(workspace, comment = NULL, create_readme = TRUE,
-  mode = c("lifecycle", "operating"))
+init_agentr_workspace(
+  workspace,
+  comment = NULL,
+  create_readme = TRUE,
+  mode = c("lifecycle", "operating")
+)
 }
 \arguments{
 \item{workspace}{Workspace root directory.}

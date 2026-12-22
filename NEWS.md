@@ -1,6 +1,8 @@
 # agentr news
 
-## Development version
+## agentr 0.2.8.5
+
+Released: 2026-12-22
 
 - `init_agentr_workspace()` and the CLI `init` command now support an
   opt-in `operating` mode that creates a minimal `AGENTS.md` and preserves
