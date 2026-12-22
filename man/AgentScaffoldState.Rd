@@ -4,11 +4,6 @@
 \alias{AgentScaffoldState}
 \title{AgentScaffoldState}
 \description{
-AgentScaffoldState
-
-AgentScaffoldState
-}
-\details{
 Top-level state container for approved agent designs and nested workflow state.
 }
 \section{Methods}{
@@ -23,137 +18,148 @@ Top-level state container for approved agent designs and nested workflow state.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{approved_agent_spec}}{Current approved \code{AgentSpec} or \code{NULL}.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{approved_agent_spec}}{Current approved \code{AgentSpec} or \code{NULL}.}
 
-\item{\code{proposal_state}}{Free-form proposal lifecycle state list.}
+    \item{\code{proposal_state}}{Free-form proposal lifecycle state list.}
 
-\item{\code{workflow_state}}{A \code{WorkflowProposalState} object.}
+    \item{\code{workflow_state}}{A \code{WorkflowProposalState} object.}
 
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{metadata}}{Free-form metadata list.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-AgentScaffoldState-new}{\code{AgentScaffoldState$new()}}
-\item \href{#method-AgentScaffoldState-validate}{\code{AgentScaffoldState$validate()}}
-\item \href{#method-AgentScaffoldState-set_approved_agent_spec}{\code{AgentScaffoldState$set_approved_agent_spec()}}
-\item \href{#method-AgentScaffoldState-approved_workflow}{\code{AgentScaffoldState$approved_workflow()}}
-\item \href{#method-AgentScaffoldState-as_list}{\code{AgentScaffoldState$as_list()}}
-\item \href{#method-AgentScaffoldState-print}{\code{AgentScaffoldState$print()}}
-\item \href{#method-AgentScaffoldState-clone}{\code{AgentScaffoldState$clone()}}
-}
+  \itemize{
+    \item \href{#method-AgentScaffoldState-initialize}{\code{AgentScaffoldState$new()}}
+    \item \href{#method-AgentScaffoldState-validate}{\code{AgentScaffoldState$validate()}}
+    \item \href{#method-AgentScaffoldState-set_approved_agent_spec}{\code{AgentScaffoldState$set_approved_agent_spec()}}
+    \item \href{#method-AgentScaffoldState-approved_workflow}{\code{AgentScaffoldState$approved_workflow()}}
+    \item \href{#method-AgentScaffoldState-as_list}{\code{AgentScaffoldState$as_list()}}
+    \item \href{#method-AgentScaffoldState-print}{\code{AgentScaffoldState$print()}}
+    \item \href{#method-AgentScaffoldState-clone}{\code{AgentScaffoldState$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AgentScaffoldState-new"></a>}}
-\if{latex}{\out{\hypertarget{method-AgentScaffoldState-new}{}}}
-\subsection{Method \code{new()}}{
-Create an agent scaffold state container.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentScaffoldState$new(
+\if{html}{\out{<a id="method-AgentScaffoldState-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-AgentScaffoldState-initialize}{}}}
+\subsection{\code{AgentScaffoldState$new()}}{
+  Create an agent scaffold state container.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentScaffoldState$new(
   approved_agent_spec = NULL,
   proposal_state = list(status = "draft", proposals = list()),
   workflow_state = WorkflowProposalState$new(),
   metadata = list()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{approved_agent_spec}}{Current approved \code{AgentSpec} or \code{NULL}.}
+      \item{\code{proposal_state}}{Free-form proposal lifecycle state list.}
+      \item{\code{workflow_state}}{A \code{WorkflowProposalState} object.}
+      \item{\code{metadata}}{Free-form metadata list.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{approved_agent_spec}}{Current approved \code{AgentSpec} or \code{NULL}.}
-
-\item{\code{proposal_state}}{Free-form proposal lifecycle state list.}
-
-\item{\code{workflow_state}}{A \code{WorkflowProposalState} object.}
-
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentScaffoldState-validate"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentScaffoldState-validate}{}}}
-\subsection{Method \code{validate()}}{
-Validate the state object.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentScaffoldState$validate()}\if{html}{\out{</div>}}
+\subsection{\code{AgentScaffoldState$validate()}}{
+  Validate the state object.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentScaffoldState$validate()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentScaffoldState-set_approved_agent_spec"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentScaffoldState-set_approved_agent_spec}{}}}
-\subsection{Method \code{set_approved_agent_spec()}}{
-Store an approved \code{AgentSpec}.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentScaffoldState$set_approved_agent_spec(spec)}\if{html}{\out{</div>}}
+\subsection{\code{AgentScaffoldState$set_approved_agent_spec()}}{
+  Store an approved \code{AgentSpec}.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentScaffoldState$set_approved_agent_spec(spec)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{spec}}{Agent spec used by \verb{$set_approved_agent_spec()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{spec}}{Agent spec used by \verb{$set_approved_agent_spec()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentScaffoldState-approved_workflow"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentScaffoldState-approved_workflow}{}}}
-\subsection{Method \code{approved_workflow()}}{
-Return the approved workflow.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentScaffoldState$approved_workflow()}\if{html}{\out{</div>}}
+\subsection{\code{AgentScaffoldState$approved_workflow()}}{
+  Return the approved workflow.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentScaffoldState$approved_workflow()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentScaffoldState-as_list"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentScaffoldState-as_list}{}}}
-\subsection{Method \code{as_list()}}{
-Return a serializable representation.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentScaffoldState$as_list()}\if{html}{\out{</div>}}
+\subsection{\code{AgentScaffoldState$as_list()}}{
+  Return a serializable representation.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentScaffoldState$as_list()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentScaffoldState-print"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentScaffoldState-print}{}}}
-\subsection{Method \code{print()}}{
-Print a compact state summary.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentScaffoldState$print(...)}\if{html}{\out{</div>}}
+\subsection{\code{AgentScaffoldState$print()}}{
+  Print a compact state summary.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentScaffoldState$print(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Unused print arguments.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Unused print arguments.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentScaffoldState-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentScaffoldState-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentScaffoldState$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{AgentScaffoldState$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentScaffoldState$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

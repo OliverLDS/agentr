@@ -152,7 +152,7 @@
 | Function | Purpose |
 | --- | --- |
 | `agentr_workspace_paths()` | Return standard workspace paths for lifecycle artifacts |
-| `init_agentr_workspace()` | Create generic workspace directories for specs, states, prompts, reviews, traces, and responses |
+| `init_agentr_workspace()` | Initialize lifecycle directories (default) or install a minimal AGENTS.md in operating mode |
 | `init_agentr_proposal_states()` | Initialize workflow, memory, knowledge, and scaffolder proposal-state artifacts |
 | `build_initial_spec_prompt()` | Write an initial manual-LLM prompt for workflow, agent, memory, or knowledge design |
 | `build_revision_prompt()` | Write a revision prompt from current workspace state plus human feedback |

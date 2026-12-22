@@ -2,7 +2,7 @@
 % Please edit documentation in R/workspace_cli.R
 \name{init_agentr_workspace}
 \alias{init_agentr_workspace}
-\title{Initialize a generic \code{agentr} lifecycle workspace}
+\title{Initialize an operating or lifecycle workspace}
 \usage{
 init_agentr_workspace(workspace, comment = NULL, create_readme = TRUE,
   mode = c("lifecycle", "operating"))
@@ -21,7 +21,6 @@ preserving existing instructions. The default is \code{"lifecycle"}.}
 Named workspace paths; operating mode returns \code{root} and \code{agents}.
 }
 \description{
-Creates workspace-scoped directories for specs, proposal states, prompts,
-reviews, traces, responses, and handoff prompts. It does not seed
-domain-specific content.
+Lifecycle mode creates directories for design and review artifacts.
+Operating mode installs a minimal AGENTS.md for coding-assistant sessions.
 }

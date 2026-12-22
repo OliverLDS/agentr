@@ -4,11 +4,6 @@
 \alias{AgentCore}
 \title{AgentCore}
 \description{
-AgentCore
-
-AgentCore
-}
-\details{
 Minimal agent container for the \code{agentr} cognitive core.
 An \code{AgentCore} combines cognitive and affective state layers and can
 optionally own a \code{\link{Scaffolder}} instance for human-in-the-loop workflow
@@ -24,105 +19,109 @@ elicitation.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{id}}{Agent identifier.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{id}}{Agent identifier.}
 
-\item{\code{name}}{Human-readable agent name.}
+    \item{\code{name}}{Human-readable agent name.}
 
-\item{\code{cognition}}{A \code{\link{CognitiveState}} instance.}
+    \item{\code{cognition}}{A \code{\link{CognitiveState}} instance.}
 
-\item{\code{affect}}{An \code{\link{AffectiveState}} instance.}
+    \item{\code{affect}}{An \code{\link{AffectiveState}} instance.}
 
-\item{\code{scaffolder}}{Optional \code{\link{Scaffolder}} instance.}
+    \item{\code{scaffolder}}{Optional \code{\link{Scaffolder}} instance.}
 
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{metadata}}{Free-form metadata list.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-AgentCore-new}{\code{AgentCore$new()}}
-\item \href{#method-AgentCore-attach_scaffolder}{\code{AgentCore$attach_scaffolder()}}
-\item \href{#method-AgentCore-snapshot}{\code{AgentCore$snapshot()}}
-\item \href{#method-AgentCore-clone}{\code{AgentCore$clone()}}
-}
+  \itemize{
+    \item \href{#method-AgentCore-initialize}{\code{AgentCore$new()}}
+    \item \href{#method-AgentCore-attach_scaffolder}{\code{AgentCore$attach_scaffolder()}}
+    \item \href{#method-AgentCore-snapshot}{\code{AgentCore$snapshot()}}
+    \item \href{#method-AgentCore-clone}{\code{AgentCore$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AgentCore-new"></a>}}
-\if{latex}{\out{\hypertarget{method-AgentCore-new}{}}}
-\subsection{Method \code{new()}}{
-Create an \code{AgentCore} with cognition, affect, and free-form metadata.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentCore$new(
+\if{html}{\out{<a id="method-AgentCore-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-AgentCore-initialize}{}}}
+\subsection{\code{AgentCore$new()}}{
+  Create an \code{AgentCore} with cognition, affect, and free-form metadata.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentCore$new(
   id = "agentr-core",
   name = "agentr",
   cognition = CognitiveState$new(),
   affect = AffectiveState$new(),
   metadata = list()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{id}}{Agent identifier used by \verb{$initialize()}.}
+      \item{\code{name}}{Human-readable agent name used by \verb{$initialize()}.}
+      \item{\code{cognition}}{A \code{\link{CognitiveState}} instance used by \verb{$initialize()}.}
+      \item{\code{affect}}{An \code{\link{AffectiveState}} instance used by \verb{$initialize()}.}
+      \item{\code{metadata}}{Free-form metadata list used by \verb{$initialize()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{id}}{Agent identifier used by \verb{$initialize()}.}
-
-\item{\code{name}}{Human-readable agent name used by \verb{$initialize()}.}
-
-\item{\code{cognition}}{A \code{\link{CognitiveState}} instance used by \verb{$initialize()}.}
-
-\item{\code{affect}}{An \code{\link{AffectiveState}} instance used by \verb{$initialize()}.}
-
-\item{\code{metadata}}{Free-form metadata list used by \verb{$initialize()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentCore-attach_scaffolder"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentCore-attach_scaffolder}{}}}
-\subsection{Method \code{attach_scaffolder()}}{
-Attach an existing scaffolder or create a new one owned by this agent.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentCore$attach_scaffolder(scaffolder = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{AgentCore$attach_scaffolder()}}{
+  Attach an existing scaffolder or create a new one owned by this agent.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentCore$attach_scaffolder(scaffolder = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{scaffolder}}{Optional \code{\link{Scaffolder}} instance used by
+\verb{$attach_scaffolder()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{scaffolder}}{Optional \code{\link{Scaffolder}} instance used by
-\verb{$attach_scaffolder()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentCore-snapshot"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentCore-snapshot}{}}}
-\subsection{Method \code{snapshot()}}{
-Return a serializable snapshot of the agent core state.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentCore$snapshot()}\if{html}{\out{</div>}}
+\subsection{\code{AgentCore$snapshot()}}{
+  Return a serializable snapshot of the agent core state.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentCore$snapshot()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentCore-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentCore-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentCore$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{AgentCore$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentCore$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

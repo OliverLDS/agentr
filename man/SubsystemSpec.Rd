@@ -4,11 +4,6 @@
 \alias{SubsystemSpec}
 \title{SubsystemSpec}
 \description{
-SubsystemSpec
-
-SubsystemSpec
-}
-\details{
 Sparse diagnostic inventory of the selected agent subsystems.
 }
 \section{Methods}{
@@ -25,162 +20,175 @@ Sparse diagnostic inventory of the selected agent subsystems.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{rwm}}{An \code{RWMConfig} object or \code{NULL}.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{rwm}}{An \code{RWMConfig} object or \code{NULL}.}
 
-\item{\code{pg}}{A \code{PGConfig} object or \code{NULL}.}
+    \item{\code{pg}}{A \code{PGConfig} object or \code{NULL}.}
 
-\item{\code{ae}}{An \code{AEConfig} object or \code{NULL}.}
+    \item{\code{ae}}{An \code{AEConfig} object or \code{NULL}.}
 
-\item{\code{iac}}{An \code{IACConfig} object or \code{NULL}.}
+    \item{\code{iac}}{An \code{IACConfig} object or \code{NULL}.}
 
-\item{\code{la}}{A \code{LAConfig} object or \code{NULL}.}
+    \item{\code{la}}{A \code{LAConfig} object or \code{NULL}.}
 
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{metadata}}{Free-form metadata list.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-SubsystemSpec-new}{\code{SubsystemSpec$new()}}
-\item \href{#method-SubsystemSpec-validate}{\code{SubsystemSpec$validate()}}
-\item \href{#method-SubsystemSpec-selected_subsystems}{\code{SubsystemSpec$selected_subsystems()}}
-\item \href{#method-SubsystemSpec-persistence_requirements}{\code{SubsystemSpec$persistence_requirements()}}
-\item \href{#method-SubsystemSpec-communication_requirements}{\code{SubsystemSpec$communication_requirements()}}
-\item \href{#method-SubsystemSpec-summary}{\code{SubsystemSpec$summary()}}
-\item \href{#method-SubsystemSpec-as_list}{\code{SubsystemSpec$as_list()}}
-\item \href{#method-SubsystemSpec-print}{\code{SubsystemSpec$print()}}
-\item \href{#method-SubsystemSpec-clone}{\code{SubsystemSpec$clone()}}
-}
+  \itemize{
+    \item \href{#method-SubsystemSpec-initialize}{\code{SubsystemSpec$new()}}
+    \item \href{#method-SubsystemSpec-validate}{\code{SubsystemSpec$validate()}}
+    \item \href{#method-SubsystemSpec-selected_subsystems}{\code{SubsystemSpec$selected_subsystems()}}
+    \item \href{#method-SubsystemSpec-persistence_requirements}{\code{SubsystemSpec$persistence_requirements()}}
+    \item \href{#method-SubsystemSpec-communication_requirements}{\code{SubsystemSpec$communication_requirements()}}
+    \item \href{#method-SubsystemSpec-summary}{\code{SubsystemSpec$summary()}}
+    \item \href{#method-SubsystemSpec-as_list}{\code{SubsystemSpec$as_list()}}
+    \item \href{#method-SubsystemSpec-print}{\code{SubsystemSpec$print()}}
+    \item \href{#method-SubsystemSpec-clone}{\code{SubsystemSpec$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-SubsystemSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-SubsystemSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Create an optional subsystem diagnostic inventory.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SubsystemSpec$new(
+\if{html}{\out{<a id="method-SubsystemSpec-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-SubsystemSpec-initialize}{}}}
+\subsection{\code{SubsystemSpec$new()}}{
+  Create an optional subsystem diagnostic inventory.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SubsystemSpec$new(
   rwm = NULL,
   pg = NULL,
   ae = NULL,
   iac = NULL,
   la = NULL,
   metadata = list()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{rwm}}{An \code{RWMConfig} object or list payload.}
+      \item{\code{pg}}{A \code{PGConfig} object or list payload.}
+      \item{\code{ae}}{An \code{AEConfig} object or list payload.}
+      \item{\code{iac}}{An \code{IACConfig} object or list payload.}
+      \item{\code{la}}{A \code{LAConfig} object or list payload.}
+      \item{\code{metadata}}{Free-form metadata list.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{rwm}}{An \code{RWMConfig} object or list payload.}
-
-\item{\code{pg}}{A \code{PGConfig} object or list payload.}
-
-\item{\code{ae}}{An \code{AEConfig} object or list payload.}
-
-\item{\code{iac}}{An \code{IACConfig} object or list payload.}
-
-\item{\code{la}}{A \code{LAConfig} object or list payload.}
-
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SubsystemSpec-validate"></a>}}
 \if{latex}{\out{\hypertarget{method-SubsystemSpec-validate}{}}}
-\subsection{Method \code{validate()}}{
-Validate the subsystem diagnostic labels.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SubsystemSpec$validate()}\if{html}{\out{</div>}}
+\subsection{\code{SubsystemSpec$validate()}}{
+  Validate the subsystem diagnostic labels.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SubsystemSpec$validate()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SubsystemSpec-selected_subsystems"></a>}}
 \if{latex}{\out{\hypertarget{method-SubsystemSpec-selected_subsystems}{}}}
-\subsection{Method \code{selected_subsystems()}}{
-Return the selected subsystem names.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SubsystemSpec$selected_subsystems()}\if{html}{\out{</div>}}
+\subsection{\code{SubsystemSpec$selected_subsystems()}}{
+  Return the selected subsystem names.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SubsystemSpec$selected_subsystems()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SubsystemSpec-persistence_requirements"></a>}}
 \if{latex}{\out{\hypertarget{method-SubsystemSpec-persistence_requirements}{}}}
-\subsection{Method \code{persistence_requirements()}}{
-Return persistence requirements for selected subsystems.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SubsystemSpec$persistence_requirements()}\if{html}{\out{</div>}}
+\subsection{\code{SubsystemSpec$persistence_requirements()}}{
+  Return persistence requirements for selected subsystems.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SubsystemSpec$persistence_requirements()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SubsystemSpec-communication_requirements"></a>}}
 \if{latex}{\out{\hypertarget{method-SubsystemSpec-communication_requirements}{}}}
-\subsection{Method \code{communication_requirements()}}{
-Return communication requirements for selected subsystems.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SubsystemSpec$communication_requirements()}\if{html}{\out{</div>}}
+\subsection{\code{SubsystemSpec$communication_requirements()}}{
+  Return communication requirements for selected subsystems.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SubsystemSpec$communication_requirements()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SubsystemSpec-summary"></a>}}
 \if{latex}{\out{\hypertarget{method-SubsystemSpec-summary}{}}}
-\subsection{Method \code{summary()}}{
-Return a one-row summary table.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SubsystemSpec$summary()}\if{html}{\out{</div>}}
+\subsection{\code{SubsystemSpec$summary()}}{
+  Return a one-row summary table.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SubsystemSpec$summary()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SubsystemSpec-as_list"></a>}}
 \if{latex}{\out{\hypertarget{method-SubsystemSpec-as_list}{}}}
-\subsection{Method \code{as_list()}}{
-Return a serializable representation.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SubsystemSpec$as_list()}\if{html}{\out{</div>}}
+\subsection{\code{SubsystemSpec$as_list()}}{
+  Return a serializable representation.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SubsystemSpec$as_list()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SubsystemSpec-print"></a>}}
 \if{latex}{\out{\hypertarget{method-SubsystemSpec-print}{}}}
-\subsection{Method \code{print()}}{
-Print a compact subsystem summary.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SubsystemSpec$print(...)}\if{html}{\out{</div>}}
+\subsection{\code{SubsystemSpec$print()}}{
+  Print a compact subsystem summary.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SubsystemSpec$print(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Unused print arguments.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Unused print arguments.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-SubsystemSpec-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-SubsystemSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{SubsystemSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{SubsystemSpec$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{SubsystemSpec$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

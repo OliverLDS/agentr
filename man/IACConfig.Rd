@@ -4,11 +4,6 @@
 \alias{IACConfig}
 \title{IACConfig}
 \description{
-IACConfig
-
-IACConfig
-}
-\details{
 Configuration for Inter-Agent Communication.
 }
 \section{Methods}{
@@ -21,108 +16,115 @@ Configuration for Inter-Agent Communication.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{enabled}}{Whether the subsystem is enabled.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{enabled}}{Whether the subsystem is enabled.}
 
-\item{\code{channels}}{Character vector of communication channels.}
+    \item{\code{channels}}{Character vector of communication channels.}
 
-\item{\code{structured_io}}{Whether strongly structured I/O is required.}
+    \item{\code{structured_io}}{Whether strongly structured I/O is required.}
 
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{metadata}}{Free-form metadata list.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-IACConfig-new}{\code{IACConfig$new()}}
-\item \href{#method-IACConfig-validate}{\code{IACConfig$validate()}}
-\item \href{#method-IACConfig-as_list}{\code{IACConfig$as_list()}}
-\item \href{#method-IACConfig-print}{\code{IACConfig$print()}}
-\item \href{#method-IACConfig-clone}{\code{IACConfig$clone()}}
-}
+  \itemize{
+    \item \href{#method-IACConfig-initialize}{\code{IACConfig$new()}}
+    \item \href{#method-IACConfig-validate}{\code{IACConfig$validate()}}
+    \item \href{#method-IACConfig-as_list}{\code{IACConfig$as_list()}}
+    \item \href{#method-IACConfig-print}{\code{IACConfig$print()}}
+    \item \href{#method-IACConfig-clone}{\code{IACConfig$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-IACConfig-new"></a>}}
-\if{latex}{\out{\hypertarget{method-IACConfig-new}{}}}
-\subsection{Method \code{new()}}{
-Create an Inter-Agent Communication config.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IACConfig$new(
+\if{html}{\out{<a id="method-IACConfig-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-IACConfig-initialize}{}}}
+\subsection{\code{IACConfig$new()}}{
+  Create an Inter-Agent Communication config.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{IACConfig$new(
   enabled = TRUE,
   channels = character(),
   structured_io = TRUE,
   metadata = list()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{enabled}}{Whether the subsystem is enabled.}
+      \item{\code{channels}}{Character vector of communication channels.}
+      \item{\code{structured_io}}{Whether strongly structured I/O is required.}
+      \item{\code{metadata}}{Free-form metadata list.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{enabled}}{Whether the subsystem is enabled.}
-
-\item{\code{channels}}{Character vector of communication channels.}
-
-\item{\code{structured_io}}{Whether strongly structured I/O is required.}
-
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-IACConfig-validate"></a>}}
 \if{latex}{\out{\hypertarget{method-IACConfig-validate}{}}}
-\subsection{Method \code{validate()}}{
-Validate the config.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IACConfig$validate()}\if{html}{\out{</div>}}
+\subsection{\code{IACConfig$validate()}}{
+  Validate the config.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{IACConfig$validate()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-IACConfig-as_list"></a>}}
 \if{latex}{\out{\hypertarget{method-IACConfig-as_list}{}}}
-\subsection{Method \code{as_list()}}{
-Return a serializable representation.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IACConfig$as_list()}\if{html}{\out{</div>}}
+\subsection{\code{IACConfig$as_list()}}{
+  Return a serializable representation.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{IACConfig$as_list()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-IACConfig-print"></a>}}
 \if{latex}{\out{\hypertarget{method-IACConfig-print}{}}}
-\subsection{Method \code{print()}}{
-Print a compact config summary.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IACConfig$print(...)}\if{html}{\out{</div>}}
+\subsection{\code{IACConfig$print()}}{
+  Print a compact config summary.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{IACConfig$print(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Unused print arguments.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Unused print arguments.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-IACConfig-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-IACConfig-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IACConfig$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{IACConfig$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{IACConfig$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

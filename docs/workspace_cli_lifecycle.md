@@ -18,7 +18,13 @@ This is still scaffolding. The CLI does not execute the approved agent, call too
 
 ## Workspace Layout
 
-`init_agentr_workspace()` creates:
+For daily assignments across fresh coding-assistant sessions, use
+`init_agentr_workspace(workspace, mode = "operating")` or CLI
+`init --workspace PATH --mode operating`. This installs a minimal
+`AGENTS.md` and preserves existing instructions. See the
+[operating guide](../inst/guides/operating_workspace.md).
+
+The default lifecycle mode creates the following directories.
 
 | Directory | Purpose |
 | --- | --- |

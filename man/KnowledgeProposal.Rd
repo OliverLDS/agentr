@@ -4,53 +4,49 @@
 \alias{KnowledgeProposal}
 \title{KnowledgeProposal}
 \description{
-KnowledgeProposal
-
-KnowledgeProposal
-}
-\details{
 Proposal object for one candidate knowledge item.
 }
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{id}}{Proposal identifier.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{id}}{Proposal identifier.}
 
-\item{\code{item}}{Proposed knowledge item.}
+    \item{\code{item}}{Proposed knowledge item.}
 
-\item{\code{status}}{Proposal status.}
+    \item{\code{status}}{Proposal status.}
 
-\item{\code{notes}}{Optional notes.}
+    \item{\code{notes}}{Optional notes.}
 
-\item{\code{conflict_report}}{Optional conflict report.}
+    \item{\code{conflict_report}}{Optional conflict report.}
 
-\item{\code{history}}{Lifecycle history.}
+    \item{\code{history}}{Lifecycle history.}
 
-\item{\code{metadata}}{Free-form metadata.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{metadata}}{Free-form metadata.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-KnowledgeProposal-new}{\code{KnowledgeProposal$new()}}
-\item \href{#method-KnowledgeProposal-validate}{\code{KnowledgeProposal$validate()}}
-\item \href{#method-KnowledgeProposal-discuss}{\code{KnowledgeProposal$discuss()}}
-\item \href{#method-KnowledgeProposal-transition}{\code{KnowledgeProposal$transition()}}
-\item \href{#method-KnowledgeProposal-approve}{\code{KnowledgeProposal$approve()}}
-\item \href{#method-KnowledgeProposal-reject}{\code{KnowledgeProposal$reject()}}
-\item \href{#method-KnowledgeProposal-to_list}{\code{KnowledgeProposal$to_list()}}
-\item \href{#method-KnowledgeProposal-print}{\code{KnowledgeProposal$print()}}
-\item \href{#method-KnowledgeProposal-clone}{\code{KnowledgeProposal$clone()}}
-}
+  \itemize{
+    \item \href{#method-KnowledgeProposal-initialize}{\code{KnowledgeProposal$new()}}
+    \item \href{#method-KnowledgeProposal-validate}{\code{KnowledgeProposal$validate()}}
+    \item \href{#method-KnowledgeProposal-discuss}{\code{KnowledgeProposal$discuss()}}
+    \item \href{#method-KnowledgeProposal-transition}{\code{KnowledgeProposal$transition()}}
+    \item \href{#method-KnowledgeProposal-approve}{\code{KnowledgeProposal$approve()}}
+    \item \href{#method-KnowledgeProposal-reject}{\code{KnowledgeProposal$reject()}}
+    \item \href{#method-KnowledgeProposal-to_list}{\code{KnowledgeProposal$to_list()}}
+    \item \href{#method-KnowledgeProposal-print}{\code{KnowledgeProposal$print()}}
+    \item \href{#method-KnowledgeProposal-clone}{\code{KnowledgeProposal$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-KnowledgeProposal-new"></a>}}
-\if{latex}{\out{\hypertarget{method-KnowledgeProposal-new}{}}}
-\subsection{Method \code{new()}}{
-Create a knowledge proposal.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeProposal$new(
+\if{html}{\out{<a id="method-KnowledgeProposal-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-KnowledgeProposal-initialize}{}}}
+\subsection{\code{KnowledgeProposal$new()}}{
+  Create a knowledge proposal.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeProposal$new(
   item,
   id = if (is.list(item) && !is.null(item$id)) paste0("knowledge_proposal_",
     as.character(item$id)[1]) else "knowledge_proposal_1",
@@ -65,100 +61,130 @@ Create a knowledge proposal.
   rejected_at = as.POSIXct(NA),
   superseded_by = NA_character_,
   supersedes = NA_character_
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{item}}{Proposed knowledge item.}
+      \item{\code{id}}{Proposal identifier.}
+      \item{\code{status}}{Proposal status.}
+      \item{\code{notes}}{Optional notes.}
+      \item{\code{conflict_report}}{Optional conflict report.}
+      \item{\code{history}}{Lifecycle history.}
+      \item{\code{metadata}}{Free-form metadata.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeProposal-validate"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeProposal-validate}{}}}
-\subsection{Method \code{validate()}}{
-Validate the proposal.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeProposal$validate()}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeProposal$validate()}}{
+  Validate the proposal.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeProposal$validate()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeProposal-discuss"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeProposal-discuss}{}}}
-\subsection{Method \code{discuss()}}{
-Append a discussion note.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeProposal$discuss(
+\subsection{\code{KnowledgeProposal$discuss()}}{
+  Append a discussion note.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeProposal$discuss(
   note,
   source = "human",
   confidence = NA_character_,
   timestamp = Sys.time()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeProposal-transition"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeProposal-transition}{}}}
-\subsection{Method \code{transition()}}{
-Apply a status transition.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeProposal$transition(status, note = NULL, timestamp = Sys.time())}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeProposal$transition()}}{
+  Apply a status transition.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeProposal$transition(status, note = NULL, timestamp = Sys.time())}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeProposal-approve"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeProposal-approve}{}}}
-\subsection{Method \code{approve()}}{
-Approve the proposal.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeProposal$approve(note = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeProposal$approve()}}{
+  Approve the proposal.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeProposal$approve(note = NULL)}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeProposal-reject"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeProposal-reject}{}}}
-\subsection{Method \code{reject()}}{
-Reject the proposal.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeProposal$reject(note = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeProposal$reject()}}{
+  Reject the proposal.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeProposal$reject(note = NULL)}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeProposal-to_list"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeProposal-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Return a serializable representation.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeProposal$to_list()}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeProposal$to_list()}}{
+  Return a serializable representation.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeProposal$to_list()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeProposal-print"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeProposal-print}{}}}
-\subsection{Method \code{print()}}{
-Print a compact summary.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeProposal$print(...)}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeProposal$print()}}{
+  Print a compact summary.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeProposal$print(...)}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeProposal-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeProposal-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeProposal$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeProposal$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeProposal$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

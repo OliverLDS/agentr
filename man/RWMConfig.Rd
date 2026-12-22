@@ -4,11 +4,6 @@
 \alias{RWMConfig}
 \title{RWMConfig}
 \description{
-RWMConfig
-
-RWMConfig
-}
-\details{
 Configuration for the Reasoning & World Model subsystem.
 }
 \section{Methods}{
@@ -22,124 +17,132 @@ Configuration for the Reasoning & World Model subsystem.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{cognitive}}{A \code{CognitiveConfig} object or \code{NULL}.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{cognitive}}{A \code{CognitiveConfig} object or \code{NULL}.}
 
-\item{\code{affective}}{An \code{AffectiveConfig} object or \code{NULL}.}
+    \item{\code{affective}}{An \code{AffectiveConfig} object or \code{NULL}.}
 
-\item{\code{persistence}}{Persistence mode for the overall subsystem.}
+    \item{\code{persistence}}{Persistence mode for the overall subsystem.}
 
-\item{\code{summary}}{Optional one-line summary.}
+    \item{\code{summary}}{Optional one-line summary.}
 
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{metadata}}{Free-form metadata list.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-RWMConfig-new}{\code{RWMConfig$new()}}
-\item \href{#method-RWMConfig-validate}{\code{RWMConfig$validate()}}
-\item \href{#method-RWMConfig-selected_layers}{\code{RWMConfig$selected_layers()}}
-\item \href{#method-RWMConfig-as_list}{\code{RWMConfig$as_list()}}
-\item \href{#method-RWMConfig-print}{\code{RWMConfig$print()}}
-\item \href{#method-RWMConfig-clone}{\code{RWMConfig$clone()}}
-}
+  \itemize{
+    \item \href{#method-RWMConfig-initialize}{\code{RWMConfig$new()}}
+    \item \href{#method-RWMConfig-validate}{\code{RWMConfig$validate()}}
+    \item \href{#method-RWMConfig-selected_layers}{\code{RWMConfig$selected_layers()}}
+    \item \href{#method-RWMConfig-as_list}{\code{RWMConfig$as_list()}}
+    \item \href{#method-RWMConfig-print}{\code{RWMConfig$print()}}
+    \item \href{#method-RWMConfig-clone}{\code{RWMConfig$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-RWMConfig-new"></a>}}
-\if{latex}{\out{\hypertarget{method-RWMConfig-new}{}}}
-\subsection{Method \code{new()}}{
-Create an \code{RWM} config.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{RWMConfig$new(
+\if{html}{\out{<a id="method-RWMConfig-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-RWMConfig-initialize}{}}}
+\subsection{\code{RWMConfig$new()}}{
+  Create an \code{RWM} config.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{RWMConfig$new(
   cognitive = CognitiveConfig$new(),
   affective = NULL,
   persistence = "session",
   summary = NULL,
   metadata = list()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{cognitive}}{A \code{CognitiveConfig} object or list payload.}
+      \item{\code{affective}}{An \code{AffectiveConfig} object or list payload.}
+      \item{\code{persistence}}{Persistence mode for the overall subsystem.}
+      \item{\code{summary}}{Optional one-line summary.}
+      \item{\code{metadata}}{Free-form metadata list.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{cognitive}}{A \code{CognitiveConfig} object or list payload.}
-
-\item{\code{affective}}{An \code{AffectiveConfig} object or list payload.}
-
-\item{\code{persistence}}{Persistence mode for the overall subsystem.}
-
-\item{\code{summary}}{Optional one-line summary.}
-
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-RWMConfig-validate"></a>}}
 \if{latex}{\out{\hypertarget{method-RWMConfig-validate}{}}}
-\subsection{Method \code{validate()}}{
-Validate the config.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{RWMConfig$validate()}\if{html}{\out{</div>}}
+\subsection{\code{RWMConfig$validate()}}{
+  Validate the config.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{RWMConfig$validate()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-RWMConfig-selected_layers"></a>}}
 \if{latex}{\out{\hypertarget{method-RWMConfig-selected_layers}{}}}
-\subsection{Method \code{selected_layers()}}{
-Return the active inner layers.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{RWMConfig$selected_layers()}\if{html}{\out{</div>}}
+\subsection{\code{RWMConfig$selected_layers()}}{
+  Return the active inner layers.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{RWMConfig$selected_layers()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-RWMConfig-as_list"></a>}}
 \if{latex}{\out{\hypertarget{method-RWMConfig-as_list}{}}}
-\subsection{Method \code{as_list()}}{
-Return a serializable representation.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{RWMConfig$as_list()}\if{html}{\out{</div>}}
+\subsection{\code{RWMConfig$as_list()}}{
+  Return a serializable representation.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{RWMConfig$as_list()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-RWMConfig-print"></a>}}
 \if{latex}{\out{\hypertarget{method-RWMConfig-print}{}}}
-\subsection{Method \code{print()}}{
-Print a compact config summary.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{RWMConfig$print(...)}\if{html}{\out{</div>}}
+\subsection{\code{RWMConfig$print()}}{
+  Print a compact config summary.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{RWMConfig$print(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Unused print arguments.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Unused print arguments.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-RWMConfig-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-RWMConfig-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{RWMConfig$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{RWMConfig$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{RWMConfig$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

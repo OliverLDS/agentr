@@ -4,11 +4,6 @@
 \alias{KnowledgeSpec}
 \title{KnowledgeSpec}
 \description{
-KnowledgeSpec
-
-KnowledgeSpec
-}
-\details{
 Curated domain and epistemic knowledge used to guide agent behavior.
 \code{items} stores narrative knowledge items, \code{graph} stores an optional
 graph-shaped representation, and \code{vector_refs} reserves references to
@@ -28,164 +23,176 @@ external vector stores.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{items}}{Named list of narrative knowledge items.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{items}}{Named list of narrative knowledge items.}
 
-\item{\code{graph}}{Optional graph representation list with \code{nodes} and \code{edges}.}
+    \item{\code{graph}}{Optional graph representation list with \code{nodes} and \code{edges}.}
 
-\item{\code{vector_refs}}{List of external vector-knowledge references.}
+    \item{\code{vector_refs}}{List of external vector-knowledge references.}
 
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{metadata}}{Free-form metadata list.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-KnowledgeSpec-new}{\code{KnowledgeSpec$new()}}
-\item \href{#method-KnowledgeSpec-add_item}{\code{KnowledgeSpec$add_item()}}
-\item \href{#method-KnowledgeSpec-get_item}{\code{KnowledgeSpec$get_item()}}
-\item \href{#method-KnowledgeSpec-list_items}{\code{KnowledgeSpec$list_items()}}
-\item \href{#method-KnowledgeSpec-validate}{\code{KnowledgeSpec$validate()}}
-\item \href{#method-KnowledgeSpec-to_list}{\code{KnowledgeSpec$to_list()}}
-\item \href{#method-KnowledgeSpec-print}{\code{KnowledgeSpec$print()}}
-\item \href{#method-KnowledgeSpec-clone}{\code{KnowledgeSpec$clone()}}
-}
+  \itemize{
+    \item \href{#method-KnowledgeSpec-initialize}{\code{KnowledgeSpec$new()}}
+    \item \href{#method-KnowledgeSpec-add_item}{\code{KnowledgeSpec$add_item()}}
+    \item \href{#method-KnowledgeSpec-get_item}{\code{KnowledgeSpec$get_item()}}
+    \item \href{#method-KnowledgeSpec-list_items}{\code{KnowledgeSpec$list_items()}}
+    \item \href{#method-KnowledgeSpec-validate}{\code{KnowledgeSpec$validate()}}
+    \item \href{#method-KnowledgeSpec-to_list}{\code{KnowledgeSpec$to_list()}}
+    \item \href{#method-KnowledgeSpec-print}{\code{KnowledgeSpec$print()}}
+    \item \href{#method-KnowledgeSpec-clone}{\code{KnowledgeSpec$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-KnowledgeSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-KnowledgeSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Create a knowledge specification.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeSpec$new(
+\if{html}{\out{<a id="method-KnowledgeSpec-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-KnowledgeSpec-initialize}{}}}
+\subsection{\code{KnowledgeSpec$new()}}{
+  Create a knowledge specification.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeSpec$new(
   items = list(),
   graph = NULL,
   vector_refs = list(),
   metadata = list()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{items}}{List of narrative knowledge items.}
+      \item{\code{graph}}{Optional graph representation list with \code{nodes} and \code{edges}.}
+      \item{\code{vector_refs}}{List of external vector-knowledge references.}
+      \item{\code{metadata}}{Free-form metadata list.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{items}}{List of narrative knowledge items.}
-
-\item{\code{graph}}{Optional graph representation list with \code{nodes} and \code{edges}.}
-
-\item{\code{vector_refs}}{List of external vector-knowledge references.}
-
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeSpec-add_item"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeSpec-add_item}{}}}
-\subsection{Method \code{add_item()}}{
-Add a knowledge item.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeSpec$add_item(item)}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeSpec$add_item()}}{
+  Add a knowledge item.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeSpec$add_item(item)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{item}}{Knowledge item used by \verb{$add_item()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{item}}{Knowledge item used by \verb{$add_item()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeSpec-get_item"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeSpec-get_item}{}}}
-\subsection{Method \code{get_item()}}{
-Return a knowledge item by id.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeSpec$get_item(id)}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeSpec$get_item()}}{
+  Return a knowledge item by id.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeSpec$get_item(id)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{id}}{Knowledge item id used by \verb{$get_item()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{id}}{Knowledge item id used by \verb{$get_item()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeSpec-list_items"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeSpec-list_items}{}}}
-\subsection{Method \code{list_items()}}{
-List knowledge items with optional filters.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeSpec$list_items(type = NULL, domain = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeSpec$list_items()}}{
+  List knowledge items with optional filters.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeSpec$list_items(type = NULL, domain = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{type}}{Optional knowledge type filter used by \verb{$list_items()}.}
+      \item{\code{domain}}{Optional domain filter used by \verb{$list_items()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{type}}{Optional knowledge type filter used by \verb{$list_items()}.}
-
-\item{\code{domain}}{Optional domain filter used by \verb{$list_items()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeSpec-validate"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeSpec-validate}{}}}
-\subsection{Method \code{validate()}}{
-Validate the knowledge specification.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeSpec$validate()}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeSpec$validate()}}{
+  Validate the knowledge specification.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeSpec$validate()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeSpec-to_list"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeSpec-to_list}{}}}
-\subsection{Method \code{to_list()}}{
-Return a serializable representation.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeSpec$to_list()}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeSpec$to_list()}}{
+  Return a serializable representation.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeSpec$to_list()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeSpec-print"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeSpec-print}{}}}
-\subsection{Method \code{print()}}{
-Print a compact summary.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeSpec$print(...)}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeSpec$print()}}{
+  Print a compact summary.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeSpec$print(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Unused print arguments.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Unused print arguments.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-KnowledgeSpec-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-KnowledgeSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{KnowledgeSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{KnowledgeSpec$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{KnowledgeSpec$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

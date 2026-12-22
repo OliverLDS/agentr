@@ -4,11 +4,6 @@
 \alias{CognitiveConfig}
 \title{CognitiveConfig}
 \description{
-CognitiveConfig
-
-CognitiveConfig
-}
-\details{
 Lightweight configuration for the cognitive layer inside \code{RWM}.
 }
 \section{Methods}{
@@ -21,113 +16,119 @@ Lightweight configuration for the cognitive layer inside \code{RWM}.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{enabled}}{Whether the cognitive layer is enabled.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{enabled}}{Whether the cognitive layer is enabled.}
 
-\item{\code{persistence}}{Persistence mode for cognitive state.}
+    \item{\code{persistence}}{Persistence mode for cognitive state.}
 
-\item{\code{memory_types}}{Character vector of memory categories to keep.}
+    \item{\code{memory_types}}{Character vector of memory categories to keep.}
 
-\item{\code{summary}}{Optional one-line summary.}
+    \item{\code{summary}}{Optional one-line summary.}
 
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{metadata}}{Free-form metadata list.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-CognitiveConfig-new}{\code{CognitiveConfig$new()}}
-\item \href{#method-CognitiveConfig-validate}{\code{CognitiveConfig$validate()}}
-\item \href{#method-CognitiveConfig-as_list}{\code{CognitiveConfig$as_list()}}
-\item \href{#method-CognitiveConfig-print}{\code{CognitiveConfig$print()}}
-\item \href{#method-CognitiveConfig-clone}{\code{CognitiveConfig$clone()}}
-}
+  \itemize{
+    \item \href{#method-CognitiveConfig-initialize}{\code{CognitiveConfig$new()}}
+    \item \href{#method-CognitiveConfig-validate}{\code{CognitiveConfig$validate()}}
+    \item \href{#method-CognitiveConfig-as_list}{\code{CognitiveConfig$as_list()}}
+    \item \href{#method-CognitiveConfig-print}{\code{CognitiveConfig$print()}}
+    \item \href{#method-CognitiveConfig-clone}{\code{CognitiveConfig$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-CognitiveConfig-new"></a>}}
-\if{latex}{\out{\hypertarget{method-CognitiveConfig-new}{}}}
-\subsection{Method \code{new()}}{
-Create a cognitive-layer config.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CognitiveConfig$new(
+\if{html}{\out{<a id="method-CognitiveConfig-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-CognitiveConfig-initialize}{}}}
+\subsection{\code{CognitiveConfig$new()}}{
+  Create a cognitive-layer config.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{CognitiveConfig$new(
   enabled = TRUE,
   persistence = "session",
   memory_types = character(),
   summary = NULL,
   metadata = list()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{enabled}}{Whether the cognitive layer is enabled.}
+      \item{\code{persistence}}{Persistence mode for cognitive state.}
+      \item{\code{memory_types}}{Character vector of memory categories to keep.}
+      \item{\code{summary}}{Optional one-line summary.}
+      \item{\code{metadata}}{Free-form metadata list.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{enabled}}{Whether the cognitive layer is enabled.}
-
-\item{\code{persistence}}{Persistence mode for cognitive state.}
-
-\item{\code{memory_types}}{Character vector of memory categories to keep.}
-
-\item{\code{summary}}{Optional one-line summary.}
-
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-CognitiveConfig-validate"></a>}}
 \if{latex}{\out{\hypertarget{method-CognitiveConfig-validate}{}}}
-\subsection{Method \code{validate()}}{
-Validate the config.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CognitiveConfig$validate()}\if{html}{\out{</div>}}
+\subsection{\code{CognitiveConfig$validate()}}{
+  Validate the config.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{CognitiveConfig$validate()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-CognitiveConfig-as_list"></a>}}
 \if{latex}{\out{\hypertarget{method-CognitiveConfig-as_list}{}}}
-\subsection{Method \code{as_list()}}{
-Return a serializable representation.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CognitiveConfig$as_list()}\if{html}{\out{</div>}}
+\subsection{\code{CognitiveConfig$as_list()}}{
+  Return a serializable representation.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{CognitiveConfig$as_list()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-CognitiveConfig-print"></a>}}
 \if{latex}{\out{\hypertarget{method-CognitiveConfig-print}{}}}
-\subsection{Method \code{print()}}{
-Print a compact config summary.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CognitiveConfig$print(...)}\if{html}{\out{</div>}}
+\subsection{\code{CognitiveConfig$print()}}{
+  Print a compact config summary.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{CognitiveConfig$print(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Unused print arguments.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Unused print arguments.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-CognitiveConfig-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-CognitiveConfig-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{CognitiveConfig$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{CognitiveConfig$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{CognitiveConfig$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

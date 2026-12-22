@@ -4,11 +4,6 @@
 \alias{AffectiveConfig}
 \title{AffectiveConfig}
 \description{
-AffectiveConfig
-
-AffectiveConfig
-}
-\details{
 Lightweight configuration for the affective layer inside \code{RWM}.
 }
 \section{Methods}{
@@ -21,113 +16,119 @@ Lightweight configuration for the affective layer inside \code{RWM}.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{enabled}}{Whether the affective layer is enabled.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{enabled}}{Whether the affective layer is enabled.}
 
-\item{\code{style}}{Affective modeling style.}
+    \item{\code{style}}{Affective modeling style.}
 
-\item{\code{persistence}}{Persistence mode for affective state.}
+    \item{\code{persistence}}{Persistence mode for affective state.}
 
-\item{\code{summary}}{Optional one-line summary.}
+    \item{\code{summary}}{Optional one-line summary.}
 
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{metadata}}{Free-form metadata list.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-AffectiveConfig-new}{\code{AffectiveConfig$new()}}
-\item \href{#method-AffectiveConfig-validate}{\code{AffectiveConfig$validate()}}
-\item \href{#method-AffectiveConfig-as_list}{\code{AffectiveConfig$as_list()}}
-\item \href{#method-AffectiveConfig-print}{\code{AffectiveConfig$print()}}
-\item \href{#method-AffectiveConfig-clone}{\code{AffectiveConfig$clone()}}
-}
+  \itemize{
+    \item \href{#method-AffectiveConfig-initialize}{\code{AffectiveConfig$new()}}
+    \item \href{#method-AffectiveConfig-validate}{\code{AffectiveConfig$validate()}}
+    \item \href{#method-AffectiveConfig-as_list}{\code{AffectiveConfig$as_list()}}
+    \item \href{#method-AffectiveConfig-print}{\code{AffectiveConfig$print()}}
+    \item \href{#method-AffectiveConfig-clone}{\code{AffectiveConfig$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AffectiveConfig-new"></a>}}
-\if{latex}{\out{\hypertarget{method-AffectiveConfig-new}{}}}
-\subsection{Method \code{new()}}{
-Create an affective-layer config.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AffectiveConfig$new(
+\if{html}{\out{<a id="method-AffectiveConfig-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-AffectiveConfig-initialize}{}}}
+\subsection{\code{AffectiveConfig$new()}}{
+  Create an affective-layer config.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AffectiveConfig$new(
   enabled = TRUE,
   style = "lightweight",
   persistence = "session",
   summary = NULL,
   metadata = list()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{enabled}}{Whether the affective layer is enabled.}
+      \item{\code{style}}{Affective modeling style.}
+      \item{\code{persistence}}{Persistence mode for affective state.}
+      \item{\code{summary}}{Optional one-line summary.}
+      \item{\code{metadata}}{Free-form metadata list.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{enabled}}{Whether the affective layer is enabled.}
-
-\item{\code{style}}{Affective modeling style.}
-
-\item{\code{persistence}}{Persistence mode for affective state.}
-
-\item{\code{summary}}{Optional one-line summary.}
-
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AffectiveConfig-validate"></a>}}
 \if{latex}{\out{\hypertarget{method-AffectiveConfig-validate}{}}}
-\subsection{Method \code{validate()}}{
-Validate the config.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AffectiveConfig$validate()}\if{html}{\out{</div>}}
+\subsection{\code{AffectiveConfig$validate()}}{
+  Validate the config.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AffectiveConfig$validate()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AffectiveConfig-as_list"></a>}}
 \if{latex}{\out{\hypertarget{method-AffectiveConfig-as_list}{}}}
-\subsection{Method \code{as_list()}}{
-Return a serializable representation.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AffectiveConfig$as_list()}\if{html}{\out{</div>}}
+\subsection{\code{AffectiveConfig$as_list()}}{
+  Return a serializable representation.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AffectiveConfig$as_list()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AffectiveConfig-print"></a>}}
 \if{latex}{\out{\hypertarget{method-AffectiveConfig-print}{}}}
-\subsection{Method \code{print()}}{
-Print a compact config summary.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AffectiveConfig$print(...)}\if{html}{\out{</div>}}
+\subsection{\code{AffectiveConfig$print()}}{
+  Print a compact config summary.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AffectiveConfig$print(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Unused print arguments.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Unused print arguments.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AffectiveConfig-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-AffectiveConfig-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AffectiveConfig$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{AffectiveConfig$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AffectiveConfig$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

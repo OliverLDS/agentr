@@ -4,11 +4,6 @@
 \alias{Scaffolder}
 \title{Scaffolder}
 \description{
-Scaffolder
-
-Scaffolder
-}
-\details{
 Human-in-the-loop scaffolding interface for iterative workflow elicitation.
 A \code{Scaffolder} keeps a persistent task-evaluation artifact, supports
 free-form discussion rounds before structured graph edits, separates
@@ -60,310 +55,303 @@ explicit lifecycle state.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{agent}}{Optional \code{\link{AgentCore}} owner.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{agent}}{Optional \code{\link{AgentCore}} owner.}
 
-\item{\code{task}}{Current task text.}
+    \item{\code{task}}{Current task text.}
 
-\item{\code{workflow}}{Current workflow specification.}
+    \item{\code{workflow}}{Current workflow specification.}
 
-\item{\code{workflow_state}}{Public workflow proposal state container.}
+    \item{\code{workflow_state}}{Public workflow proposal state container.}
 
-\item{\code{agent_state}}{Public agent scaffold state container.}
+    \item{\code{agent_state}}{Public agent scaffold state container.}
 
-\item{\code{proposal_log}}{Stored workflow proposals across pending, discussion,
+    \item{\code{proposal_log}}{Stored workflow proposals across pending, discussion,
 approved, superseded, and rejected lifecycle states.}
 
-\item{\code{interaction_log}}{List of scaffolding interactions.}
+    \item{\code{interaction_log}}{List of scaffolding interactions.}
 
-\item{\code{completion_threshold}}{Threshold used to flag low-confidence nodes.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{completion_threshold}}{Threshold used to flag low-confidence nodes.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-Scaffolder-new}{\code{Scaffolder$new()}}
-\item \href{#method-Scaffolder-evaluate_task}{\code{Scaffolder$evaluate_task()}}
-\item \href{#method-Scaffolder-discuss_task}{\code{Scaffolder$discuss_task()}}
-\item \href{#method-Scaffolder-decompose_task}{\code{Scaffolder$decompose_task()}}
-\item \href{#method-Scaffolder-ask_human_complete}{\code{Scaffolder$ask_human_complete()}}
-\item \href{#method-Scaffolder-ask_human_changes}{\code{Scaffolder$ask_human_changes()}}
-\item \href{#method-Scaffolder-ask_human_rule}{\code{Scaffolder$ask_human_rule()}}
-\item \href{#method-Scaffolder-review_workflow}{\code{Scaffolder$review_workflow()}}
-\item \href{#method-Scaffolder-review_node}{\code{Scaffolder$review_node()}}
-\item \href{#method-Scaffolder-edit_workflow}{\code{Scaffolder$edit_workflow()}}
-\item \href{#method-Scaffolder-set_node_schema}{\code{Scaffolder$set_node_schema()}}
-\item \href{#method-Scaffolder-set_node_nested_workflow}{\code{Scaffolder$set_node_nested_workflow()}}
-\item \href{#method-Scaffolder-apply_human_feedback}{\code{Scaffolder$apply_human_feedback()}}
-\item \href{#method-Scaffolder-recommend_subsystems}{\code{Scaffolder$recommend_subsystems()}}
-\item \href{#method-Scaffolder-subsystem_recommendations}{\code{Scaffolder$subsystem_recommendations()}}
-\item \href{#method-Scaffolder-subsystem_recommendation_rationale}{\code{Scaffolder$subsystem_recommendation_rationale()}}
-\item \href{#method-Scaffolder-select_subsystems}{\code{Scaffolder$select_subsystems()}}
-\item \href{#method-Scaffolder-selected_subsystems}{\code{Scaffolder$selected_subsystems()}}
-\item \href{#method-Scaffolder-label_workflow_subsystems}{\code{Scaffolder$label_workflow_subsystems()}}
-\item \href{#method-Scaffolder-edit_workflow_subsystems}{\code{Scaffolder$edit_workflow_subsystems()}}
-\item \href{#method-Scaffolder-propose_agent_spec}{\code{Scaffolder$propose_agent_spec()}}
-\item \href{#method-Scaffolder-list_agent_spec_proposals}{\code{Scaffolder$list_agent_spec_proposals()}}
-\item \href{#method-Scaffolder-get_agent_spec_proposal}{\code{Scaffolder$get_agent_spec_proposal()}}
-\item \href{#method-Scaffolder-discuss_agent_spec_proposal}{\code{Scaffolder$discuss_agent_spec_proposal()}}
-\item \href{#method-Scaffolder-approve_agent_spec_proposal}{\code{Scaffolder$approve_agent_spec_proposal()}}
-\item \href{#method-Scaffolder-approve_agent_spec}{\code{Scaffolder$approve_agent_spec()}}
-\item \href{#method-Scaffolder-agent_spec}{\code{Scaffolder$agent_spec()}}
-\item \href{#method-Scaffolder-propose_workflow}{\code{Scaffolder$propose_workflow()}}
-\item \href{#method-Scaffolder-list_workflow_proposals}{\code{Scaffolder$list_workflow_proposals()}}
-\item \href{#method-Scaffolder-get_workflow_proposal}{\code{Scaffolder$get_workflow_proposal()}}
-\item \href{#method-Scaffolder-approve_workflow_proposal}{\code{Scaffolder$approve_workflow_proposal()}}
-\item \href{#method-Scaffolder-discuss_workflow_proposal}{\code{Scaffolder$discuss_workflow_proposal()}}
-\item \href{#method-Scaffolder-workflow_spec}{\code{Scaffolder$workflow_spec()}}
-\item \href{#method-Scaffolder-implementation_spec}{\code{Scaffolder$implementation_spec()}}
-\item \href{#method-Scaffolder-low_confidence_nodes}{\code{Scaffolder$low_confidence_nodes()}}
-\item \href{#method-Scaffolder-get_node}{\code{Scaffolder$get_node()}}
-\item \href{#method-Scaffolder-record_interaction}{\code{Scaffolder$record_interaction()}}
-\item \href{#method-Scaffolder-clone}{\code{Scaffolder$clone()}}
-}
+  \itemize{
+    \item \href{#method-Scaffolder-initialize}{\code{Scaffolder$new()}}
+    \item \href{#method-Scaffolder-evaluate_task}{\code{Scaffolder$evaluate_task()}}
+    \item \href{#method-Scaffolder-discuss_task}{\code{Scaffolder$discuss_task()}}
+    \item \href{#method-Scaffolder-decompose_task}{\code{Scaffolder$decompose_task()}}
+    \item \href{#method-Scaffolder-ask_human_complete}{\code{Scaffolder$ask_human_complete()}}
+    \item \href{#method-Scaffolder-ask_human_changes}{\code{Scaffolder$ask_human_changes()}}
+    \item \href{#method-Scaffolder-ask_human_rule}{\code{Scaffolder$ask_human_rule()}}
+    \item \href{#method-Scaffolder-review_workflow}{\code{Scaffolder$review_workflow()}}
+    \item \href{#method-Scaffolder-review_node}{\code{Scaffolder$review_node()}}
+    \item \href{#method-Scaffolder-edit_workflow}{\code{Scaffolder$edit_workflow()}}
+    \item \href{#method-Scaffolder-set_node_schema}{\code{Scaffolder$set_node_schema()}}
+    \item \href{#method-Scaffolder-set_node_nested_workflow}{\code{Scaffolder$set_node_nested_workflow()}}
+    \item \href{#method-Scaffolder-apply_human_feedback}{\code{Scaffolder$apply_human_feedback()}}
+    \item \href{#method-Scaffolder-recommend_subsystems}{\code{Scaffolder$recommend_subsystems()}}
+    \item \href{#method-Scaffolder-subsystem_recommendations}{\code{Scaffolder$subsystem_recommendations()}}
+    \item \href{#method-Scaffolder-subsystem_recommendation_rationale}{\code{Scaffolder$subsystem_recommendation_rationale()}}
+    \item \href{#method-Scaffolder-select_subsystems}{\code{Scaffolder$select_subsystems()}}
+    \item \href{#method-Scaffolder-selected_subsystems}{\code{Scaffolder$selected_subsystems()}}
+    \item \href{#method-Scaffolder-label_workflow_subsystems}{\code{Scaffolder$label_workflow_subsystems()}}
+    \item \href{#method-Scaffolder-edit_workflow_subsystems}{\code{Scaffolder$edit_workflow_subsystems()}}
+    \item \href{#method-Scaffolder-propose_agent_spec}{\code{Scaffolder$propose_agent_spec()}}
+    \item \href{#method-Scaffolder-list_agent_spec_proposals}{\code{Scaffolder$list_agent_spec_proposals()}}
+    \item \href{#method-Scaffolder-get_agent_spec_proposal}{\code{Scaffolder$get_agent_spec_proposal()}}
+    \item \href{#method-Scaffolder-discuss_agent_spec_proposal}{\code{Scaffolder$discuss_agent_spec_proposal()}}
+    \item \href{#method-Scaffolder-approve_agent_spec_proposal}{\code{Scaffolder$approve_agent_spec_proposal()}}
+    \item \href{#method-Scaffolder-approve_agent_spec}{\code{Scaffolder$approve_agent_spec()}}
+    \item \href{#method-Scaffolder-agent_spec}{\code{Scaffolder$agent_spec()}}
+    \item \href{#method-Scaffolder-propose_workflow}{\code{Scaffolder$propose_workflow()}}
+    \item \href{#method-Scaffolder-list_workflow_proposals}{\code{Scaffolder$list_workflow_proposals()}}
+    \item \href{#method-Scaffolder-get_workflow_proposal}{\code{Scaffolder$get_workflow_proposal()}}
+    \item \href{#method-Scaffolder-approve_workflow_proposal}{\code{Scaffolder$approve_workflow_proposal()}}
+    \item \href{#method-Scaffolder-discuss_workflow_proposal}{\code{Scaffolder$discuss_workflow_proposal()}}
+    \item \href{#method-Scaffolder-workflow_spec}{\code{Scaffolder$workflow_spec()}}
+    \item \href{#method-Scaffolder-implementation_spec}{\code{Scaffolder$implementation_spec()}}
+    \item \href{#method-Scaffolder-low_confidence_nodes}{\code{Scaffolder$low_confidence_nodes()}}
+    \item \href{#method-Scaffolder-get_node}{\code{Scaffolder$get_node()}}
+    \item \href{#method-Scaffolder-record_interaction}{\code{Scaffolder$record_interaction()}}
+    \item \href{#method-Scaffolder-clone}{\code{Scaffolder$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-Scaffolder-new"></a>}}
-\if{latex}{\out{\hypertarget{method-Scaffolder-new}{}}}
-\subsection{Method \code{new()}}{
-Create a \code{Scaffolder} with empty workflow, review, and discussion state.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$new(agent = NULL, completion_threshold = 0.75)}\if{html}{\out{</div>}}
+\if{html}{\out{<a id="method-Scaffolder-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-Scaffolder-initialize}{}}}
+\subsection{\code{Scaffolder$new()}}{
+  Create a \code{Scaffolder} with empty workflow, review, and discussion state.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$new(agent = NULL, completion_threshold = 0.75)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{agent}}{Optional \code{\link{AgentCore}} used by \verb{$initialize()}.}
+      \item{\code{completion_threshold}}{Confidence threshold used by \verb{$initialize()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{agent}}{Optional \code{\link{AgentCore}} used by \verb{$initialize()}.}
-
-\item{\code{completion_threshold}}{Confidence threshold used by \verb{$initialize()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-evaluate_task"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-evaluate_task}{}}}
-\subsection{Method \code{evaluate_task()}}{
-Create or refresh the persistent task-evaluation artifact.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$evaluate_task(
+\subsection{\code{Scaffolder$evaluate_task()}}{
+  Create or refresh the persistent task-evaluation artifact.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$evaluate_task(
   task,
   summary = NULL,
   workflow_complete = NA,
   blockers = NULL,
   next_focus = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{task}}{Task text used by \verb{$evaluate_task()} and \verb{$decompose_task()}.}
-
-\item{\code{summary}}{Optional task summary used by \verb{$evaluate_task()}.}
-
-\item{\code{workflow_complete}}{Optional task-level completeness flag used by
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{task}}{Task text used by \verb{$evaluate_task()} and \verb{$decompose_task()}.}
+      \item{\code{summary}}{Optional task summary used by \verb{$evaluate_task()}.}
+      \item{\code{workflow_complete}}{Optional task-level completeness flag used by
 \verb{$evaluate_task()}.}
+      \item{\code{blockers}}{Optional blocker strings used by \verb{$evaluate_task()}.}
+      \item{\code{next_focus}}{Optional next-focus note used by \verb{$evaluate_task()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
+}
 
-\item{\code{blockers}}{Optional blocker strings used by \verb{$evaluate_task()}.}
-
-\item{\code{next_focus}}{Optional next-focus note used by \verb{$evaluate_task()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-discuss_task"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-discuss_task}{}}}
-\subsection{Method \code{discuss_task()}}{
-Record a free-form human, model, or system discussion round.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$discuss_task(
+\subsection{\code{Scaffolder$discuss_task()}}{
+  Record a free-form human, model, or system discussion round.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$discuss_task(
   feedback,
   source = "human",
   node_id = NULL,
   confidence = NA_real_
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{feedback}}{Free-form discussion feedback used by \verb{$discuss_task()}.}
+      \item{\code{source}}{Discussion source used by \verb{$discuss_task()}.}
+      \item{\code{source}}{Proposal source used by proposal methods.}
+      \item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
+      \item{\code{confidence}}{Confidence value used by review/edit helpers.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{feedback}}{Free-form discussion feedback used by \verb{$discuss_task()}.}
-
-\item{\code{source}}{Discussion source used by \verb{$discuss_task()}.}
-
-\item{\code{source}}{Proposal source used by proposal methods.}
-
-\item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
-
-\item{\code{confidence}}{Confidence value used by review/edit helpers.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-decompose_task"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-decompose_task}{}}}
-\subsection{Method \code{decompose_task()}}{
-Replace the workflow with nodes and edges derived from task suggestions.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$decompose_task(
+\subsection{\code{Scaffolder$decompose_task()}}{
+  Replace the workflow with nodes and edges derived from task suggestions.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$decompose_task(
   task = self$task,
   candidates = NULL,
   suggestions = NULL,
   nodes = NULL,
   edges = NULL,
   notes = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{task}}{Task text used by \verb{$evaluate_task()} and \verb{$decompose_task()}.}
-
-\item{\code{candidates}}{Optional candidate node labels used by \verb{$decompose_task()}.}
-
-\item{\code{suggestions}}{Optional free-form or structured graph suggestions used by
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{task}}{Task text used by \verb{$evaluate_task()} and \verb{$decompose_task()}.}
+      \item{\code{candidates}}{Optional candidate node labels used by \verb{$decompose_task()}.}
+      \item{\code{suggestions}}{Optional free-form or structured graph suggestions used by
 \verb{$decompose_task()}.}
-
-\item{\code{nodes}}{Optional node list accepted directly by \verb{$decompose_task()}.}
-
-\item{\code{edges}}{Optional edge list accepted directly by \verb{$decompose_task()}.}
-
-\item{\code{notes}}{Optional decomposition notes accepted directly by
+      \item{\code{nodes}}{Optional node list accepted directly by \verb{$decompose_task()}.}
+      \item{\code{edges}}{Optional edge list accepted directly by \verb{$decompose_task()}.}
+      \item{\code{notes}}{Optional decomposition notes accepted directly by
 \verb{$decompose_task()}.}
+      \item{\code{notes}}{Optional review notes.}
+      \item{\code{notes}}{Optional proposal notes.}
+    }
+    \if{html}{\out{</div>}}
+  }
+}
 
-\item{\code{notes}}{Optional review notes.}
-
-\item{\code{notes}}{Optional proposal notes.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-ask_human_complete"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-ask_human_complete}{}}}
-\subsection{Method \code{ask_human_complete()}}{
-Build a prompt asking whether a node is complete.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$ask_human_complete(node_id)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$ask_human_complete()}}{
+  Build a prompt asking whether a node is complete.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$ask_human_complete(node_id)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-ask_human_changes"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-ask_human_changes}{}}}
-\subsection{Method \code{ask_human_changes()}}{
-Build a prompt asking what workflow or edge changes should happen next.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$ask_human_changes()}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$ask_human_changes()}}{
+  Build a prompt asking what workflow or edge changes should happen next.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$ask_human_changes()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-ask_human_rule"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-ask_human_rule}{}}}
-\subsection{Method \code{ask_human_rule()}}{
-Build a prompt asking for a node-specific rule.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$ask_human_rule(node_id)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$ask_human_rule()}}{
+  Build a prompt asking for a node-specific rule.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$ask_human_rule(node_id)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-review_workflow"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-review_workflow}{}}}
-\subsection{Method \code{review_workflow()}}{
-Store workflow-level completeness or revision review state.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$review_workflow(
+\subsection{\code{Scaffolder$review_workflow()}}{
+  Store workflow-level completeness or revision review state.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$review_workflow(
   status = "pending",
   notes = NULL,
   confidence = NA_real_
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{status}}{Review status used by \verb{$review_workflow()} and
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{status}}{Review status used by \verb{$review_workflow()} and
 \verb{$review_node()}.}
-
-\item{\code{notes}}{Optional decomposition notes accepted directly by
+      \item{\code{notes}}{Optional decomposition notes accepted directly by
 \verb{$decompose_task()}.}
-
-\item{\code{notes}}{Optional review notes.}
-
-\item{\code{notes}}{Optional proposal notes.}
-
-\item{\code{confidence}}{Confidence value used by review/edit helpers.}
+      \item{\code{notes}}{Optional review notes.}
+      \item{\code{notes}}{Optional proposal notes.}
+      \item{\code{confidence}}{Confidence value used by review/edit helpers.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-review_node"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-review_node}{}}}
-\subsection{Method \code{review_node()}}{
-Store node-level review status, notes, confidence, and completion state.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$review_node(
+\subsection{\code{Scaffolder$review_node()}}{
+  Store node-level review status, notes, confidence, and completion state.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$review_node(
   node_id,
   status = "pending",
   notes = NULL,
   confidence = NA_real_,
   complete = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
-
-\item{\code{status}}{Review status used by \verb{$review_workflow()} and
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
+      \item{\code{status}}{Review status used by \verb{$review_workflow()} and
 \verb{$review_node()}.}
-
-\item{\code{notes}}{Optional decomposition notes accepted directly by
+      \item{\code{notes}}{Optional decomposition notes accepted directly by
 \verb{$decompose_task()}.}
-
-\item{\code{notes}}{Optional review notes.}
-
-\item{\code{notes}}{Optional proposal notes.}
-
-\item{\code{confidence}}{Confidence value used by review/edit helpers.}
-
-\item{\code{complete}}{Optional node completion flag used by \verb{$review_node()}.}
+      \item{\code{notes}}{Optional review notes.}
+      \item{\code{notes}}{Optional proposal notes.}
+      \item{\code{confidence}}{Confidence value used by review/edit helpers.}
+      \item{\code{complete}}{Optional node completion flag used by \verb{$review_node()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-edit_workflow"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-edit_workflow}{}}}
-\subsection{Method \code{edit_workflow()}}{
-Apply first-class node and edge edits to the current workflow.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$edit_workflow(
+\subsection{\code{Scaffolder$edit_workflow()}}{
+  Apply first-class node and edge edits to the current workflow.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$edit_workflow(
   add = NULL,
   insert = NULL,
   remove = NULL,
@@ -371,236 +359,241 @@ Apply first-class node and edge edits to the current workflow.
   remove_edges = NULL,
   rule_specs = list(),
   confidence = list()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{add}}{List of node records to add in \verb{$edit_workflow()}.}
+      \item{\code{insert}}{List of insertion specs used by \verb{$edit_workflow()}.}
+      \item{\code{remove}}{Character vector of node ids to remove in \verb{$edit_workflow()}.}
+      \item{\code{add_edges}}{List of edge records to add in \verb{$edit_workflow()}.}
+      \item{\code{remove_edges}}{List of edge specs to remove in \verb{$edit_workflow()}.}
+      \item{\code{rule_specs}}{Named list of rule specs used by \verb{$edit_workflow()}.}
+      \item{\code{confidence}}{Confidence value used by review/edit helpers.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{add}}{List of node records to add in \verb{$edit_workflow()}.}
-
-\item{\code{insert}}{List of insertion specs used by \verb{$edit_workflow()}.}
-
-\item{\code{remove}}{Character vector of node ids to remove in \verb{$edit_workflow()}.}
-
-\item{\code{add_edges}}{List of edge records to add in \verb{$edit_workflow()}.}
-
-\item{\code{remove_edges}}{List of edge specs to remove in \verb{$edit_workflow()}.}
-
-\item{\code{rule_specs}}{Named list of rule specs used by \verb{$edit_workflow()}.}
-
-\item{\code{confidence}}{Confidence value used by review/edit helpers.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-set_node_schema"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-set_node_schema}{}}}
-\subsection{Method \code{set_node_schema()}}{
-Set structured input and output schema metadata for one workflow node.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$set_node_schema(node_id, input_schema = NULL, output_schema = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$set_node_schema()}}{
+  Set structured input and output schema metadata for one workflow node.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$set_node_schema(node_id, input_schema = NULL, output_schema = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
+      \item{\code{input_schema}}{Structured input schema used by \verb{$set_node_schema()}.}
+      \item{\code{output_schema}}{Structured output schema used by \verb{$set_node_schema()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
-
-\item{\code{input_schema}}{Structured input schema used by \verb{$set_node_schema()}.}
-
-\item{\code{output_schema}}{Structured output schema used by \verb{$set_node_schema()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-set_node_nested_workflow"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-set_node_nested_workflow}{}}}
-\subsection{Method \code{set_node_nested_workflow()}}{
-Attach a nested workflow reference or embedded nested workflow to one node.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$set_node_nested_workflow(
+\subsection{\code{Scaffolder$set_node_nested_workflow()}}{
+  Attach a nested workflow reference or embedded nested workflow to one node.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$set_node_nested_workflow(
   node_id,
   subworkflow_ref = NULL,
   nested_workflow = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
-
-\item{\code{subworkflow_ref}}{Nested workflow reference used by
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
+      \item{\code{subworkflow_ref}}{Nested workflow reference used by
 \verb{$set_node_nested_workflow()}.}
-
-\item{\code{nested_workflow}}{Embedded nested workflow used by
+      \item{\code{nested_workflow}}{Embedded nested workflow used by
 \verb{$set_node_nested_workflow()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-apply_human_feedback"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-apply_human_feedback}{}}}
-\subsection{Method \code{apply_human_feedback()}}{
-Apply legacy structured human feedback to the workflow.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$apply_human_feedback(
+\subsection{\code{Scaffolder$apply_human_feedback()}}{
+  Apply legacy structured human feedback to the workflow.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$apply_human_feedback(
   completeness = NULL,
   add = NULL,
   remove = NULL,
   rule_specs = list(),
   confidence = list()
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{completeness}}{Named list of completion flags used by
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{completeness}}{Named list of completion flags used by
 \verb{$apply_human_feedback()}.}
-
-\item{\code{add}}{List of node records to add in \verb{$edit_workflow()}.}
-
-\item{\code{remove}}{Character vector of node ids to remove in \verb{$edit_workflow()}.}
-
-\item{\code{rule_specs}}{Named list of rule specs used by \verb{$edit_workflow()}.}
-
-\item{\code{confidence}}{Confidence value used by review/edit helpers.}
+      \item{\code{add}}{List of node records to add in \verb{$edit_workflow()}.}
+      \item{\code{remove}}{Character vector of node ids to remove in \verb{$edit_workflow()}.}
+      \item{\code{rule_specs}}{Named list of rule specs used by \verb{$edit_workflow()}.}
+      \item{\code{confidence}}{Confidence value used by review/edit helpers.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-recommend_subsystems"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-recommend_subsystems}{}}}
-\subsection{Method \code{recommend_subsystems()}}{
-Recommend optional subsystem/capability labels for the current task and workflow.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$recommend_subsystems(task = self$task)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$recommend_subsystems()}}{
+  Recommend optional subsystem/capability labels for the current task and workflow.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$recommend_subsystems(task = self$task)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{task}}{Task text used by \verb{$evaluate_task()} and \verb{$decompose_task()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{task}}{Task text used by \verb{$evaluate_task()} and \verb{$decompose_task()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-subsystem_recommendations"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-subsystem_recommendations}{}}}
-\subsection{Method \code{subsystem_recommendations()}}{
-Return the current subsystem recommendation records.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$subsystem_recommendations()}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$subsystem_recommendations()}}{
+  Return the current subsystem recommendation records.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$subsystem_recommendations()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-subsystem_recommendation_rationale"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-subsystem_recommendation_rationale}{}}}
-\subsection{Method \code{subsystem_recommendation_rationale()}}{
-Return stored recommendation rationale.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$subsystem_recommendation_rationale(subsystem = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$subsystem_recommendation_rationale()}}{
+  Return stored recommendation rationale.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$subsystem_recommendation_rationale(subsystem = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{subsystem}}{Optional subsystem name used by
+\verb{$subsystem_recommendation_rationale()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{subsystem}}{Optional subsystem name used by
-\verb{$subsystem_recommendation_rationale()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-select_subsystems"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-select_subsystems}{}}}
-\subsection{Method \code{select_subsystems()}}{
-Store the selected subsystem configuration.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$select_subsystems(subsystems)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$select_subsystems()}}{
+  Store the selected subsystem configuration.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$select_subsystems(subsystems)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{subsystems}}{Selected subsystems used by \verb{$select_subsystems()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{subsystems}}{Selected subsystems used by \verb{$select_subsystems()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-selected_subsystems"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-selected_subsystems}{}}}
-\subsection{Method \code{selected_subsystems()}}{
-Return the currently selected subsystem names.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$selected_subsystems()}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$selected_subsystems()}}{
+  Return the currently selected subsystem names.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$selected_subsystems()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-label_workflow_subsystems"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-label_workflow_subsystems}{}}}
-\subsection{Method \code{label_workflow_subsystems()}}{
-Assign subsystem owners to workflow nodes.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$label_workflow_subsystems(labels)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$label_workflow_subsystems()}}{
+  Assign subsystem owners to workflow nodes.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$label_workflow_subsystems(labels)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{labels}}{Named node-to-subsystem assignments used by
+\verb{$label_workflow_subsystems()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{labels}}{Named node-to-subsystem assignments used by
-\verb{$label_workflow_subsystems()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-edit_workflow_subsystems"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-edit_workflow_subsystems}{}}}
-\subsection{Method \code{edit_workflow_subsystems()}}{
-Edit workflow-node subsystem ownership incrementally.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$edit_workflow_subsystems(
+\subsection{\code{Scaffolder$edit_workflow_subsystems()}}{
+  Edit workflow-node subsystem ownership incrementally.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$edit_workflow_subsystems(
   set = NULL,
   add = NULL,
   remove = NULL,
   clear = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{set}}{Named node-to-subsystem assignments used by
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{set}}{Named node-to-subsystem assignments used by
 \verb{$edit_workflow_subsystems()}.}
-
-\item{\code{add}}{List of node records to add in \verb{$edit_workflow()}.}
-
-\item{\code{remove}}{Character vector of node ids to remove in \verb{$edit_workflow()}.}
-
-\item{\code{clear}}{Character vector of node ids whose ownership labels should be
+      \item{\code{add}}{List of node records to add in \verb{$edit_workflow()}.}
+      \item{\code{remove}}{Character vector of node ids to remove in \verb{$edit_workflow()}.}
+      \item{\code{clear}}{Character vector of node ids whose ownership labels should be
 cleared by \verb{$edit_workflow_subsystems()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-propose_agent_spec"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-propose_agent_spec}{}}}
-\subsection{Method \code{propose_agent_spec()}}{
-Store a draft agent-spec proposal.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$propose_agent_spec(
+\subsection{\code{Scaffolder$propose_agent_spec()}}{
+  Store a draft agent-spec proposal.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$propose_agent_spec(
   agent_name = "agentr-agent",
   summary = NULL,
   subsystems = NULL,
@@ -612,373 +605,375 @@ Store a draft agent-spec proposal.
   metadata = list(),
   source = "model",
   notes = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{agent_name}}{Agent name used by \verb{$approve_agent_spec()}.}
-
-\item{\code{summary}}{Optional task summary used by \verb{$evaluate_task()}.}
-
-\item{\code{subsystems}}{Selected subsystems used by \verb{$select_subsystems()}.}
-
-\item{\code{workflow}}{Proposed workflow used by proposal methods.}
-
-\item{\code{workflow_proposal_id}}{Workflow proposal id used to seed an agent-spec
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{agent_name}}{Agent name used by \verb{$approve_agent_spec()}.}
+      \item{\code{summary}}{Optional task summary used by \verb{$evaluate_task()}.}
+      \item{\code{subsystems}}{Selected subsystems used by \verb{$select_subsystems()}.}
+      \item{\code{workflow}}{Proposed workflow used by proposal methods.}
+      \item{\code{workflow_proposal_id}}{Workflow proposal id used to seed an agent-spec
 proposal.}
-
-\item{\code{state_requirements}}{State requirements used by \verb{$approve_agent_spec()}.}
-
-\item{\code{interfaces}}{Interfaces used by \verb{$approve_agent_spec()}.}
-
-\item{\code{implementation_targets}}{Implementation targets used by
+      \item{\code{state_requirements}}{State requirements used by \verb{$approve_agent_spec()}.}
+      \item{\code{interfaces}}{Interfaces used by \verb{$approve_agent_spec()}.}
+      \item{\code{implementation_targets}}{Implementation targets used by
 \verb{$approve_agent_spec()}.}
-
-\item{\code{metadata}}{Agent-spec metadata used by \verb{$approve_agent_spec()}.}
-
-\item{\code{source}}{Discussion source used by \verb{$discuss_task()}.}
-
-\item{\code{source}}{Proposal source used by proposal methods.}
-
-\item{\code{notes}}{Optional decomposition notes accepted directly by
+      \item{\code{metadata}}{Agent-spec metadata used by \verb{$approve_agent_spec()}.}
+      \item{\code{source}}{Discussion source used by \verb{$discuss_task()}.}
+      \item{\code{source}}{Proposal source used by proposal methods.}
+      \item{\code{notes}}{Optional decomposition notes accepted directly by
 \verb{$decompose_task()}.}
+      \item{\code{notes}}{Optional review notes.}
+      \item{\code{notes}}{Optional proposal notes.}
+    }
+    \if{html}{\out{</div>}}
+  }
+}
 
-\item{\code{notes}}{Optional review notes.}
-
-\item{\code{notes}}{Optional proposal notes.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-list_agent_spec_proposals"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-list_agent_spec_proposals}{}}}
-\subsection{Method \code{list_agent_spec_proposals()}}{
-Return stored agent-spec proposal summaries.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$list_agent_spec_proposals(status = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$list_agent_spec_proposals()}}{
+  Return stored agent-spec proposal summaries.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$list_agent_spec_proposals(status = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{status}}{Review status used by \verb{$review_workflow()} and
+\verb{$review_node()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{status}}{Review status used by \verb{$review_workflow()} and
-\verb{$review_node()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-get_agent_spec_proposal"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-get_agent_spec_proposal}{}}}
-\subsection{Method \code{get_agent_spec_proposal()}}{
-Return a stored agent-spec proposal by id.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$get_agent_spec_proposal(proposal_id)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$get_agent_spec_proposal()}}{
+  Return a stored agent-spec proposal by id.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$get_agent_spec_proposal(proposal_id)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{proposal_id}}{Workflow proposal identifier.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{proposal_id}}{Workflow proposal identifier.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-discuss_agent_spec_proposal"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-discuss_agent_spec_proposal}{}}}
-\subsection{Method \code{discuss_agent_spec_proposal()}}{
-Attach discussion feedback to a draft agent-spec proposal.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$discuss_agent_spec_proposal(
+\subsection{\code{Scaffolder$discuss_agent_spec_proposal()}}{
+  Attach discussion feedback to a draft agent-spec proposal.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$discuss_agent_spec_proposal(
   proposal_id,
   feedback,
   source = "human",
   confidence = NA_real_
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{proposal_id}}{Workflow proposal identifier.}
+      \item{\code{feedback}}{Free-form discussion feedback used by \verb{$discuss_task()}.}
+      \item{\code{source}}{Discussion source used by \verb{$discuss_task()}.}
+      \item{\code{source}}{Proposal source used by proposal methods.}
+      \item{\code{confidence}}{Confidence value used by review/edit helpers.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{proposal_id}}{Workflow proposal identifier.}
-
-\item{\code{feedback}}{Free-form discussion feedback used by \verb{$discuss_task()}.}
-
-\item{\code{source}}{Discussion source used by \verb{$discuss_task()}.}
-
-\item{\code{source}}{Proposal source used by proposal methods.}
-
-\item{\code{confidence}}{Confidence value used by review/edit helpers.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-approve_agent_spec_proposal"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-approve_agent_spec_proposal}{}}}
-\subsection{Method \code{approve_agent_spec_proposal()}}{
-Approve a stored agent-spec proposal and optionally approve its linked
+\subsection{\code{Scaffolder$approve_agent_spec_proposal()}}{
+  Approve a stored agent-spec proposal and optionally approve its linked
 workflow proposal.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$approve_agent_spec_proposal(
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$approve_agent_spec_proposal(
   proposal_id,
   approve_linked_workflow = TRUE
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{proposal_id}}{Workflow proposal identifier.}
-
-\item{\code{approve_linked_workflow}}{Whether linked workflow proposals should be
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{proposal_id}}{Workflow proposal identifier.}
+      \item{\code{approve_linked_workflow}}{Whether linked workflow proposals should be
 approved when approving an agent-spec proposal.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-approve_agent_spec"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-approve_agent_spec}{}}}
-\subsection{Method \code{approve_agent_spec()}}{
-Approve an agent spec built from the current scaffolding state.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$approve_agent_spec(
+\subsection{\code{Scaffolder$approve_agent_spec()}}{
+  Approve an agent spec built from the current scaffolding state.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$approve_agent_spec(
   agent_name = "agentr-agent",
   summary = NULL,
   state_requirements = list(),
   interfaces = list(),
   implementation_targets = list(),
   metadata = list()
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{agent_name}}{Agent name used by \verb{$approve_agent_spec()}.}
-
-\item{\code{summary}}{Optional task summary used by \verb{$evaluate_task()}.}
-
-\item{\code{state_requirements}}{State requirements used by \verb{$approve_agent_spec()}.}
-
-\item{\code{interfaces}}{Interfaces used by \verb{$approve_agent_spec()}.}
-
-\item{\code{implementation_targets}}{Implementation targets used by
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{agent_name}}{Agent name used by \verb{$approve_agent_spec()}.}
+      \item{\code{summary}}{Optional task summary used by \verb{$evaluate_task()}.}
+      \item{\code{state_requirements}}{State requirements used by \verb{$approve_agent_spec()}.}
+      \item{\code{interfaces}}{Interfaces used by \verb{$approve_agent_spec()}.}
+      \item{\code{implementation_targets}}{Implementation targets used by
 \verb{$approve_agent_spec()}.}
+      \item{\code{metadata}}{Agent-spec metadata used by \verb{$approve_agent_spec()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
+}
 
-\item{\code{metadata}}{Agent-spec metadata used by \verb{$approve_agent_spec()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-agent_spec"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-agent_spec}{}}}
-\subsection{Method \code{agent_spec()}}{
-Return the approved agent spec or a draft spec built from current state.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$agent_spec()}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$agent_spec()}}{
+  Return the approved agent spec or a draft spec built from current state.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$agent_spec()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-propose_workflow"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-propose_workflow}{}}}
-\subsection{Method \code{propose_workflow()}}{
-Store a pending workflow proposal for preview and review.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$propose_workflow(workflow, source = "model", notes = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{workflow}}{Proposed workflow used by proposal methods.}
-
-\item{\code{source}}{Discussion source used by \verb{$discuss_task()}.}
-
-\item{\code{source}}{Proposal source used by proposal methods.}
-
-\item{\code{notes}}{Optional decomposition notes accepted directly by
+\subsection{\code{Scaffolder$propose_workflow()}}{
+  Store a pending workflow proposal for preview and review.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$propose_workflow(workflow, source = "model", notes = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{workflow}}{Proposed workflow used by proposal methods.}
+      \item{\code{source}}{Discussion source used by \verb{$discuss_task()}.}
+      \item{\code{source}}{Proposal source used by proposal methods.}
+      \item{\code{notes}}{Optional decomposition notes accepted directly by
 \verb{$decompose_task()}.}
+      \item{\code{notes}}{Optional review notes.}
+      \item{\code{notes}}{Optional proposal notes.}
+    }
+    \if{html}{\out{</div>}}
+  }
+}
 
-\item{\code{notes}}{Optional review notes.}
-
-\item{\code{notes}}{Optional proposal notes.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-list_workflow_proposals"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-list_workflow_proposals}{}}}
-\subsection{Method \code{list_workflow_proposals()}}{
-Return a summary table of stored workflow proposals.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$list_workflow_proposals(status = NULL)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$list_workflow_proposals()}}{
+  Return a summary table of stored workflow proposals.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$list_workflow_proposals(status = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{status}}{Review status used by \verb{$review_workflow()} and
+\verb{$review_node()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{status}}{Review status used by \verb{$review_workflow()} and
-\verb{$review_node()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-get_workflow_proposal"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-get_workflow_proposal}{}}}
-\subsection{Method \code{get_workflow_proposal()}}{
-Return a stored \code{WorkflowProposal} object by identifier.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$get_workflow_proposal(proposal_id)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$get_workflow_proposal()}}{
+  Return a stored \code{WorkflowProposal} object by identifier.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$get_workflow_proposal(proposal_id)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{proposal_id}}{Workflow proposal identifier.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{proposal_id}}{Workflow proposal identifier.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-approve_workflow_proposal"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-approve_workflow_proposal}{}}}
-\subsection{Method \code{approve_workflow_proposal()}}{
-Promote a stored workflow proposal to the live workflow and supersede
+\subsection{\code{Scaffolder$approve_workflow_proposal()}}{
+  Promote a stored workflow proposal to the live workflow and supersede
 older active proposals when applicable.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$approve_workflow_proposal(proposal_id)}\if{html}{\out{</div>}}
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$approve_workflow_proposal(proposal_id)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{proposal_id}}{Workflow proposal identifier.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{proposal_id}}{Workflow proposal identifier.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-discuss_workflow_proposal"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-discuss_workflow_proposal}{}}}
-\subsection{Method \code{discuss_workflow_proposal()}}{
-Attach free-form discussion feedback to a non-approved workflow proposal
+\subsection{\code{Scaffolder$discuss_workflow_proposal()}}{
+  Attach free-form discussion feedback to a non-approved workflow proposal
 and transition it into discussion state when needed.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$discuss_workflow_proposal(
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$discuss_workflow_proposal(
   proposal_id,
   feedback,
   source = "human",
   confidence = NA_real_
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{proposal_id}}{Workflow proposal identifier.}
+      \item{\code{feedback}}{Free-form discussion feedback used by \verb{$discuss_task()}.}
+      \item{\code{source}}{Discussion source used by \verb{$discuss_task()}.}
+      \item{\code{source}}{Proposal source used by proposal methods.}
+      \item{\code{confidence}}{Confidence value used by review/edit helpers.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{proposal_id}}{Workflow proposal identifier.}
-
-\item{\code{feedback}}{Free-form discussion feedback used by \verb{$discuss_task()}.}
-
-\item{\code{source}}{Discussion source used by \verb{$discuss_task()}.}
-
-\item{\code{source}}{Proposal source used by proposal methods.}
-
-\item{\code{confidence}}{Confidence value used by review/edit helpers.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-workflow_spec"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-workflow_spec}{}}}
-\subsection{Method \code{workflow_spec()}}{
-Validate and return the current workflow specification.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$workflow_spec()}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$workflow_spec()}}{
+  Validate and return the current workflow specification.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$workflow_spec()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-implementation_spec"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-implementation_spec}{}}}
-\subsection{Method \code{implementation_spec()}}{
-Return an implementation-facing summary of workflow nodes and rules.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$implementation_spec()}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$implementation_spec()}}{
+  Return an implementation-facing summary of workflow nodes and rules.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$implementation_spec()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-low_confidence_nodes"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-low_confidence_nodes}{}}}
-\subsection{Method \code{low_confidence_nodes()}}{
-Return workflow nodes whose confidence falls below the completion threshold.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$low_confidence_nodes()}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$low_confidence_nodes()}}{
+  Return workflow nodes whose confidence falls below the completion threshold.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$low_confidence_nodes()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-get_node"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-get_node}{}}}
-\subsection{Method \code{get_node()}}{
-Return a single workflow node by identifier.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$get_node(node_id)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$get_node()}}{
+  Return a single workflow node by identifier.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$get_node(node_id)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{node_id}}{Workflow node identifier used by node-specific methods.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-record_interaction"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-record_interaction}{}}}
-\subsection{Method \code{record_interaction()}}{
-Append an interaction record to the scaffolder log.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$record_interaction(type, payload)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$record_interaction()}}{
+  Append an interaction record to the scaffolder log.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$record_interaction(type, payload)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{type}}{Interaction type used by \verb{$record_interaction()}.}
+      \item{\code{payload}}{Interaction payload used by \verb{$record_interaction()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{type}}{Interaction type used by \verb{$record_interaction()}.}
-
-\item{\code{payload}}{Interaction payload used by \verb{$record_interaction()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-Scaffolder-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-Scaffolder-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Scaffolder$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{Scaffolder$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Scaffolder$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

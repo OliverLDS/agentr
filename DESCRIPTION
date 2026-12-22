@@ -9,6 +9,8 @@ Authors@R:
            role = c("aut", "cre"))
 Description: 
     Specification, review, and scaffolding helpers for AI agent systems.
+    Workspace templates help coding assistants resume human-directed
+    assignments across sessions, with or without predefined workflows.
     The package standardizes workflow, memory, knowledge, interface, proposal,
     and review artifacts so humans and coding assistants can infer, inspect,
     revise, and hand off task designs. It intentionally excludes communication
@@ -30,3 +32,4 @@ Suggests:
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.2.3
+Config/roxygen2/version: 8.0.0

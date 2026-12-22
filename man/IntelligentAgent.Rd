@@ -4,11 +4,6 @@
 \alias{IntelligentAgent}
 \title{IntelligentAgent}
 \description{
-IntelligentAgent
-
-IntelligentAgent
-}
-\details{
 Runtime-oriented container for an approved agent design.
 }
 \section{Methods}{
@@ -22,42 +17,43 @@ Runtime-oriented container for an approved agent design.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{id}}{Runtime identifier.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{id}}{Runtime identifier.}
 
-\item{\code{name}}{Human-readable agent name.}
+    \item{\code{name}}{Human-readable agent name.}
 
-\item{\code{spec}}{An \code{AgentSpec} object.}
+    \item{\code{spec}}{An \code{AgentSpec} object.}
 
-\item{\code{workflow}}{Current workflow specification.}
+    \item{\code{workflow}}{Current workflow specification.}
 
-\item{\code{subsystems}}{Selected \code{SubsystemSpec} object.}
+    \item{\code{subsystems}}{Selected \code{SubsystemSpec} object.}
 
-\item{\code{runtime_state}}{Free-form runtime state list.}
+    \item{\code{runtime_state}}{Free-form runtime state list.}
 
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{metadata}}{Free-form metadata list.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-IntelligentAgent-new}{\code{IntelligentAgent$new()}}
-\item \href{#method-IntelligentAgent-validate}{\code{IntelligentAgent$validate()}}
-\item \href{#method-IntelligentAgent-selected_subsystems}{\code{IntelligentAgent$selected_subsystems()}}
-\item \href{#method-IntelligentAgent-snapshot}{\code{IntelligentAgent$snapshot()}}
-\item \href{#method-IntelligentAgent-print}{\code{IntelligentAgent$print()}}
-\item \href{#method-IntelligentAgent-clone}{\code{IntelligentAgent$clone()}}
-}
+  \itemize{
+    \item \href{#method-IntelligentAgent-initialize}{\code{IntelligentAgent$new()}}
+    \item \href{#method-IntelligentAgent-validate}{\code{IntelligentAgent$validate()}}
+    \item \href{#method-IntelligentAgent-selected_subsystems}{\code{IntelligentAgent$selected_subsystems()}}
+    \item \href{#method-IntelligentAgent-snapshot}{\code{IntelligentAgent$snapshot()}}
+    \item \href{#method-IntelligentAgent-print}{\code{IntelligentAgent$print()}}
+    \item \href{#method-IntelligentAgent-clone}{\code{IntelligentAgent$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-IntelligentAgent-new"></a>}}
-\if{latex}{\out{\hypertarget{method-IntelligentAgent-new}{}}}
-\subsection{Method \code{new()}}{
-Create a runtime-oriented agent container from an \code{AgentSpec}.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IntelligentAgent$new(
+\if{html}{\out{<a id="method-IntelligentAgent-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-IntelligentAgent-initialize}{}}}
+\subsection{\code{IntelligentAgent$new()}}{
+  Create a runtime-oriented agent container from an \code{AgentSpec}.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{IntelligentAgent$new(
   id = "intelligent-agent",
   name = NULL,
   spec,
@@ -65,91 +61,96 @@ Create a runtime-oriented agent container from an \code{AgentSpec}.
   subsystems = NULL,
   runtime_state = list(),
   metadata = list()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{id}}{Runtime identifier.}
+      \item{\code{name}}{Human-readable agent name.}
+      \item{\code{spec}}{An \code{AgentSpec} object.}
+      \item{\code{workflow}}{Current workflow specification.}
+      \item{\code{subsystems}}{Selected \code{SubsystemSpec} object.}
+      \item{\code{runtime_state}}{Free-form runtime state list.}
+      \item{\code{metadata}}{Free-form metadata list.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{id}}{Runtime identifier.}
-
-\item{\code{name}}{Human-readable agent name.}
-
-\item{\code{spec}}{An \code{AgentSpec} object.}
-
-\item{\code{workflow}}{Current workflow specification.}
-
-\item{\code{subsystems}}{Selected \code{SubsystemSpec} object.}
-
-\item{\code{runtime_state}}{Free-form runtime state list.}
-
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-IntelligentAgent-validate"></a>}}
 \if{latex}{\out{\hypertarget{method-IntelligentAgent-validate}{}}}
-\subsection{Method \code{validate()}}{
-Validate the runtime container.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IntelligentAgent$validate()}\if{html}{\out{</div>}}
+\subsection{\code{IntelligentAgent$validate()}}{
+  Validate the runtime container.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{IntelligentAgent$validate()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-IntelligentAgent-selected_subsystems"></a>}}
 \if{latex}{\out{\hypertarget{method-IntelligentAgent-selected_subsystems}{}}}
-\subsection{Method \code{selected_subsystems()}}{
-Return the selected subsystem names.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IntelligentAgent$selected_subsystems()}\if{html}{\out{</div>}}
+\subsection{\code{IntelligentAgent$selected_subsystems()}}{
+  Return the selected subsystem names.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{IntelligentAgent$selected_subsystems()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-IntelligentAgent-snapshot"></a>}}
 \if{latex}{\out{\hypertarget{method-IntelligentAgent-snapshot}{}}}
-\subsection{Method \code{snapshot()}}{
-Return a serializable runtime snapshot.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IntelligentAgent$snapshot()}\if{html}{\out{</div>}}
+\subsection{\code{IntelligentAgent$snapshot()}}{
+  Return a serializable runtime snapshot.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{IntelligentAgent$snapshot()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-IntelligentAgent-print"></a>}}
 \if{latex}{\out{\hypertarget{method-IntelligentAgent-print}{}}}
-\subsection{Method \code{print()}}{
-Print a compact runtime summary.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IntelligentAgent$print(...)}\if{html}{\out{</div>}}
+\subsection{\code{IntelligentAgent$print()}}{
+  Print a compact runtime summary.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{IntelligentAgent$print(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Unused print arguments.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Unused print arguments.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-IntelligentAgent-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-IntelligentAgent-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{IntelligentAgent$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{IntelligentAgent$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{IntelligentAgent$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

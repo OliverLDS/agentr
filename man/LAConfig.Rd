@@ -4,11 +4,6 @@
 \alias{LAConfig}
 \title{LAConfig}
 \description{
-LAConfig
-
-LAConfig
-}
-\details{
 Configuration for Learning & Adaptation.
 }
 \section{Methods}{
@@ -21,113 +16,119 @@ Configuration for Learning & Adaptation.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{enabled}}{Whether the subsystem is enabled.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{enabled}}{Whether the subsystem is enabled.}
 
-\item{\code{learning_mode}}{Learning-mode label.}
+    \item{\code{learning_mode}}{Learning-mode label.}
 
-\item{\code{feedback_sources}}{Character vector of feedback sources.}
+    \item{\code{feedback_sources}}{Character vector of feedback sources.}
 
-\item{\code{persistence}}{Persistence mode for learned artifacts.}
+    \item{\code{persistence}}{Persistence mode for learned artifacts.}
 
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{metadata}}{Free-form metadata list.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-LAConfig-new}{\code{LAConfig$new()}}
-\item \href{#method-LAConfig-validate}{\code{LAConfig$validate()}}
-\item \href{#method-LAConfig-as_list}{\code{LAConfig$as_list()}}
-\item \href{#method-LAConfig-print}{\code{LAConfig$print()}}
-\item \href{#method-LAConfig-clone}{\code{LAConfig$clone()}}
-}
+  \itemize{
+    \item \href{#method-LAConfig-initialize}{\code{LAConfig$new()}}
+    \item \href{#method-LAConfig-validate}{\code{LAConfig$validate()}}
+    \item \href{#method-LAConfig-as_list}{\code{LAConfig$as_list()}}
+    \item \href{#method-LAConfig-print}{\code{LAConfig$print()}}
+    \item \href{#method-LAConfig-clone}{\code{LAConfig$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-LAConfig-new"></a>}}
-\if{latex}{\out{\hypertarget{method-LAConfig-new}{}}}
-\subsection{Method \code{new()}}{
-Create a learning and adaptation config.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LAConfig$new(
+\if{html}{\out{<a id="method-LAConfig-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-LAConfig-initialize}{}}}
+\subsection{\code{LAConfig$new()}}{
+  Create a learning and adaptation config.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{LAConfig$new(
   enabled = TRUE,
   learning_mode = "feedback_driven",
   feedback_sources = character(),
   persistence = "session",
   metadata = list()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{enabled}}{Whether the subsystem is enabled.}
+      \item{\code{learning_mode}}{Learning-mode label.}
+      \item{\code{feedback_sources}}{Character vector of feedback sources.}
+      \item{\code{persistence}}{Persistence mode for learned artifacts.}
+      \item{\code{metadata}}{Free-form metadata list.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{enabled}}{Whether the subsystem is enabled.}
-
-\item{\code{learning_mode}}{Learning-mode label.}
-
-\item{\code{feedback_sources}}{Character vector of feedback sources.}
-
-\item{\code{persistence}}{Persistence mode for learned artifacts.}
-
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-LAConfig-validate"></a>}}
 \if{latex}{\out{\hypertarget{method-LAConfig-validate}{}}}
-\subsection{Method \code{validate()}}{
-Validate the config.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LAConfig$validate()}\if{html}{\out{</div>}}
+\subsection{\code{LAConfig$validate()}}{
+  Validate the config.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{LAConfig$validate()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-LAConfig-as_list"></a>}}
 \if{latex}{\out{\hypertarget{method-LAConfig-as_list}{}}}
-\subsection{Method \code{as_list()}}{
-Return a serializable representation.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LAConfig$as_list()}\if{html}{\out{</div>}}
+\subsection{\code{LAConfig$as_list()}}{
+  Return a serializable representation.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{LAConfig$as_list()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-LAConfig-print"></a>}}
 \if{latex}{\out{\hypertarget{method-LAConfig-print}{}}}
-\subsection{Method \code{print()}}{
-Print a compact config summary.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LAConfig$print(...)}\if{html}{\out{</div>}}
+\subsection{\code{LAConfig$print()}}{
+  Print a compact config summary.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{LAConfig$print(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Unused print arguments.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Unused print arguments.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-LAConfig-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-LAConfig-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{LAConfig$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{LAConfig$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{LAConfig$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

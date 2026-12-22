@@ -26,11 +26,10 @@ agentr_workspace_paths <- function(workspace) {
   )
 }
 
-#' Initialize a generic `agentr` lifecycle workspace
+#' Initialize an operating or lifecycle workspace
 #'
-#' Creates workspace-scoped directories for specs, proposal states, prompts,
-#' reviews, traces, responses, and handoff prompts. It does not seed
-#' domain-specific content.
+#' Lifecycle mode creates directories for design and review artifacts.
+#' Operating mode installs a minimal AGENTS.md for coding-assistant sessions.
 #'
 #' @param workspace Workspace root directory.
 #' @param comment Optional lifecycle workspace note.

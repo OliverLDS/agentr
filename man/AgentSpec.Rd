@@ -4,11 +4,6 @@
 \alias{AgentSpec}
 \title{AgentSpec}
 \description{
-AgentSpec
-
-AgentSpec
-}
-\details{
 Public agent-design artifact combining workflow, memory, knowledge, state,
 interface, and optional subsystem diagnostic labels.
 }
@@ -26,61 +21,62 @@ interface, and optional subsystem diagnostic labels.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{task}}{Source task description.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{task}}{Source task description.}
 
-\item{\code{agent_name}}{Human-readable agent name.}
+    \item{\code{agent_name}}{Human-readable agent name.}
 
-\item{\code{summary}}{One-line agent summary.}
+    \item{\code{summary}}{One-line agent summary.}
 
-\item{\code{subsystems}}{A \code{SubsystemSpec} object.}
+    \item{\code{subsystems}}{A \code{SubsystemSpec} object.}
 
-\item{\code{workflow}}{Embedded workflow specification or \code{NULL}.}
+    \item{\code{workflow}}{Embedded workflow specification or \code{NULL}.}
 
-\item{\code{knowledge_spec}}{Embedded \code{KnowledgeSpec} or \code{NULL}.}
+    \item{\code{knowledge_spec}}{Embedded \code{KnowledgeSpec} or \code{NULL}.}
 
-\item{\code{memory_spec}}{Embedded \code{MemorySpec} or \code{NULL}.}
+    \item{\code{memory_spec}}{Embedded \code{MemorySpec} or \code{NULL}.}
 
-\item{\code{state_requirements}}{Free-form list of state requirements.}
+    \item{\code{state_requirements}}{Free-form list of state requirements.}
 
-\item{\code{state_spec}}{Optional structured state-spec list.}
+    \item{\code{state_spec}}{Optional structured state-spec list.}
 
-\item{\code{interfaces}}{Free-form list of interfaces.}
+    \item{\code{interfaces}}{Free-form list of interfaces.}
 
-\item{\code{interface_spec}}{Optional structured interface-spec list.}
+    \item{\code{interface_spec}}{Optional structured interface-spec list.}
 
-\item{\code{autonomy_spec}}{Optional structured autonomy-spec list.}
+    \item{\code{autonomy_spec}}{Optional structured autonomy-spec list.}
 
-\item{\code{autonomy_stage}}{Optional autonomy-stage label.}
+    \item{\code{autonomy_stage}}{Optional autonomy-stage label.}
 
-\item{\code{implementation_targets}}{Free-form list of implementation targets.}
+    \item{\code{implementation_targets}}{Free-form list of implementation targets.}
 
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{metadata}}{Free-form metadata list.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-AgentSpec-new}{\code{AgentSpec$new()}}
-\item \href{#method-AgentSpec-validate}{\code{AgentSpec$validate()}}
-\item \href{#method-AgentSpec-selected_subsystems}{\code{AgentSpec$selected_subsystems()}}
-\item \href{#method-AgentSpec-workflow_spec}{\code{AgentSpec$workflow_spec()}}
-\item \href{#method-AgentSpec-design_summary}{\code{AgentSpec$design_summary()}}
-\item \href{#method-AgentSpec-as_list}{\code{AgentSpec$as_list()}}
-\item \href{#method-AgentSpec-save}{\code{AgentSpec$save()}}
-\item \href{#method-AgentSpec-print}{\code{AgentSpec$print()}}
-\item \href{#method-AgentSpec-clone}{\code{AgentSpec$clone()}}
-}
+  \itemize{
+    \item \href{#method-AgentSpec-initialize}{\code{AgentSpec$new()}}
+    \item \href{#method-AgentSpec-validate}{\code{AgentSpec$validate()}}
+    \item \href{#method-AgentSpec-selected_subsystems}{\code{AgentSpec$selected_subsystems()}}
+    \item \href{#method-AgentSpec-workflow_spec}{\code{AgentSpec$workflow_spec()}}
+    \item \href{#method-AgentSpec-design_summary}{\code{AgentSpec$design_summary()}}
+    \item \href{#method-AgentSpec-as_list}{\code{AgentSpec$as_list()}}
+    \item \href{#method-AgentSpec-save}{\code{AgentSpec$save()}}
+    \item \href{#method-AgentSpec-print}{\code{AgentSpec$print()}}
+    \item \href{#method-AgentSpec-clone}{\code{AgentSpec$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-AgentSpec-new"></a>}}
-\if{latex}{\out{\hypertarget{method-AgentSpec-new}{}}}
-\subsection{Method \code{new()}}{
-Create an agent-design artifact.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentSpec$new(
+\if{html}{\out{<a id="method-AgentSpec-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-AgentSpec-initialize}{}}}
+\subsection{\code{AgentSpec$new()}}{
+  Create an agent-design artifact.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentSpec$new(
   task,
   agent_name = "agentr-agent",
   summary = NULL,
@@ -96,144 +92,147 @@ Create an agent-design artifact.
   autonomy_stage = NULL,
   implementation_targets = list(),
   metadata = list()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{task}}{Source task description.}
+      \item{\code{agent_name}}{Human-readable agent name.}
+      \item{\code{summary}}{One-line agent summary.}
+      \item{\code{subsystems}}{A \code{SubsystemSpec} object or list payload.}
+      \item{\code{workflow}}{Embedded workflow specification or \code{NULL}.}
+      \item{\code{knowledge_spec}}{Embedded \code{KnowledgeSpec} or \code{NULL}.}
+      \item{\code{memory_spec}}{Embedded \code{MemorySpec} or \code{NULL}.}
+      \item{\code{state_requirements}}{Free-form list of state requirements.}
+      \item{\code{state_spec}}{Optional structured state-spec list.}
+      \item{\code{interfaces}}{Free-form list of interfaces.}
+      \item{\code{interface_spec}}{Optional structured interface-spec list.}
+      \item{\code{autonomy_spec}}{Optional structured autonomy-spec list.}
+      \item{\code{autonomy_stage}}{Optional autonomy-stage label.}
+      \item{\code{implementation_targets}}{Free-form list of implementation targets.}
+      \item{\code{metadata}}{Free-form metadata list.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{task}}{Source task description.}
-
-\item{\code{agent_name}}{Human-readable agent name.}
-
-\item{\code{summary}}{One-line agent summary.}
-
-\item{\code{subsystems}}{A \code{SubsystemSpec} object or list payload.}
-
-\item{\code{workflow}}{Embedded workflow specification or \code{NULL}.}
-
-\item{\code{knowledge_spec}}{Embedded \code{KnowledgeSpec} or \code{NULL}.}
-
-\item{\code{memory_spec}}{Embedded \code{MemorySpec} or \code{NULL}.}
-
-\item{\code{state_requirements}}{Free-form list of state requirements.}
-
-\item{\code{state_spec}}{Optional structured state-spec list.}
-
-\item{\code{interfaces}}{Free-form list of interfaces.}
-
-\item{\code{interface_spec}}{Optional structured interface-spec list.}
-
-\item{\code{autonomy_spec}}{Optional structured autonomy-spec list.}
-
-\item{\code{autonomy_stage}}{Optional autonomy-stage label.}
-
-\item{\code{implementation_targets}}{Free-form list of implementation targets.}
-
-\item{\code{metadata}}{Free-form metadata list.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentSpec-validate"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentSpec-validate}{}}}
-\subsection{Method \code{validate()}}{
-Validate the agent design.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentSpec$validate()}\if{html}{\out{</div>}}
+\subsection{\code{AgentSpec$validate()}}{
+  Validate the agent design.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentSpec$validate()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentSpec-selected_subsystems"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentSpec-selected_subsystems}{}}}
-\subsection{Method \code{selected_subsystems()}}{
-Return the selected subsystem names.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentSpec$selected_subsystems()}\if{html}{\out{</div>}}
+\subsection{\code{AgentSpec$selected_subsystems()}}{
+  Return the selected subsystem names.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentSpec$selected_subsystems()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentSpec-workflow_spec"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentSpec-workflow_spec}{}}}
-\subsection{Method \code{workflow_spec()}}{
-Return the embedded workflow specification.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentSpec$workflow_spec()}\if{html}{\out{</div>}}
+\subsection{\code{AgentSpec$workflow_spec()}}{
+  Return the embedded workflow specification.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentSpec$workflow_spec()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentSpec-design_summary"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentSpec-design_summary}{}}}
-\subsection{Method \code{design_summary()}}{
-Return a one-row summary table.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentSpec$design_summary()}\if{html}{\out{</div>}}
+\subsection{\code{AgentSpec$design_summary()}}{
+  Return a one-row summary table.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentSpec$design_summary()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentSpec-as_list"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentSpec-as_list}{}}}
-\subsection{Method \code{as_list()}}{
-Return a serializable representation.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentSpec$as_list()}\if{html}{\out{</div>}}
+\subsection{\code{AgentSpec$as_list()}}{
+  Return a serializable representation.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentSpec$as_list()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentSpec-save"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentSpec-save}{}}}
-\subsection{Method \code{save()}}{
-Save the object with \code{save_agent()}.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentSpec$save(file_path)}\if{html}{\out{</div>}}
+\subsection{\code{AgentSpec$save()}}{
+  Save the object with \code{save_agent()}.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentSpec$save(file_path)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{file_path}}{Output path used by \verb{$save()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{file_path}}{Output path used by \verb{$save()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentSpec-print"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentSpec-print}{}}}
-\subsection{Method \code{print()}}{
-Print a compact agent-design summary.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentSpec$print(...)}\if{html}{\out{</div>}}
+\subsection{\code{AgentSpec$print()}}{
+  Print a compact agent-design summary.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentSpec$print(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Unused print arguments.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{...}}{Unused print arguments.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-AgentSpec-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-AgentSpec-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{AgentSpec$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{AgentSpec$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{AgentSpec$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

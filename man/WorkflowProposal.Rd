@@ -4,11 +4,6 @@
 \alias{WorkflowProposal}
 \title{WorkflowProposal}
 \description{
-WorkflowProposal
-
-WorkflowProposal
-}
-\details{
 Public workflow proposal object with explicit lifecycle state and persistence
 helpers.
 }
@@ -27,55 +22,56 @@ helpers.
 }
 
 \section{Public fields}{
-\if{html}{\out{<div class="r6-fields">}}
-\describe{
-\item{\code{id}}{Workflow proposal identifier.}
+  \if{html}{\out{<div class="r6-fields">}}
+  \describe{
+    \item{\code{id}}{Workflow proposal identifier.}
 
-\item{\code{status}}{Workflow proposal lifecycle status.}
+    \item{\code{status}}{Workflow proposal lifecycle status.}
 
-\item{\code{source}}{Proposal source label.}
+    \item{\code{source}}{Proposal source label.}
 
-\item{\code{notes}}{Optional proposal notes.}
+    \item{\code{notes}}{Optional proposal notes.}
 
-\item{\code{workflow}}{Proposed workflow specification.}
+    \item{\code{workflow}}{Proposed workflow specification.}
 
-\item{\code{discussion_rounds}}{Stored discussion rounds.}
+    \item{\code{discussion_rounds}}{Stored discussion rounds.}
 
-\item{\code{created_at}}{Proposal creation time.}
+    \item{\code{created_at}}{Proposal creation time.}
 
-\item{\code{updated_at}}{Latest proposal update time.}
+    \item{\code{updated_at}}{Latest proposal update time.}
 
-\item{\code{approved_at}}{Approval time.}
+    \item{\code{approved_at}}{Approval time.}
 
-\item{\code{superseded_by}}{Newer proposal id that superseded this proposal.}
+    \item{\code{superseded_by}}{Newer proposal id that superseded this proposal.}
 
-\item{\code{supersedes}}{Older proposal id superseded by this proposal.}
+    \item{\code{supersedes}}{Older proposal id superseded by this proposal.}
 
-\item{\code{rejected_at}}{Rejection time.}
-}
-\if{html}{\out{</div>}}
+    \item{\code{rejected_at}}{Rejection time.}
+  }
+  \if{html}{\out{</div>}}
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-WorkflowProposal-new}{\code{WorkflowProposal$new()}}
-\item \href{#method-WorkflowProposal-validate}{\code{WorkflowProposal$validate()}}
-\item \href{#method-WorkflowProposal-as_list}{\code{WorkflowProposal$as_list()}}
-\item \href{#method-WorkflowProposal-summary}{\code{WorkflowProposal$summary()}}
-\item \href{#method-WorkflowProposal-transition}{\code{WorkflowProposal$transition()}}
-\item \href{#method-WorkflowProposal-discuss}{\code{WorkflowProposal$discuss()}}
-\item \href{#method-WorkflowProposal-graph_data}{\code{WorkflowProposal$graph_data()}}
-\item \href{#method-WorkflowProposal-save}{\code{WorkflowProposal$save()}}
-\item \href{#method-WorkflowProposal-clone}{\code{WorkflowProposal$clone()}}
-}
+  \itemize{
+    \item \href{#method-WorkflowProposal-initialize}{\code{WorkflowProposal$new()}}
+    \item \href{#method-WorkflowProposal-validate}{\code{WorkflowProposal$validate()}}
+    \item \href{#method-WorkflowProposal-as_list}{\code{WorkflowProposal$as_list()}}
+    \item \href{#method-WorkflowProposal-summary}{\code{WorkflowProposal$summary()}}
+    \item \href{#method-WorkflowProposal-transition}{\code{WorkflowProposal$transition()}}
+    \item \href{#method-WorkflowProposal-discuss}{\code{WorkflowProposal$discuss()}}
+    \item \href{#method-WorkflowProposal-graph_data}{\code{WorkflowProposal$graph_data()}}
+    \item \href{#method-WorkflowProposal-save}{\code{WorkflowProposal$save()}}
+    \item \href{#method-WorkflowProposal-clone}{\code{WorkflowProposal$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-WorkflowProposal-new"></a>}}
-\if{latex}{\out{\hypertarget{method-WorkflowProposal-new}{}}}
-\subsection{Method \code{new()}}{
-Create a \code{WorkflowProposal}.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{WorkflowProposal$new(
+\if{html}{\out{<a id="method-WorkflowProposal-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-WorkflowProposal-initialize}{}}}
+\subsection{\code{WorkflowProposal$new()}}{
+  Create a \code{WorkflowProposal}.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{WorkflowProposal$new(
   id,
   workflow,
   status = "pending",
@@ -88,167 +84,167 @@ Create a \code{WorkflowProposal}.
   superseded_by = NA_character_,
   supersedes = NA_character_,
   rejected_at = as.POSIXct(NA)
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{id}}{Workflow proposal identifier.}
+      \item{\code{workflow}}{Proposed workflow specification.}
+      \item{\code{status}}{Workflow proposal lifecycle status.}
+      \item{\code{source}}{Proposal source label.}
+      \item{\code{notes}}{Optional proposal notes.}
+      \item{\code{discussion_rounds}}{Stored discussion rounds.}
+      \item{\code{created_at}}{Proposal creation time.}
+      \item{\code{updated_at}}{Latest proposal update time.}
+      \item{\code{approved_at}}{Approval time.}
+      \item{\code{superseded_by}}{Newer proposal id that superseded this proposal.}
+      \item{\code{supersedes}}{Older proposal id superseded by this proposal.}
+      \item{\code{rejected_at}}{Rejection time.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{id}}{Workflow proposal identifier.}
-
-\item{\code{workflow}}{Proposed workflow specification.}
-
-\item{\code{status}}{Workflow proposal lifecycle status.}
-
-\item{\code{source}}{Proposal source label.}
-
-\item{\code{notes}}{Optional proposal notes.}
-
-\item{\code{discussion_rounds}}{Stored discussion rounds.}
-
-\item{\code{created_at}}{Proposal creation time.}
-
-\item{\code{updated_at}}{Latest proposal update time.}
-
-\item{\code{approved_at}}{Approval time.}
-
-\item{\code{superseded_by}}{Newer proposal id that superseded this proposal.}
-
-\item{\code{supersedes}}{Older proposal id superseded by this proposal.}
-
-\item{\code{rejected_at}}{Rejection time.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-WorkflowProposal-validate"></a>}}
 \if{latex}{\out{\hypertarget{method-WorkflowProposal-validate}{}}}
-\subsection{Method \code{validate()}}{
-Validate the proposal.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{WorkflowProposal$validate()}\if{html}{\out{</div>}}
+\subsection{\code{WorkflowProposal$validate()}}{
+  Validate the proposal.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{WorkflowProposal$validate()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-WorkflowProposal-as_list"></a>}}
 \if{latex}{\out{\hypertarget{method-WorkflowProposal-as_list}{}}}
-\subsection{Method \code{as_list()}}{
-Return a serializable proposal record.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{WorkflowProposal$as_list()}\if{html}{\out{</div>}}
+\subsection{\code{WorkflowProposal$as_list()}}{
+  Return a serializable proposal record.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{WorkflowProposal$as_list()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-WorkflowProposal-summary"></a>}}
 \if{latex}{\out{\hypertarget{method-WorkflowProposal-summary}{}}}
-\subsection{Method \code{summary()}}{
-Return a one-row proposal summary.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{WorkflowProposal$summary()}\if{html}{\out{</div>}}
+\subsection{\code{WorkflowProposal$summary()}}{
+  Return a one-row proposal summary.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{WorkflowProposal$summary()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-WorkflowProposal-transition"></a>}}
 \if{latex}{\out{\hypertarget{method-WorkflowProposal-transition}{}}}
-\subsection{Method \code{transition()}}{
-Apply a valid lifecycle transition.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{WorkflowProposal$transition(
+\subsection{\code{WorkflowProposal$transition()}}{
+  Apply a valid lifecycle transition.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{WorkflowProposal$transition(
   to_status,
   timestamp = Sys.time(),
   superseded_by = NULL,
   supersedes = NULL
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{to_status}}{Target lifecycle status used by \verb{$transition()}.}
+      \item{\code{timestamp}}{Timestamp used by \verb{$transition()} and \verb{$discuss()}.}
+      \item{\code{superseded_by}}{Newer proposal id that superseded this proposal.}
+      \item{\code{supersedes}}{Older proposal id superseded by this proposal.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{to_status}}{Target lifecycle status used by \verb{$transition()}.}
-
-\item{\code{timestamp}}{Timestamp used by \verb{$transition()} and \verb{$discuss()}.}
-
-\item{\code{superseded_by}}{Newer proposal id that superseded this proposal.}
-
-\item{\code{supersedes}}{Older proposal id superseded by this proposal.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-WorkflowProposal-discuss"></a>}}
 \if{latex}{\out{\hypertarget{method-WorkflowProposal-discuss}{}}}
-\subsection{Method \code{discuss()}}{
-Append a discussion round to the proposal.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{WorkflowProposal$discuss(
+\subsection{\code{WorkflowProposal$discuss()}}{
+  Append a discussion round to the proposal.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{WorkflowProposal$discuss(
   feedback,
   source = "human",
   confidence = NA_real_,
   timestamp = Sys.time()
-)}\if{html}{\out{</div>}}
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{feedback}}{Discussion feedback used by \verb{$discuss()}.}
+      \item{\code{source}}{Proposal source label.}
+      \item{\code{confidence}}{Optional discussion confidence used by \verb{$discuss()}.}
+      \item{\code{timestamp}}{Timestamp used by \verb{$transition()} and \verb{$discuss()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{feedback}}{Discussion feedback used by \verb{$discuss()}.}
-
-\item{\code{source}}{Proposal source label.}
-
-\item{\code{confidence}}{Optional discussion confidence used by \verb{$discuss()}.}
-
-\item{\code{timestamp}}{Timestamp used by \verb{$transition()} and \verb{$discuss()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-WorkflowProposal-graph_data"></a>}}
 \if{latex}{\out{\hypertarget{method-WorkflowProposal-graph_data}{}}}
-\subsection{Method \code{graph_data()}}{
-Export graph-ready proposal workflow data.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{WorkflowProposal$graph_data()}\if{html}{\out{</div>}}
+\subsection{\code{WorkflowProposal$graph_data()}}{
+  Export graph-ready proposal workflow data.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{WorkflowProposal$graph_data()}
+    \if{html}{\out{</div>}}
+  }
 }
 
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-WorkflowProposal-save"></a>}}
 \if{latex}{\out{\hypertarget{method-WorkflowProposal-save}{}}}
-\subsection{Method \code{save()}}{
-Save the proposal to disk.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{WorkflowProposal$save(file_path)}\if{html}{\out{</div>}}
+\subsection{\code{WorkflowProposal$save()}}{
+  Save the proposal to disk.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{WorkflowProposal$save(file_path)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{file_path}}{File path used by \verb{$save()}.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{file_path}}{File path used by \verb{$save()}.}
-}
-\if{html}{\out{</div>}}
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-WorkflowProposal-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-WorkflowProposal-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{WorkflowProposal$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{WorkflowProposal$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{WorkflowProposal$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }
