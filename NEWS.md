@@ -1,5 +1,13 @@
 # agentr news
 
+## agentr 0.2.8.6
+
+Released: 2026-12-24
+
+- Added an offline editorial review vignette, synthetic fixtures, and an
+  executable comparison with an ordinary R analysis.
+- Documented existing-workspace adoption, application trials, and task scoping.
+
 ## agentr 0.2.8.5
 
 Released: 2026-12-22

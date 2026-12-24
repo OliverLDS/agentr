@@ -1,0 +1,6 @@
+# Xiaowei baseline (application session report)
+
+1. **The representative assignment.** Explain how to start vocabulary practice and locate saved attempts and scores without starting a session. The session traced `xw e` from the vocabulary input `../logs/def.jsonl` to a single typed answer. An exact case-sensitive match after trimming surrounding whitespace earns 1; other answers earn 0. The attempt and score summary share a `question_id`.
+2. **Actual files and directories accessed by a fresh session.** In order, the session opened agentr's `inst/guides/adopting_workspace.md`; listed the application root; read `README.md`; searched `human/bin/xw` and `human/README.md` together; searched the root for AGENTS.md and AGENTS.override.md; listed `tasks/exam_word/`; inspected its `run_exam_word.sh`, `README.md`, `runtime/exam_word.R`, and `resources/exam_word_helpers.R`; listed its `state/`; and checked field names in one record each from `state/exam_attempts.jsonl` and `state/exam_scores.jsonl`.
+3. **Errors, missing context, or additional human explanations required.** The task README described scoring as future work. The wrapper, implementation, and saved fields established current behavior. No agent instruction file was found. No hint, practice run, edit, or retry was needed.
+4. **Smallest change that improved the result.** None needed.

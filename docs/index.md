@@ -9,7 +9,11 @@ is not a runtime execution engine.
 
 ## Start Here
 
-- [Operating a persistent workspace](../inst/guides/operating_workspace.md)
+A single workspace can support open-ended assignments and repeatable tasks.
+
+- [Start a new agent workspace](../inst/guides/operating_workspace.md)
+- [Adopt agentr in an existing repository](../inst/guides/adopting_workspace.md)
+- [Evaluate adoption in Xiaowei and Vox](adoption_trials/README.md)
 - [Architecture](agent_architecture.md)
 - [Workflow Spec](workflow_spec.md)
 - [MemorySpec](memory_spec.md)
@@ -17,6 +21,8 @@ is not a runtime execution engine.
 - [Graph Representations](graph_representations.md)
 - [Spec Formats](spec_formats.md)
 - [R Function Examples](r_function_examples.md)
+- [Offline vignette: reviewing article-structure decisions](../vignettes/editorial-review.Rmd)
+- [Case selection and public reproduction commands](editorial_case_selection.md)
 
 ## Review And Lifecycle
 

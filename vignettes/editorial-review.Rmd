@@ -1,0 +1,102 @@
+---
+title: "Reviewing article-structure decisions across sessions"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Reviewing article-structure decisions across sessions}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+An editor asks: *How often did the local prediction match the selected
+article structure, and what did we agree to share?* The counts come from R;
+the scope of the answer comes from a workflow and its recorded decision.
+The package ships all three inputs. Try this in a fresh R session.
+
+```{r inputs}
+library(agentr)
+case_dir <- system.file("extdata", "editorial-review", package = "agentr",
+                        mustWork = TRUE)
+workflow <- workflow_spec_from_yaml(file.path(case_dir, "workflow_spec.yaml"))
+workflow$nodes[, c("id", "label", "human_required")]
+workflow$edges[, c("from", "to")]
+```
+
+The first two nodes capture choices and compute agreement. The release node
+requires human review. An assistant resuming the assignment can use that
+node ID to retrieve the earlier reviewer's decision.
+
+```{r review}
+records <- read_decision_traces(file.path(case_dir, "decisions.jsonl"))
+gate <- workflow$nodes$id[workflow$nodes$human_required]
+reviews <- Filter(function(x) x$workflow_node_id %in% gate, records)
+stopifnot(length(reviews) == 1L)
+decision <- reviews[[1L]]
+decision$human_decision
+decision$rationale
+```
+
+The reviewer approved aggregate counts for completed cases. Apply that
+criterion in ordinary R. A selected structure represents the historical
+choice; agreement measures how often the local prediction matched it.
+
+```{r summary}
+choices <- read.csv(file.path(case_dir, "choices.csv"), stringsAsFactors = FALSE)
+eligible <- subset(choices, completed)
+matches <- sum(eligible$selected == eligible$predicted)
+report <- data.frame(completed = nrow(eligible), matches = matches,
+                     agreement = matches / nrow(eligible))
+report
+stopifnot(report$completed == 4L, report$matches == 3L, report$agreement == 0.75)
+```
+
+One unfinished case was excluded. The public answer for this example is
+three matches among four completed cases (75%). The reason for the exclusion
+is recoverable even after the original conversation ends. This calculation
+does not measure article quality. The workflow and trace associate the
+reviewer's rationale with a specific step; the R code performs the analysis.
+
+## Comparison on the same assignment
+
+In an ordinary R project the maintainer could document the completed-case
+rule in the README, implement it in a script, and commit both to Git.
+Here is the baseline script's calculation using the same CSV:
+
+```{r baseline}
+plain <- read.csv(file.path(case_dir, "choices.csv"), stringsAsFactors = FALSE)
+baseline <- with(subset(plain, completed), mean(selected == predicted))
+stopifnot(identical(baseline, report$agreement))
+baseline
+```
+
+Either project can answer the numerical question (0.75). For the second
+question, an analyst in the plain project can search the README and Git
+history for the review decision. In the agentr example a fresh session can
+follow the workspace instructions, load the workflow, find the human gate,
+and retrieve a record by its node ID. The preceding chunks demonstrate that
+lookup. The record provides the human decision and rationale separately from
+the code that calculates the summary. Git can version all three fixtures.
+This example tests the lookup and numerical agreement; it supplies no
+timings or comparative evidence about assistant productivity.
+
+If recomputation becomes expensive, [targets](https://docs.ropensci.org/targets/)
+could track `choices.csv` as a file target, then the eligible rows and
+summary as downstream targets. A change to the CSV would invalidate its
+dependent calculations. A separate release-report target could depend on
+the summary, the workflow YAML and the review JSONL. Editing the review
+rationale alone would then invalidate that report while leaving the count
+available from cache. A human still supplies the decision. This is a
+possible division of work; the example above runs directly in R.
+
+## Relationship to the public exhibition
+
+This miniature uses original synthetic fixtures distributed with agentr
+under its MIT license. Its publication decision is fictional. The motivating
+[Zelina exhibition](https://github.com/OliverLDS/article-structure-decision-trace-demo/tree/c0acef8cea2d14b5fe44bf646168c1c2c6b7692c)
+includes a separate, reproducible classifier example. At that revision,
+`Rscript --vanilla run_demo.R` trains on 18 synthetic traces and evaluates
+six later cases. Five predictions match the logged label and two cases are
+deferred. The upstream miniature uses R and the recommended nnet package;
+the agentr workflow and review record shown above model the review step.
+The exhibition also publishes dated aggregates from operational logs. Those
+aggregates can be inspected publicly; recomputing them requires private
+inputs. All chunks in this vignette run offline, without a live assistant.

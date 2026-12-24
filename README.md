@@ -7,15 +7,18 @@ project, infer or revise specs, render review HTML, and implement code against
 approved designs.
 
 A persistent agent can also operate directly from a human assignment in a
-fresh coding-assistant session. Start with a workspace containing `AGENTS.md`
-and add durable records as needed. See the [operating guide and two-session example](https://github.com/OliverLDS/agentr/blob/main/inst/guides/operating_workspace.md).
+fresh coding-assistant session. Open-ended assignments and repeatable tasks
+can share a workspace and its records. Choose the entry path for your project:
+
+- [Start a new agent workspace](https://github.com/OliverLDS/agentr/blob/main/inst/guides/operating_workspace.md) with a minimal `AGENTS.md`.
+- [Adopt agentr in an existing repository](https://github.com/OliverLDS/agentr/blob/main/inst/guides/adopting_workspace.md) by mapping its current commands, tasks, and records.
 
 `agentr` is not a provider-specific LLM client, communication backend,
 domain-specific agent, or full execution engine. It supplies the spec shapes,
 renderers, validators, prompt contracts, and guidance that make agentic systems
 reviewable and portable across downstream runtimes.
 
-## Recommended Workflow
+## Developing a Repeatable Task
 
 The recommended end-to-end path is coding-assistant scaffolding:
 
@@ -38,6 +41,7 @@ needed.
 
 Start with:
 
+- Run the offline editorial decision-trace example with `vignette("editorial-review", package = "agentr")` in an installation with vignettes.
 - [Coding Assistant Scaffolding](https://github.com/OliverLDS/agentr/blob/main/docs/coding_assistant_scaffolding.md)
 - [Full-Stack Task Spec Inference Guide](https://github.com/OliverLDS/agentr/blob/main/inst/guides/full_stack_task_spec_inference.md)
 - [Workflow-Only Task Spec Inference Guide](https://github.com/OliverLDS/agentr/blob/main/inst/guides/workflow_only_task_spec_inference.md)

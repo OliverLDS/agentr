@@ -18,3 +18,7 @@ Data frame with spec type, path, and existence flag.
 \description{
 Discover task-local spec files
 }
+\examples{
+available <- discover_task_specs(tempdir())
+stopifnot(all(c("type", "path", "exists") \%in\% names(available)))
+}

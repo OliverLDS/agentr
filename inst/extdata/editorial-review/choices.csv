@@ -1,0 +1,6 @@
+case_id,completed,selected,predicted
+example_a,TRUE,comparison,comparison
+example_b,TRUE,evidence,mechanism
+example_c,FALSE,mechanism,mechanism
+example_d,TRUE,mechanism,mechanism
+example_e,TRUE,evidence,evidence

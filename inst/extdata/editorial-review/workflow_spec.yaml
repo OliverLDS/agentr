@@ -1,0 +1,19 @@
+task: Review article structure choices before sharing aggregate results
+metadata:
+  source: synthetic vignette
+nodes:
+  - id: capture
+    label: Record the selected structure and local prediction
+    human_required: false
+  - id: summarize
+    label: Compare predictions for completed articles
+    human_required: false
+  - id: release
+    label: Review the proposed public summary
+    human_required: true
+    rule_spec: Share aggregate counts only after human review.
+edges:
+  - from: capture
+    to: summarize
+  - from: summarize
+    to: release

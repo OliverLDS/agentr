@@ -35,6 +35,9 @@ task_spec_paths <- function(task_dir, docs_dir = "docs") {
 #'   absolute path.
 #'
 #' @return Data frame with spec type, path, and existence flag.
+#' @examples
+#' available <- discover_task_specs(tempdir())
+#' stopifnot(all(c("type", "path", "exists") %in% names(available)))
 #' @export
 discover_task_specs <- function(task_dir, docs_dir = "docs") {
   paths <- task_spec_paths(task_dir, docs_dir = docs_dir)
