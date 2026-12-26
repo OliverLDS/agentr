@@ -22,6 +22,11 @@ carry an optional graph-shaped representation of memory relationships.
 }
 }
 
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+memory$get_field("draft")
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

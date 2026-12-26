@@ -1,5 +1,41 @@
 # Function Index
 
+## Choosing an entry point
+
+The 0.2.8.7 audit covers 149 exported functions and 24 R6 classes. Each
+has an example in R help. For example, run `example(new_workflow_spec)`
+or `example(KnowledgeProposalState)` in a session with agentr attached.
+
+| Goal | Start here | Next step |
+| --- | --- | --- |
+| Start a persistent workspace | `init_agentr_workspace(path, mode = "operating")` | Adapt AGENTS.md and try the [two-session example](../inst/guides/operating_workspace.md). |
+| Explore an existing task | `discover_task_specs()`, `load_task_specs()` | Validate the files with `validate_task_specs()` and render a local preview with `render_task_preview()`. |
+| Describe a workflow in R | `workflow_node()`, `workflow_edge()`, `new_workflow_spec()` | Inspect `workflow_graph_data()` or save editable YAML with `save_workflow_spec_yaml()`. |
+| Record domain input and persistent state | `KnowledgeSpec$new()`, `MemorySpec$new()` | Attach them to `AgentSpec$new()` when a combined design is useful. |
+| Review a decision | `build_design_review_data()`, `export_design_review_html()` | Read recorded decisions with `read_decision_traces()`. See the [offline example](../vignettes/editorial-review.Rmd). |
+
+### Advanced use
+
+Use `Scaffolder` and proposal states for explicit review and approval.
+For manual model exchanges, use the default lifecycle workspace and
+the [CLI guide](workspace_cli_lifecycle.md). Preview constrained messages
+before applying them. Subsystem configurations support design diagnostics.
+The state containers and affective helpers support interactive R sessions.
+Terminal examples request input only in interactive sessions. Plot examples
+use DiagrammeR when installed. The Graphviz renderers can return DOT text
+without a viewer.
+
+### Compatibility
+
+Existing workflow-only projects can continue to use workflow helpers directly.
+For new graph code use `knowledge_graph_data()`. The older
+`knowledge_graph_from_spec()` alias returns the same graph data.
+`PGConfig` retains the constructor names `planning_mode` and
+`decomposition_style` for perception and grounding settings. Existing
+Scaffolder scripts can use `$apply_human_feedback()` for structured edits.
+These compatibility notes describe supported entry points and carry no
+deprecation schedule.
+
 ## Core R6 Classes
 
 | Object | Purpose |

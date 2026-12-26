@@ -23,3 +23,6 @@ Numeric scalar.
 \description{
 Combine two emotion values
 }
+\examples{
+combine_emotions(0.4, 0.9, method = "geometric")
+}

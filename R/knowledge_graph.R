@@ -238,6 +238,10 @@
 #'   `nodes` and `edges`.
 #'
 #' @return A list with `nodes`, `edges`, and `metadata`.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' rules <- KnowledgeSpec$new(items = list(item))
+#' knowledge_graph_data(rules)$nodes
 #' @export
 knowledge_graph_data <- function(x) {
   if (inherits(x, "KnowledgeSpec")) {
@@ -258,6 +262,11 @@ knowledge_graph_data <- function(x) {
 #' @param x A [`KnowledgeSpec`], [`MemorySpec`], or graph representation list.
 #'
 #' @return A list with graph-ready `nodes`, `edges`, and `metadata`.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' rules <- KnowledgeSpec$new(items = list(item))
+#' graph <- knowledge_graph_from_spec(rules)
+#' graph$nodes
 #' @export
 knowledge_graph_from_spec <- function(x) {
   knowledge_graph_data(x)
@@ -362,6 +371,11 @@ knowledge_graph_from_spec <- function(x) {
 #' @param show_tooltips Whether to include Graphviz tooltip attributes.
 #'
 #' @return A Graphviz DOT string, `DiagrammeR` graph object, or SVG string.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' rules <- KnowledgeSpec$new(items = list(item))
+#' dot <- render_knowledge_graphviz(rules, as = "dot")
+#' cat(dot)
 #' @export
 render_knowledge_graphviz <- function(
   x,
@@ -411,6 +425,13 @@ render_knowledge_graphviz <- function(
 #' @param show_tooltips Whether to include Graphviz tooltip attributes.
 #'
 #' @return A `DiagrammeR` graph object.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' rules <- KnowledgeSpec$new(items = list(item))
+#' if (requireNamespace("DiagrammeR", quietly = TRUE)) {
+#'   graph <- plot_knowledge_graph(rules)
+#'   class(graph)
+#' }
 #' @export
 plot_knowledge_graph <- function(
   x,

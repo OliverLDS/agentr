@@ -19,3 +19,8 @@ Updated task-family workflow.
 \description{
 Add a child task to a task-family workflow
 }
+\examples{
+family <- new_task_family_workflow("reports", "Reports", "Prepare reports")
+child <- child_task_node("audit", "Audit", subworkflow_ref = "audit/docs/workflow_spec.yaml")
+add_child_task_node(family, child)$nodes$label
+}

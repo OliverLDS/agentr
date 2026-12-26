@@ -461,6 +461,10 @@
 #'   \item{`$record_interaction(type, payload)`}{Append an interaction event to the scaffolder log.}
 #' }
 #'
+#' @examples
+#' sc <- Scaffolder$new()
+#' sc$evaluate_task("Check totals")
+#' sc$task
 #' @export
 Scaffolder <- R6::R6Class(
   classname = "Scaffolder",

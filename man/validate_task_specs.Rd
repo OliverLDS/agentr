@@ -30,3 +30,11 @@ Data frame with one row per spec type.
 Validates conventional task-local YAML specs when present and reports missing
 or invalid files without mutating the task directory.
 }
+\examples{
+root <- tempfile()
+folder <- file.path(root, "tasks", "audit")
+dir.create(file.path(folder, "docs"), recursive = TRUE)
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+save_workflow_spec_yaml(flow, task_spec_paths(folder)$workflow)
+validate_task_specs(folder)
+}

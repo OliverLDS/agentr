@@ -15,6 +15,10 @@ Lightweight configuration for the cognitive layer inside \code{RWM}.
 }
 }
 
+\examples{
+config <- CognitiveConfig$new()
+config$as_list()
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

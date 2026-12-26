@@ -19,3 +19,7 @@ Updated workflow specification.
 \description{
 Set one workflow node owner
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+set_workflow_node_owner(flow, "check", "script")$nodes$owner
+}

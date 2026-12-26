@@ -19,3 +19,9 @@ Invisibly returns \code{TRUE}.
 \description{
 Save a workflow specification
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+path <- tempfile(fileext = ".rds")
+save_workflow_spec(flow, path)
+file.exists(path)
+}

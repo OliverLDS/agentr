@@ -22,3 +22,7 @@ Converts a nested R list, JSON-schema-like object, vector, or data frame into
 node and edge data frames. The output is a structural preview of the schema
 shape, not a validator.
 }
+\examples{
+schema <- list(type = "object", properties = list(total = list(type = "number")))
+schema_shape_graph_data(schema)$vertices
+}

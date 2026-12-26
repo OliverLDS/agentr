@@ -19,3 +19,10 @@ The validated feedback, invisibly.
 \description{
 Validate structured design feedback
 }
+\examples{
+note <- design_feedback_item(
+  target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+  issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+)
+validate_design_feedback(note)
+}

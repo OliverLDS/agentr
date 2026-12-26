@@ -15,3 +15,8 @@ The validated object, invisibly.
 \description{
 Validate a knowledge specification
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+rules <- KnowledgeSpec$new(items = list(item))
+validate_knowledge_spec(rules)
+}

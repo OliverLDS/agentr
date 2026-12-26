@@ -15,3 +15,8 @@ Parsed YAML content.
 \description{
 Load a YAML file
 }
+\examples{
+path <- tempfile(fileext = ".yaml")
+writeLines("units: kg", path)
+load_yaml_file(path)$units
+}

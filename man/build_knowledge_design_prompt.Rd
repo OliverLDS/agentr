@@ -17,3 +17,7 @@ Prompt string.
 \description{
 Build a knowledge design prompt
 }
+\examples{
+prompt <- build_knowledge_design_prompt(KnowledgeProposalState$new())
+nchar(prompt)
+}

@@ -49,6 +49,8 @@
 #' @param x Character vector of subsystem keys.
 #'
 #' @return Character vector containing canonical subsystem keys.
+#' @examples
+#' normalize_subsystem_key("RWM")
 #' @export
 normalize_subsystem_key <- function(x) {
   if (is.null(x)) {
@@ -252,6 +254,9 @@ normalize_subsystem_key <- function(x) {
 #'   \item{`$validate()`}{Validate the config.}
 #'   \item{`$as_list()`}{Return a serializable representation.}
 #' }
+#' @examples
+#' config <- CognitiveConfig$new()
+#' config$as_list()
 #' @export
 CognitiveConfig <- R6::R6Class(
   classname = "CognitiveConfig",
@@ -341,6 +346,9 @@ CognitiveConfig <- R6::R6Class(
 #'   \item{`$validate()`}{Validate the config.}
 #'   \item{`$as_list()`}{Return a serializable representation.}
 #' }
+#' @examples
+#' config <- AffectiveConfig$new()
+#' config$as_list()
 #' @export
 AffectiveConfig <- R6::R6Class(
   classname = "AffectiveConfig",
@@ -430,6 +438,9 @@ AffectiveConfig <- R6::R6Class(
 #'   \item{`$selected_layers()`}{Return the active inner layers.}
 #'   \item{`$as_list()`}{Return a serializable representation.}
 #' }
+#' @examples
+#' config <- RWMConfig$new()
+#' config$as_list()
 #' @export
 RWMConfig <- R6::R6Class(
   classname = "RWMConfig",
@@ -531,6 +542,9 @@ RWMConfig <- R6::R6Class(
 #'   \item{`$validate()`}{Validate the config.}
 #'   \item{`$as_list()`}{Return a serializable representation.}
 #' }
+#' @examples
+#' config <- PGConfig$new()
+#' config$as_list()
 #' @export
 PGConfig <- R6::R6Class(
   classname = "PGConfig",
@@ -608,6 +622,9 @@ PGConfig <- R6::R6Class(
 #'   \item{`$validate()`}{Validate the config.}
 #'   \item{`$as_list()`}{Return a serializable representation.}
 #' }
+#' @examples
+#' config <- AEConfig$new()
+#' config$as_list()
 #' @export
 AEConfig <- R6::R6Class(
   classname = "AEConfig",
@@ -684,6 +701,9 @@ AEConfig <- R6::R6Class(
 #'   \item{`$validate()`}{Validate the config.}
 #'   \item{`$as_list()`}{Return a serializable representation.}
 #' }
+#' @examples
+#' config <- IACConfig$new()
+#' config$as_list()
 #' @export
 IACConfig <- R6::R6Class(
   classname = "IACConfig",
@@ -767,6 +787,9 @@ IACConfig <- R6::R6Class(
 #'   \item{`$validate()`}{Validate the config.}
 #'   \item{`$as_list()`}{Return a serializable representation.}
 #' }
+#' @examples
+#' config <- LAConfig$new()
+#' config$as_list()
 #' @export
 LAConfig <- R6::R6Class(
   classname = "LAConfig",
@@ -861,6 +884,9 @@ LAConfig <- R6::R6Class(
 #'   \item{`$summary()`}{Return a one-row summary table.}
 #'   \item{`$as_list()`}{Return a serializable representation.}
 #' }
+#' @examples
+#' design <- SubsystemSpec$new(ae = AEConfig$new())
+#' design$as_list()$ae
 #' @export
 SubsystemSpec <- R6::R6Class(
   classname = "SubsystemSpec",
@@ -1030,6 +1056,9 @@ SubsystemSpec <- R6::R6Class(
 #'   \item{`$as_list()`}{Return a serializable representation.}
 #'   \item{`$save(file_path)`}{Save the object with `save_agent()`.}
 #' }
+#' @examples
+#' spec <- AgentSpec$new(task = "Audit", agent_name = "Reviewer")
+#' spec$agent_name
 #' @export
 AgentSpec <- R6::R6Class(
   classname = "AgentSpec",
@@ -1235,6 +1264,10 @@ AgentSpec <- R6::R6Class(
 #'   \item{`$approved_workflow()`}{Return the approved workflow, preferring the approved agent spec when present.}
 #'   \item{`$as_list()`}{Return a serializable representation.}
 #' }
+#' @examples
+#' spec <- AgentSpec$new(task = "Audit", agent_name = "Reviewer")
+#' state <- AgentScaffoldState$new(approved_agent_spec = spec)
+#' state$approved_agent_spec$task
 #' @export
 AgentScaffoldState <- R6::R6Class(
   classname = "AgentScaffoldState",
@@ -1346,6 +1379,10 @@ AgentScaffoldState <- R6::R6Class(
 #'   \item{`$selected_subsystems()`}{Return the selected subsystem names.}
 #'   \item{`$snapshot()`}{Return a serializable runtime snapshot.}
 #' }
+#' @examples
+#' spec <- AgentSpec$new(task = "Audit", agent_name = "Reviewer")
+#' agent <- IntelligentAgent$new(spec = spec)
+#' agent$name
 #' @export
 IntelligentAgent <- R6::R6Class(
   classname = "IntelligentAgent",

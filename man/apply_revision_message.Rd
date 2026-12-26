@@ -31,3 +31,13 @@ Mutated state object or preview result.
 Workflow revisions are previewed and stored as proposals; approved specs are
 not mutated by this function.
 }
+\examples{
+root <- tempfile("workspace")
+paths <- init_agentr_workspace(root)
+msg <- paste0(
+  '{"actions":[{"method":"decompose_task","args":{"nodes":',
+  '[{"id":"check","label":"Check totals"}]}}]}'
+)
+apply_initial_spec_message(root, "workflow", msg)
+apply_revision_message(root, "workflow", sub("Check totals", "Verify units", msg))
+}

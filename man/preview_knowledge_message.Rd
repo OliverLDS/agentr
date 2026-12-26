@@ -17,3 +17,12 @@ Preview list.
 \description{
 Preview a knowledge message
 }
+\examples{
+msg <- paste0(
+  '{"actions":[{"method":"propose_knowledge","args":',
+  '{"id":"units","type":"rule","raw_statement":"Check units."}}]}'
+)
+state <- KnowledgeProposalState$new()
+result <- preview_knowledge_message(state, msg)
+names(result)
+}

@@ -21,6 +21,11 @@ helpers.
 }
 }
 
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+proposal <- WorkflowProposal$new("draft", flow)
+proposal$status
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

@@ -48,3 +48,11 @@ When present, memory and narrative knowledge specs are included alongside the
 workflow graph. Graph-shaped knowledge is read from \code{knowledge_spec.yaml}
 when present.
 }
+\examples{
+root <- tempfile()
+folder <- file.path(root, "tasks", "audit")
+dir.create(file.path(folder, "docs"), recursive = TRUE)
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+save_workflow_spec_yaml(flow, task_spec_paths(folder)$workflow)
+render_task_preview(folder)
+}

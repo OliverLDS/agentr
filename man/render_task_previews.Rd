@@ -37,3 +37,11 @@ Scans a workspace for \code{workflow_spec.yaml} files under task-local \verb{doc
 directories and renders one review HTML file per discovered task. This helper
 only loads specs and writes review artifacts; it does not execute task code.
 }
+\examples{
+root <- tempfile()
+folder <- file.path(root, "tasks", "audit")
+dir.create(file.path(folder, "docs"), recursive = TRUE)
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+save_workflow_spec_yaml(flow, task_spec_paths(folder)$workflow)
+render_task_previews(root)
+}

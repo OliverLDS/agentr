@@ -12,3 +12,6 @@ Character vector of supported memory type labels.
 \description{
 Memory types
 }
+\examples{
+memory_types()
+}

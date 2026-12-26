@@ -36,3 +36,13 @@ Output prompt path.
 \description{
 Build a revision prompt into a workspace
 }
+\examples{
+root <- tempfile("workspace")
+paths <- init_agentr_workspace(root)
+msg <- paste0(
+  '{"actions":[{"method":"decompose_task","args":{"nodes":',
+  '[{"id":"check","label":"Check totals"}]}}]}'
+)
+apply_initial_spec_message(root, "workflow", msg)
+build_revision_prompt(root, "workflow", "Specify units.", node_id = "check")
+}

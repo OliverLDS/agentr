@@ -17,3 +17,8 @@ Named list of blended emotions.
 \description{
 Compute blended emotions from primary emotions
 }
+\examples{
+mood <- default_emotion_state()
+mood$primary[c("joy", "trust")] <- c(0.4, 0.9)
+compute_blended_emotions(mood$primary)$love
+}

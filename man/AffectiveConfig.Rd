@@ -15,6 +15,10 @@ Lightweight configuration for the affective layer inside \code{RWM}.
 }
 }
 
+\examples{
+config <- AffectiveConfig$new()
+config$as_list()
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

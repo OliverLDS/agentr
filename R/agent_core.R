@@ -25,6 +25,9 @@
 #'   \item{`$snapshot()`}{Return a serializable snapshot of the agent's core state.}
 #' }
 #'
+#' @examples
+#' core <- AgentCore$new(name = "Reviewer")
+#' core$snapshot()$name
 #' @export
 AgentCore <- R6::R6Class(
   classname = "AgentCore",

@@ -23,3 +23,8 @@ Prompt string.
 \description{
 Build a knowledge conflict-check prompt
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+prompt <- build_knowledge_conflict_check_prompt(KnowledgeSpec$new(), item)
+nchar(prompt)
+}

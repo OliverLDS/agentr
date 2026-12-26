@@ -7,6 +7,8 @@
 #' @param inertia Inertia factor between 0 and 1 for incremental updates.
 #'
 #' @return A named list.
+#' @examples
+#' default_emotion_state(inertia = 0.7)$primary
 #' @export
 default_emotion_state <- function(decay_rate = 0.98, inertia = 0.85) {
   list(
@@ -34,6 +36,9 @@ default_emotion_state <- function(decay_rate = 0.98, inertia = 0.85) {
 #' @param inertia Inertia factor between 0 and 1 for incremental updates.
 #'
 #' @return A named list.
+#' @examples
+#' set.seed(42)
+#' define_random_emotion_state(sparsity = 0.5)$primary
 #' @export
 define_random_emotion_state <- function(
   total_intensity = 1,
@@ -72,6 +77,10 @@ define_random_emotion_state <- function(
 #' @param current_time Reference time.
 #'
 #' @return Updated affective state list.
+#' @examples
+#' mood <- default_emotion_state()
+#' mood$primary["joy"] <- 0.8
+#' decay_emotion_state(mood, mood$last_update + 3600)$primary
 #' @export
 decay_emotion_state <- function(emotion_state, current_time = Sys.time()) {
   time_diff_hours <- as.numeric(
@@ -96,6 +105,8 @@ decay_emotion_state <- function(emotion_state, current_time = Sys.time()) {
 #' @param w2 Weight for `b` when `method = "weighted"`.
 #'
 #' @return Numeric scalar.
+#' @examples
+#' combine_emotions(0.4, 0.9, method = "geometric")
 #' @export
 combine_emotions <- function(a, b, method = "geometric", w1 = 0.5, w2 = 0.5) {
   as.numeric(switch(
@@ -114,6 +125,10 @@ combine_emotions <- function(a, b, method = "geometric", w1 = 0.5, w2 = 0.5) {
 #' @param method Combination method passed to [combine_emotions()].
 #'
 #' @return Named list of blended emotions.
+#' @examples
+#' mood <- default_emotion_state()
+#' mood$primary[c("joy", "trust")] <- c(0.4, 0.9)
+#' compute_blended_emotions(mood$primary)$love
 #' @export
 compute_blended_emotions <- function(primary, method = "geometric") {
   list(
@@ -137,6 +152,10 @@ compute_blended_emotions <- function(primary, method = "geometric") {
 #' @param method Combination method passed to [combine_emotions()].
 #'
 #' @return Character string.
+#' @examples
+#' mood <- default_emotion_state()
+#' mood$primary["joy"] <- 0.8
+#' describe_emotional_state(mood)
 #' @export
 describe_emotional_state <- function(
   emotion_state,
@@ -201,6 +220,9 @@ describe_emotional_state <- function(
 #'   \item{`$as_list()`}{Return the raw underlying affective-state list.}
 #' }
 #'
+#' @examples
+#' affect <- AffectiveState$new()
+#' affect$state$primary
 #' @export
 AffectiveState <- R6::R6Class(
   classname = "AffectiveState",

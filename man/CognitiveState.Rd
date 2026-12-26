@@ -23,6 +23,10 @@ inference engine.
 }
 }
 
+\examples{
+mind <- CognitiveState$new(goals = "Review totals")
+mind$goals
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

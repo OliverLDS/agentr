@@ -15,3 +15,7 @@ The validated field, invisibly.
 \description{
 Validate a memory field
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+validate_memory_field(field)
+}

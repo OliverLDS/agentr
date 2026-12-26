@@ -17,3 +17,12 @@ Mutated state object.
 \description{
 Apply a knowledge message
 }
+\examples{
+msg <- paste0(
+  '{"actions":[{"method":"propose_knowledge","args":',
+  '{"id":"units","type":"rule","raw_statement":"Check units."}}]}'
+)
+state <- KnowledgeProposalState$new()
+result <- apply_knowledge_message(state, msg)
+length(result$proposals)
+}

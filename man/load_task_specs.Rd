@@ -22,3 +22,11 @@ manifest.
 Loads conventional task-local YAML specs when present. Missing specs are
 returned as \code{NULL} unless \code{missing = "error"} is requested.
 }
+\examples{
+root <- tempfile()
+folder <- file.path(root, "tasks", "audit")
+dir.create(file.path(folder, "docs"), recursive = TRUE)
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+save_workflow_spec_yaml(flow, task_spec_paths(folder)$workflow)
+load_task_specs(folder)$workflow$task
+}

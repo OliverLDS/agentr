@@ -15,3 +15,11 @@ A \code{\link{KnowledgeSpec}} object.
 \description{
 Load a knowledge specification from YAML
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+rules <- KnowledgeSpec$new(items = list(item))
+path <- tempfile(fileext = ".yaml")
+save_knowledge_spec_yaml(rules, path)
+restored <- load_knowledge_spec_yaml(path)
+class(restored)
+}

@@ -21,3 +21,14 @@ Applies feedback through existing scaffolder review/discussion mechanisms
 when a scaffolder is supplied. Non-workflow feedback is preserved as
 structured design discussion metadata; it is not auto-executed.
 }
+\examples{
+sc <- Scaffolder$new()
+sc$evaluate_task("Check totals")
+sc$decompose_task(nodes = list(list(id = "check", label = "Check totals")))
+note <- design_feedback_item(
+  target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+  issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+)
+apply_design_feedback(sc, note)
+sc$workflow$nodes$review_status
+}

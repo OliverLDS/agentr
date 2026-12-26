@@ -48,3 +48,15 @@ Output prompt path.
 This creates a prompt for a coding assistant or implementation team. It does
 not execute the approved design.
 }
+\examples{
+root <- tempfile("workspace")
+paths <- init_agentr_workspace(root)
+msg <- paste0(
+  '{"actions":[{"method":"decompose_task","args":{"nodes":',
+  '[{"id":"check","label":"Check totals"}]}}]}'
+)
+apply_initial_spec_message(root, "workflow", msg)
+id <- list_workspace_proposals(root, "workflow")$id[1]
+approve_workspace_proposal(root, "workflow", id)
+build_workspace_implementation_prompt(root)
+}

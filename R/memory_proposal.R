@@ -27,6 +27,10 @@
 #' @param x Memory proposal record or object.
 #'
 #' @return The validated proposal, invisibly.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' validate_memory_proposal(MemoryProposal$new(memory))
 #' @export
 validate_memory_proposal <- function(x) {
   if (inherits(x, "MemoryProposal")) {
@@ -86,6 +90,11 @@ validate_memory_proposal <- function(x) {
 #' @param confidence Optional confidence label.
 #' @param timestamp Event timestamp.
 #' @param ... Unused.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' proposal <- MemoryProposal$new(memory)
+#' proposal$status
 #' @export
 MemoryProposal <- R6::R6Class(
   classname = "MemoryProposal",
@@ -276,6 +285,11 @@ MemoryProposal <- R6::R6Class(
 #' @param status Optional status filter.
 #' @param note Discussion or transition note.
 #' @param source Discussion source.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' state <- MemoryProposalState$new(memory)
+#' state$approved_spec()$get_field("draft")
 #' @export
 MemoryProposalState <- R6::R6Class(
   classname = "MemoryProposalState",

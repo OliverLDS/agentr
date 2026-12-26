@@ -21,3 +21,7 @@ The validated object, invisibly.
 \description{
 Validate a workflow specification
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+validate_workflow_spec(flow)
+}

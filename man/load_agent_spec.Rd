@@ -15,3 +15,10 @@ An \code{\link{AgentSpec}} object.
 \description{
 Loads a saved \code{\link{AgentSpec}} object from an \code{.rds} file.
 }
+\examples{
+spec <- AgentSpec$new(task = "Audit", agent_name = "Reviewer")
+path <- tempfile(fileext = ".rds")
+save_agent_spec(spec, path)
+restored <- load_agent_spec(path)
+class(restored)
+}

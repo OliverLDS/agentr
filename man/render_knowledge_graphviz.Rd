@@ -35,3 +35,9 @@ This helper renders graph-shaped knowledge or memory. It accepts a
 \code{\link{KnowledgeSpec}}, \code{\link{MemorySpec}}, or plain \code{list(nodes, edges, metadata)}
 graph representation. It does not require or create a separate graph spec.
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+rules <- KnowledgeSpec$new(items = list(item))
+dot <- render_knowledge_graphviz(rules, as = "dot")
+cat(dot)
+}

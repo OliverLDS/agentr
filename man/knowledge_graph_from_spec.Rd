@@ -17,3 +17,9 @@ This is a compatibility-oriented alias for \code{\link[=knowledge_graph_data]{kn
 longer returns a separate \code{KnowledgeGraphSpec}; graph is now a representation
 shape embedded in knowledge or memory specs.
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+rules <- KnowledgeSpec$new(items = list(item))
+graph <- knowledge_graph_from_spec(rules)
+graph$nodes
+}

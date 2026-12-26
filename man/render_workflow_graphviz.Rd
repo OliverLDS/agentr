@@ -40,3 +40,8 @@ A Graphviz DOT string, \code{DiagrammeR} graph object, or SVG string.
 Converts a workflow specification into a Graphviz-friendly representation.
 The DiagrammeR path is preferred for visual inspection of workflow DAGs.
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+dot <- render_workflow_graphviz(flow, as = "dot")
+cat(dot)
+}

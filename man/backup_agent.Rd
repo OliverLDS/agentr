@@ -18,3 +18,7 @@ Invisibly returns the backup file path.
 Saves a timestamped backup of an \code{agentr} core object to a specified
 directory.
 }
+\examples{
+path <- backup_agent(AgentCore$new(), tempfile())
+file.exists(path)
+}

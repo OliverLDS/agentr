@@ -32,6 +32,10 @@
 #' @param x Knowledge proposal record or object.
 #'
 #' @return Validated proposal, invisibly.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' proposal <- KnowledgeProposal$new(item)
+#' validate_knowledge_proposal(proposal)
 #' @export
 validate_knowledge_proposal <- function(x) {
   if (inherits(x, "KnowledgeProposal")) {
@@ -69,6 +73,23 @@ validate_knowledge_proposal <- function(x) {
 #' @field conflict_report Optional conflict report.
 #' @field history Lifecycle history.
 #' @field metadata Free-form metadata.
+#' @field created_at Creation timestamp.
+#' @field updated_at Most recent update timestamp.
+#' @field approved_at Approval timestamp, or `NA`.
+#' @field rejected_at Rejection timestamp, or `NA`.
+#' @field superseded_by ID of the replacement proposal, if any.
+#' @field supersedes ID of the proposal replaced by this one, if any.
+#' @param status Initial or requested lifecycle status.
+#' @param note Human-readable discussion or transition note.
+#' @param source Author of the discussion note.
+#' @param confidence Optional confidence label for the discussion.
+#' @param timestamp Time of the discussion or transition.
+#' @param ... Unused print arguments.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' proposal <- KnowledgeProposal$new(item)
+#' proposal$discuss("Specify which units to check.")
+#' proposal$status
 #' @export
 KnowledgeProposal <- R6::R6Class(
   classname = "KnowledgeProposal",

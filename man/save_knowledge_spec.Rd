@@ -19,3 +19,10 @@ Invisibly returns \code{TRUE}.
 \description{
 Save a knowledge specification
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+rules <- KnowledgeSpec$new(items = list(item))
+path <- tempfile(fileext = ".rds")
+save_knowledge_spec(rules, path)
+file.exists(path)
+}

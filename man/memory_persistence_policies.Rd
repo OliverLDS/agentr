@@ -12,3 +12,6 @@ Character vector of supported memory persistence policies.
 \description{
 Memory persistence policies
 }
+\examples{
+memory_persistence_policies()
+}

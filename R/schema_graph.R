@@ -193,6 +193,9 @@
 #' @param root_label Human-readable root node label.
 #'
 #' @return A list with `vertices` and `edges` data frames.
+#' @examples
+#' schema <- list(type = "object", properties = list(total = list(type = "number")))
+#' schema_shape_graph_data(schema)$vertices
 #' @export
 schema_shape_graph_data <- function(
   x,
@@ -238,6 +241,10 @@ schema_shape_graph_data <- function(
 #'   each memory field's `schema`.
 #'
 #' @return A list with `vertices` and `edges` data frames.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' memory_schema_graph_data(memory)$vertices
 #' @export
 memory_schema_graph_data <- function(x, include_field_schemas = TRUE) {
   validate_memory_spec(x)
@@ -418,6 +425,10 @@ memory_schema_graph_data <- function(x, include_field_schemas = TRUE) {
 #' @param show_tooltips Whether to include Graphviz tooltip attributes.
 #'
 #' @return A Graphviz DOT string, `DiagrammeR` graph object, or SVG string.
+#' @examples
+#' schema <- list(type = "object", properties = list(total = list(type = "number")))
+#' dot <- render_schema_shape_graphviz(schema, as = "dot")
+#' cat(dot)
 #' @export
 render_schema_shape_graphviz <- function(
   x,
@@ -479,6 +490,11 @@ render_schema_shape_graphviz <- function(
 #' @param show_tooltips Whether to include Graphviz tooltip attributes.
 #'
 #' @return A Graphviz DOT string, `DiagrammeR` graph object, or SVG string.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' dot <- render_memory_schema_graphviz(memory, as = "dot")
+#' cat(dot)
 #' @export
 render_memory_schema_graphviz <- function(
   x,

@@ -15,3 +15,8 @@ The validated object, invisibly.
 \description{
 Validate a design-review specification
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+review <- build_design_review_data(flow)
+validate_design_review_spec(review)
+}

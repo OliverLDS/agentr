@@ -23,3 +23,7 @@ Prompt string.
 \description{
 Build a memory schema prompt
 }
+\examples{
+prompt <- build_memory_schema_prompt("Remember the last draft.")
+nchar(prompt)
+}

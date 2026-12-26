@@ -39,3 +39,9 @@ Renders memory fields and, optionally, the schema shape of each field. The
 output is for inspection and review of memory design, not runtime memory
 execution.
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+dot <- render_memory_schema_graphviz(memory, as = "dot")
+cat(dot)
+}

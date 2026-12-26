@@ -20,3 +20,9 @@ Saves an \code{\link{AgentCore}}, \code{\link{CognitiveState}}, \code{\link{Affe
 \code{SubsystemSpec}, \code{MemorySpec}, \code{DesignReviewSpec}, \code{AgentScaffoldState},
 and \code{IntelligentAgent} are also supported.
 }
+\examples{
+core <- AgentCore$new(name = "Reviewer")
+path <- tempfile(fileext = ".rds")
+save_agent(core, path)
+file.exists(path)
+}

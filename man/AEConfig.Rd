@@ -15,6 +15,10 @@ Configuration for the action-execution subsystem.
 }
 }
 
+\examples{
+config <- AEConfig$new()
+config$as_list()
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

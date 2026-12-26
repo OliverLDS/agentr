@@ -16,6 +16,8 @@
 #' @param metadata Additional metadata.
 #'
 #' @return List suitable for `workflow$metadata$task_family`.
+#' @examples
+#' task_family_metadata("reports", "Reports", "Prepare reports", child_tasks = "audit")
 #' @export
 task_family_metadata <- function(
   id,
@@ -84,6 +86,9 @@ task_family_metadata <- function(
 #' @param trace_required Whether trace collection is required.
 #'
 #' @return One-row workflow node data frame.
+#' @examples
+#' child <- child_task_node("audit", "Audit", subworkflow_ref = "audit/docs/workflow_spec.yaml")
+#' child$label
 #' @export
 child_task_node <- function(
   id,
@@ -136,6 +141,9 @@ child_task_node <- function(
 #' @param metadata Additional root workflow metadata.
 #'
 #' @return `agentr_workflow_spec`.
+#' @examples
+#' family <- new_task_family_workflow("reports", "Reports", "Prepare reports")
+#' family$metadata$task_family
 #' @export
 new_task_family_workflow <- function(
   id,
@@ -184,6 +192,10 @@ new_task_family_workflow <- function(
 #' @param tags Optional tags for the child task.
 #'
 #' @return Updated task-family workflow.
+#' @examples
+#' family <- new_task_family_workflow("reports", "Reports", "Prepare reports")
+#' child <- child_task_node("audit", "Audit", subworkflow_ref = "audit/docs/workflow_spec.yaml")
+#' add_child_task_node(family, child)$nodes$label
 #' @export
 add_child_task_node <- function(workflow, node, tags = character()) {
   workflow <- validate_workflow_spec(workflow)

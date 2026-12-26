@@ -18,3 +18,10 @@ Invisibly returns \code{TRUE}.
 Saves an \code{agentr_workflow_proposal} object so it can be reviewed, approved,
 or visualized in a later session.
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+proposal <- WorkflowProposal$new("draft", flow)
+path <- tempfile(fileext = ".rds")
+save_workflow_proposal(proposal, path)
+file.exists(path)
+}

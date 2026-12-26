@@ -25,3 +25,7 @@ A list with \code{vertices} and \code{edges} data frames.
 Returns node and edge data frames in a shape that is directly usable by graph
 packages and renderers such as \code{DiagrammeR}.
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+workflow_graph_data(flow)$vertices
+}

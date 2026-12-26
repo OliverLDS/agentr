@@ -16,6 +16,10 @@ Configuration for the Reasoning & World Model subsystem.
 }
 }
 
+\examples{
+config <- RWMConfig$new()
+config$as_list()
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

@@ -20,3 +20,7 @@ Prompt string.
 \description{
 Build a knowledge elicitation prompt
 }
+\examples{
+prompt <- build_knowledge_elicitation_prompt("Review monthly reports.")
+nchar(prompt)
+}

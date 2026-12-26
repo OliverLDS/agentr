@@ -30,3 +30,13 @@ A standardized list with \code{applied_actions}, \code{workflow_after},
 Parses and dispatches a machine-readable scaffolder message into concrete
 calls on a \code{\link{Scaffolder}} instance.
 }
+\examples{
+msg <- paste0(
+  '{"actions":[{"method":"decompose_task","args":{"nodes":',
+  '[{"id":"check","label":"Check totals"}]}}]}'
+)
+sc <- Scaffolder$new()
+sc$evaluate_task("Check totals")
+result <- apply_scaffolder_message(sc, msg)
+names(result)
+}

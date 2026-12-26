@@ -61,3 +61,10 @@ JS/HTML review layer. They are intentionally structured rather than free
 text so they can be routed into workflow, memory, or knowledge revision
 prompts.
 }
+\examples{
+note <- design_feedback_item(
+  target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+  issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+)
+note$issue
+}

@@ -90,6 +90,10 @@
 #'   `TRUE`: referenced items only, all approved items, or all items.
 #'
 #' @return Character string prompt.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' prompt <- build_implementation_prompt(flow, language = "R")
+#' nchar(prompt)
 #' @export
 build_implementation_prompt <- function(
   x,
@@ -287,6 +291,9 @@ build_implementation_prompt <- function(
 #' @param extra_context Optional named list of additional context.
 #'
 #' @return Character string prompt.
+#' @examples
+#' prompt <- build_workflow_extraction_prompt("total <- sum(1:5)", language = "R")
+#' nchar(prompt)
 #' @export
 build_workflow_extraction_prompt <- function(
   code_context,
@@ -476,6 +483,9 @@ build_workflow_extraction_prompt <- function(
 #' @param extra_context Optional named list of additional context.
 #'
 #' @return Character string prompt.
+#' @examples
+#' prompt <- build_article_workflow_extraction_prompt("An editor checks units before release.")
+#' nchar(prompt)
 #' @export
 build_article_workflow_extraction_prompt <- function(
   article_context,

@@ -17,3 +17,7 @@ Updated workflow specification.
 \description{
 Mark a workflow node as agent-owned
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+mark_node_agent_owned(flow, "check")$nodes$owner
+}

@@ -15,3 +15,8 @@ The validated object, invisibly.
 \description{
 Validate a MemorySpec
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+validate_memory_spec(memory)
+}

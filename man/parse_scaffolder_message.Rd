@@ -16,3 +16,10 @@ Parsed list.
 Parses a machine-readable scaffolder message from JSON text or a \code{.json}
 file path into an R list.
 }
+\examples{
+msg <- paste0(
+  '{"actions":[{"method":"decompose_task","args":{"nodes":',
+  '[{"id":"check","label":"Check totals"}]}}]}'
+)
+parse_scaffolder_message(msg)$actions[[1]]$method
+}

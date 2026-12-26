@@ -17,3 +17,12 @@ Invisibly returns \code{TRUE}.
 \description{
 Save structured design feedback
 }
+\examples{
+note <- design_feedback_item(
+  target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+  issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+)
+path <- tempfile(fileext = ".json")
+save_design_feedback(list(note), path)
+file.exists(path)
+}

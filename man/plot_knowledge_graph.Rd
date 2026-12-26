@@ -29,3 +29,11 @@ A \code{DiagrammeR} graph object.
 \description{
 Plot a graph-shaped knowledge or memory representation
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+rules <- KnowledgeSpec$new(items = list(item))
+if (requireNamespace("DiagrammeR", quietly = TRUE)) {
+  graph <- plot_knowledge_graph(rules)
+  class(graph)
+}
+}

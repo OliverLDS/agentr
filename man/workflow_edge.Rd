@@ -41,3 +41,6 @@ One-row data frame.
 \description{
 Create a workflow edge record
 }
+\examples{
+workflow_edge("collect", "check", relation = "depends_on")
+}

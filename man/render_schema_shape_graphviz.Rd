@@ -40,3 +40,8 @@ A Graphviz DOT string, \code{DiagrammeR} graph object, or SVG string.
 Renders a structural preview of a nested schema object, such as a workflow
 node's \code{input_schema} or \code{output_schema}.
 }
+\examples{
+schema <- list(type = "object", properties = list(total = list(type = "number")))
+dot <- render_schema_shape_graphviz(schema, as = "dot")
+cat(dot)
+}

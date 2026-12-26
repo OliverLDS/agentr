@@ -15,3 +15,11 @@ Workflow proposal object.
 \description{
 Loads a previously saved workflow proposal from an \code{.rds} file.
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+proposal <- WorkflowProposal$new("draft", flow)
+path <- tempfile(fileext = ".rds")
+save_workflow_proposal(proposal, path)
+restored <- load_workflow_proposal(path)
+class(restored)
+}

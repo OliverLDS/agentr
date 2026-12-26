@@ -15,3 +15,11 @@ A list of validated design-feedback items.
 \description{
 Parse design feedback JSON
 }
+\examples{
+note <- design_feedback_item(
+  target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+  issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+)
+text <- jsonlite::toJSON(list(note), auto_unbox = TRUE)
+parse_design_feedback_json(text)
+}

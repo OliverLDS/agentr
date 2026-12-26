@@ -18,6 +18,10 @@ commented on, and converted back into structured feedback.
 }
 }
 
+\examples{
+review <- DesignReviewSpec$new(agent_name = "Reviewer")
+review$agent_name
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

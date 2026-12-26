@@ -259,6 +259,12 @@
 #' @param metadata Additional metadata list.
 #'
 #' @return A validated design-feedback item list.
+#' @examples
+#' note <- design_feedback_item(
+#'   target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+#'   issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+#' )
+#' note$issue
 #' @export
 design_feedback_item <- function(
   target,
@@ -309,6 +315,12 @@ design_feedback_item <- function(
 #'   warn when feedback target ids no longer exist in the reviewed design.
 #'
 #' @return The validated feedback, invisibly.
+#' @examples
+#' note <- design_feedback_item(
+#'   target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+#'   issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+#' )
+#' validate_design_feedback(note)
 #' @export
 validate_design_feedback <- function(x, review_spec = NULL) {
   if (is.data.frame(x)) {
@@ -365,6 +377,13 @@ validate_design_feedback <- function(x, review_spec = NULL) {
 #' @param x JSON string, parsed list, or `.json` file path.
 #'
 #' @return A list of validated design-feedback items.
+#' @examples
+#' note <- design_feedback_item(
+#'   target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+#'   issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+#' )
+#' text <- jsonlite::toJSON(list(note), auto_unbox = TRUE)
+#' parse_design_feedback_json(text)
 #' @export
 parse_design_feedback_json <- function(x) {
   x <- .parse_workflow_json_input(x, label = "Design feedback JSON")
@@ -454,6 +473,9 @@ parse_design_feedback_json <- function(x) {
 #' @param ... Arguments passed to [`DesignReviewSpec`]`$new()`.
 #'
 #' @return A [`DesignReviewSpec`] object.
+#' @examples
+#' review <- new_design_review_spec(agent_name = "Reviewer")
+#' review$agent_name
 #' @export
 new_design_review_spec <- function(...) {
   DesignReviewSpec$new(...)
@@ -495,6 +517,9 @@ new_design_review_spec <- function(...) {
 #'   \item{`$to_list()`}{Return a JSON-ready list.}
 #'   \item{`$print(...)`}{Print a compact summary.}
 #' }
+#' @examples
+#' review <- DesignReviewSpec$new(agent_name = "Reviewer")
+#' review$agent_name
 #' @export
 DesignReviewSpec <- R6::R6Class(
   classname = "DesignReviewSpec",
@@ -587,6 +612,10 @@ DesignReviewSpec <- R6::R6Class(
 #' @param x A [`DesignReviewSpec`] object or serializable design-review list.
 #'
 #' @return The validated object, invisibly.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' review <- build_design_review_data(flow)
+#' validate_design_review_spec(review)
 #' @export
 validate_design_review_spec <- function(x) {
   if (inherits(x, "DesignReviewSpec")) {
@@ -670,6 +699,10 @@ validate_design_review_spec <- function(x) {
 #' @param metadata Additional metadata list.
 #'
 #' @return A [`DesignReviewSpec`] object.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' review <- build_design_review_data(flow)
+#' review$workflow_graph$nodes
 #' @export
 build_design_review_data <- function(
   x = NULL,
@@ -783,6 +816,12 @@ build_design_review_data <- function(
 #' @param path Output `.rds` path.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' review <- build_design_review_data(flow)
+#' path <- tempfile(fileext = ".rds")
+#' save_design_review_spec(review, path)
+#' file.exists(path)
 #' @export
 save_design_review_spec <- function(x, path) {
   if (!inherits(x, "DesignReviewSpec")) {
@@ -798,6 +837,13 @@ save_design_review_spec <- function(x, path) {
 #' @param path Input `.rds` path.
 #'
 #' @return A [`DesignReviewSpec`] object.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' review <- build_design_review_data(flow)
+#' path <- tempfile(fileext = ".rds")
+#' save_design_review_spec(review, path)
+#' restored <- load_design_review_spec(path)
+#' class(restored)
 #' @export
 load_design_review_spec <- function(path) {
   x <- readRDS(path)
@@ -814,6 +860,14 @@ load_design_review_spec <- function(path) {
 #' @param path Output `.rds` path.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' note <- design_feedback_item(
+#'   target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+#'   issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+#' )
+#' path <- tempfile(fileext = ".json")
+#' save_design_feedback(list(note), path)
+#' file.exists(path)
 #' @export
 save_design_feedback <- function(x, path) {
   validate_design_feedback(x)
@@ -826,6 +880,15 @@ save_design_feedback <- function(x, path) {
 #' @param path Input `.rds` path.
 #'
 #' @return A design-feedback item or list of items.
+#' @examples
+#' note <- design_feedback_item(
+#'   target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+#'   issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+#' )
+#' path <- tempfile(fileext = ".json")
+#' save_design_feedback(list(note), path)
+#' restored <- load_design_feedback(path)
+#' class(restored)
 #' @export
 load_design_feedback <- function(path) {
   x <- readRDS(path)
@@ -854,6 +917,15 @@ load_design_feedback <- function(path) {
 #' @param review_spec Optional review spec used for target-id warnings.
 #'
 #' @return A non-mutating preview list.
+#' @examples
+#' sc <- Scaffolder$new()
+#' sc$evaluate_task("Check totals")
+#' sc$decompose_task(nodes = list(list(id = "check", label = "Check totals")))
+#' note <- design_feedback_item(
+#'   target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+#'   issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+#' )
+#' preview_design_feedback(sc, note)$actions
 #' @export
 preview_design_feedback <- function(x, feedback, review_spec = NULL) {
   items <- .design_feedback_items(feedback)
@@ -893,6 +965,16 @@ preview_design_feedback <- function(x, feedback, review_spec = NULL) {
 #' @param review_spec Optional review spec used for target-id warnings.
 #'
 #' @return The mutated `Scaffolder` object.
+#' @examples
+#' sc <- Scaffolder$new()
+#' sc$evaluate_task("Check totals")
+#' sc$decompose_task(nodes = list(list(id = "check", label = "Check totals")))
+#' note <- design_feedback_item(
+#'   target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+#'   issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+#' )
+#' apply_design_feedback(sc, note)
+#' sc$workflow$nodes$review_status
 #' @export
 apply_design_feedback <- function(x, feedback, review_spec = NULL) {
   if (!inherits(x, "Scaffolder")) {

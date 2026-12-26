@@ -9,6 +9,9 @@
 #' @param confidence_threshold Threshold for low-confidence highlighting.
 #'
 #' @return A list with `vertices` and `edges` data frames.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' workflow_graph_data(flow)$vertices
 #' @export
 workflow_graph_data <- function(
   x,
@@ -254,6 +257,10 @@ workflow_graph_data <- function(
 #'   same Graphviz rank.
 #'
 #' @return A Graphviz DOT string, `DiagrammeR` graph object, or SVG string.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' dot <- render_workflow_graphviz(flow, as = "dot")
+#' cat(dot)
 #' @export
 render_workflow_graphviz <- function(
   x,
@@ -314,6 +321,12 @@ render_workflow_graphviz <- function(
 #'   same Graphviz rank.
 #'
 #' @return A `DiagrammeR` graph object.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' if (requireNamespace("DiagrammeR", quietly = TRUE)) {
+#'   graph <- plot_workflow_graph(flow)
+#'   class(graph)
+#' }
 #' @export
 plot_workflow_graph <- function(
   x,

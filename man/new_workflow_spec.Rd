@@ -6,8 +6,7 @@
 \usage{
 new_workflow_spec(
   nodes = workflow_node("task", "Task"),
-  edges = data.frame(from = character(), to = character(), relation = character(),
-    stringsAsFactors = FALSE),
+  edges = .empty_workflow_edges(),
   task = NULL,
   metadata = list()
 )
@@ -28,4 +27,8 @@ An object of class \code{agentr_workflow_spec}.
 Workflow specifications are outputs of reasoning and scaffolding rather than
 fixed package logic. The object captures DAG-like workflow structure and the
 minimal metadata needed for downstream implementation translation.
+}
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+flow$nodes$label
 }

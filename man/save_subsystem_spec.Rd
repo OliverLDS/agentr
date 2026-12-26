@@ -17,3 +17,9 @@ Invisibly returns \code{TRUE}.
 \description{
 Saves a \code{\link{SubsystemSpec}} object to a specified \code{.rds} file.
 }
+\examples{
+design <- SubsystemSpec$new(ae = AEConfig$new())
+path <- tempfile(fileext = ".rds")
+save_subsystem_spec(design, path)
+file.exists(path)
+}

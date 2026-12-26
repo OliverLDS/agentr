@@ -19,6 +19,10 @@ Sparse diagnostic inventory of the selected agent subsystems.
 }
 }
 
+\examples{
+design <- SubsystemSpec$new(ae = AEConfig$new())
+design$as_list()$ae
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

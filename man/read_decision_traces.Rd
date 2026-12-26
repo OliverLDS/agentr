@@ -15,3 +15,12 @@ List of traces.
 \description{
 Read decision traces
 }
+\examples{
+trace <- create_decision_trace(
+  "review_1", "editor", "release",
+  human_decision = "Hold draft", rationale = "Units missing."
+)
+path <- tempfile(fileext = ".jsonl")
+append_decision_trace(trace, path)
+read_decision_traces(path)[[1]]$rationale
+}

@@ -48,3 +48,7 @@ A validated memory field list.
 \description{
 Create a memory field record
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+field$memory_type
+}

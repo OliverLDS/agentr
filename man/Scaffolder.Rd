@@ -54,6 +54,11 @@ explicit lifecycle state.
 }
 }
 
+\examples{
+sc <- Scaffolder$new()
+sc$evaluate_task("Check totals")
+sc$task
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

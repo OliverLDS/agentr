@@ -15,3 +15,7 @@ Validated item, invisibly.
 \description{
 Validate a knowledge specification item
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+validate_knowledge_item(item)
+}

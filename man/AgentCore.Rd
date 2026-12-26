@@ -18,6 +18,10 @@ elicitation.
 }
 }
 
+\examples{
+core <- AgentCore$new(name = "Reviewer")
+core$snapshot()$name
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

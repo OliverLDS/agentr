@@ -15,3 +15,6 @@ Rendered character string with ANSI styling.
 \description{
 Render markdown-like text for terminal output
 }
+\examples{
+cat(render_markdown_terminal("## Review totals"))
+}

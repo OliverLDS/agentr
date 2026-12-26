@@ -26,3 +26,7 @@ Updated workflow specification.
 \description{
 Set one workflow node automation status
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+set_workflow_node_automation_status(flow, "check", "manual")$nodes$automation_status
+}

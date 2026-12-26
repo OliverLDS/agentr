@@ -17,3 +17,10 @@ Invisibly returns \code{TRUE}.
 \description{
 Save a \code{MemorySpec} as JSON
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+path <- tempfile(fileext = ".json")
+save_memory_spec_json(memory, path)
+file.exists(path)
+}

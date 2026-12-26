@@ -16,3 +16,6 @@ Character vector containing canonical subsystem keys.
 Accepts canonical subsystem keys and legacy mixed-case variants, then returns
 the canonical keys used throughout \code{agentr}.
 }
+\examples{
+normalize_subsystem_key("RWM")
+}

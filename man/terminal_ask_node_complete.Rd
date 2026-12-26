@@ -17,3 +17,11 @@ A list containing the prompt and response.
 \description{
 Ask for workflow-node completeness in the terminal
 }
+\examples{
+sc <- Scaffolder$new()
+sc$evaluate_task("Check totals")
+sc$decompose_task(nodes = list(list(id = "check", label = "Check totals")))
+if (interactive()) {
+  terminal_ask_node_complete(sc, "check")
+}
+}

@@ -44,3 +44,6 @@ Task-family metadata describes a parent design space whose root workflow
 contains child-task nodes. It is stored under \code{workflow$metadata$task_family}
 so the workflow remains a normal \code{agentr_workflow_spec}.
 }
+\examples{
+task_family_metadata("reports", "Reports", "Prepare reports", child_tasks = "audit")
+}

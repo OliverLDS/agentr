@@ -1,6 +1,8 @@
 #' Check whether `inferencer` is available
 #'
 #' @return Logical scalar.
+#' @examples
+#' inferencer_available()
 #' @export
 inferencer_available <- function() {
   nzchar(system.file(package = "inferencer"))
@@ -14,6 +16,8 @@ inferencer_available <- function() {
 #' @param prompt_template Optional prompt template identifier.
 #'
 #' @return Named list.
+#' @examples
+#' inferencer_integration(profile = "editorial")
 #' @export
 inferencer_integration <- function(profile = NULL, prompt_template = NULL) {
   list(

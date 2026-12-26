@@ -18,3 +18,8 @@ A list with \code{nodes}, \code{edges}, and \code{metadata}.
 separate first-class spec. This helper returns graph-ready node and edge data
 from a \code{\link{KnowledgeSpec}}, \code{\link{MemorySpec}}, or plain \code{list(nodes, edges, metadata)} graph representation.
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+rules <- KnowledgeSpec$new(items = list(item))
+knowledge_graph_data(rules)$nodes
+}

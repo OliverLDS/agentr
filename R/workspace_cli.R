@@ -3,6 +3,8 @@
 #' @param workspace Workspace root directory.
 #'
 #' @return Named list of workspace paths.
+#' @examples
+#' agentr_workspace_paths(tempfile())$reviews
 #' @export
 agentr_workspace_paths <- function(workspace) {
   workspace <- .workspace_root(workspace)
@@ -38,6 +40,9 @@ agentr_workspace_paths <- function(workspace) {
 #'   preserving existing instructions. The default is `"lifecycle"`.
 #'
 #' @return Named workspace paths; operating mode returns `root` and `agents`.
+#' @examples
+#' paths <- init_agentr_workspace(tempfile(), mode = "operating")
+#' file.exists(paths$agents)
 #' @export
 init_agentr_workspace <- function(workspace, comment = NULL, create_readme = TRUE,
                                   mode = c("lifecycle", "operating")) {
@@ -98,6 +103,11 @@ init_agentr_workspace <- function(workspace, comment = NULL, create_readme = TRU
 #' @param agent_spec_path Optional path to an approved [`AgentSpec`] `.rds`.
 #'
 #' @return Named list containing initialized state objects.
+#' @examples
+#' root <- tempfile("workspace")
+#' paths <- init_agentr_workspace(root)
+#' states <- init_agentr_proposal_states(root)
+#' names(states)
 #' @export
 init_agentr_proposal_states <- function(workspace, agent_spec_path = NULL) {
   paths <- init_agentr_workspace(workspace, create_readme = FALSE)
@@ -136,6 +146,10 @@ init_agentr_proposal_states <- function(workspace, agent_spec_path = NULL) {
 #' @param format Prompt payload format.
 #'
 #' @return Output prompt path.
+#' @examples
+#' root <- tempfile("workspace")
+#' paths <- init_agentr_workspace(root)
+#' build_initial_spec_prompt(root, "workflow", "Review monthly totals.")
 #' @export
 build_initial_spec_prompt <- function(
   workspace,
@@ -186,6 +200,15 @@ build_initial_spec_prompt <- function(
 #' @param format Prompt payload format.
 #'
 #' @return Output prompt path.
+#' @examples
+#' root <- tempfile("workspace")
+#' paths <- init_agentr_workspace(root)
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' apply_initial_spec_message(root, "workflow", msg)
+#' build_revision_prompt(root, "workflow", "Specify units.", node_id = "check")
 #' @export
 build_revision_prompt <- function(
   workspace,
@@ -280,6 +303,15 @@ build_revision_prompt <- function(
 #' @param comment Optional initial task context for workflow or agent targets.
 #'
 #' @return Mutated state object.
+#' @examples
+#' root <- tempfile("workspace")
+#' paths <- init_agentr_workspace(root)
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' apply_initial_spec_message(root, "workflow", msg)
+#' list_workspace_proposals(root, "workflow")
 #' @export
 apply_initial_spec_message <- function(
   workspace,
@@ -345,6 +377,15 @@ apply_initial_spec_message <- function(
 #'   only node-detail actions for this node are accepted.
 #'
 #' @return Mutated state object or preview result.
+#' @examples
+#' root <- tempfile("workspace")
+#' paths <- init_agentr_workspace(root)
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' apply_initial_spec_message(root, "workflow", msg)
+#' apply_revision_message(root, "workflow", sub("Check totals", "Verify units", msg))
 #' @export
 apply_revision_message <- function(
   workspace,
@@ -439,6 +480,19 @@ apply_revision_message <- function(
 #' @param agent_spec_path Optional path to approved [`AgentSpec`] `.rds`.
 #'
 #' @return Preview result.
+#' @examples
+#' root <- tempfile("workspace")
+#' paths <- init_agentr_workspace(root)
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' apply_initial_spec_message(root, "workflow", msg)
+#' change <- paste0(
+#'   '{"actions":[{"method":"set_node_schema","args":{"node_id":"check",',
+#'   '"output_schema":{"type":"number"}}}]}'
+#' )
+#' apply_node_detail_message(root, "check", change)
 #' @export
 apply_node_detail_message <- function(
   workspace,
@@ -462,6 +516,15 @@ apply_node_detail_message <- function(
 #' @param status Optional status filter.
 #'
 #' @return Data frame summary.
+#' @examples
+#' root <- tempfile("workspace")
+#' paths <- init_agentr_workspace(root)
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' apply_initial_spec_message(root, "workflow", msg)
+#' list_workspace_proposals(root, "workflow", status = "pending")
 #' @export
 list_workspace_proposals <- function(
   workspace,
@@ -488,6 +551,17 @@ list_workspace_proposals <- function(
 #' @param agent_spec_path Optional path to approved [`AgentSpec`] `.rds`.
 #'
 #' @return Approved proposal or spec object.
+#' @examples
+#' root <- tempfile("workspace")
+#' paths <- init_agentr_workspace(root)
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' apply_initial_spec_message(root, "workflow", msg)
+#' id <- list_workspace_proposals(root, "workflow")$id[1]
+#' approve_workspace_proposal(root, "workflow", id)
+#' list_workspace_proposals(root, "workflow")$status
 #' @export
 approve_workspace_proposal <- function(
   workspace,
@@ -540,6 +614,17 @@ approve_workspace_proposal <- function(
 #' @param note Optional rejection note.
 #'
 #' @return Rejected proposal.
+#' @examples
+#' root <- tempfile("workspace")
+#' paths <- init_agentr_workspace(root)
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' apply_initial_spec_message(root, "workflow", msg)
+#' id <- list_workspace_proposals(root, "workflow")$id[1]
+#' reject_workspace_proposal(root, "workflow", id)
+#' list_workspace_proposals(root, "workflow")$status
 #' @export
 reject_workspace_proposal <- function(
   workspace,
@@ -591,6 +676,15 @@ reject_workspace_proposal <- function(
 #' @param edge_style Workflow edge style passed to [design_review_html()].
 #'
 #' @return Output HTML path.
+#' @examples
+#' root <- tempfile("workspace")
+#' paths <- init_agentr_workspace(root)
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' apply_initial_spec_message(root, "workflow", msg)
+#' export_workspace_design_review(root)
 #' @export
 export_workspace_design_review <- function(
   workspace,
@@ -656,6 +750,17 @@ export_workspace_design_review <- function(
 #' @param format Prompt format.
 #'
 #' @return Output prompt path.
+#' @examples
+#' root <- tempfile("workspace")
+#' paths <- init_agentr_workspace(root)
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' apply_initial_spec_message(root, "workflow", msg)
+#' id <- list_workspace_proposals(root, "workflow")$id[1]
+#' approve_workspace_proposal(root, "workflow", id)
+#' build_workspace_implementation_prompt(root)
 #' @export
 build_workspace_implementation_prompt <- function(
   workspace,

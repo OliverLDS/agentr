@@ -4,6 +4,10 @@
 #' @param simplifyVector Passed to [jsonlite::fromJSON()].
 #'
 #' @return Parsed JSON content.
+#' @examples
+#' path <- tempfile(fileext = ".json")
+#' writeLines('{"units":"kg"}', path)
+#' load_json_file(path)$units
 #' @export
 load_json_file <- function(path, simplifyVector = TRUE) {
   jsonlite::fromJSON(path, simplifyVector = simplifyVector)
@@ -163,6 +167,10 @@ load_json_file <- function(path, simplifyVector = TRUE) {
 #' @param path Path to a YAML file.
 #'
 #' @return Parsed YAML content.
+#' @examples
+#' path <- tempfile(fileext = ".yaml")
+#' writeLines("units: kg", path)
+#' load_yaml_file(path)$units
 #' @export
 load_yaml_file <- function(path) {
   yaml::read_yaml(path)

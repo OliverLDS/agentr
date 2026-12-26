@@ -54,6 +54,10 @@
 #'   \item{`$as_list()`}{Return a serializable state snapshot.}
 #' }
 #'
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' state <- WorkflowProposalState$new(approved_workflow = flow)
+#' state$approved_workflow$task
 #' @export
 WorkflowProposalState <- R6::R6Class(
   classname = "WorkflowProposalState",

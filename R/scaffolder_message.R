@@ -4,6 +4,8 @@
 #' request through a machine-readable scaffolding message.
 #'
 #' @return Character vector of allowed method names.
+#' @examples
+#' scaffolder_action_methods()
 #' @export
 scaffolder_action_methods <- function() {
   c(
@@ -717,6 +719,9 @@ scaffolder_action_methods <- function() {
 #'   interface.
 #'
 #' @return Character string prompt.
+#' @examples
+#' prompt <- build_scaffolder_prompt(Scaffolder$new(), task = "Check totals")
+#' nchar(prompt)
 #' @export
 build_scaffolder_prompt <- function(scaffolder, task = NULL, format = "json") {
   stopifnot(inherits(scaffolder, "Scaffolder"))
@@ -959,6 +964,10 @@ build_scaffolder_prompt <- function(scaffolder, task = NULL, format = "json") {
 #' @param format Prompt payload format. Use `"json"` or `"markdown"`.
 #'
 #' @return Character string prompt.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' prompt <- build_node_detail_prompt(flow, "check")
+#' nchar(prompt)
 #' @export
 build_node_detail_prompt <- function(
   workflow,
@@ -1102,6 +1111,11 @@ build_node_detail_prompt <- function(
 #' @param format Prompt payload format. Use `"json"` or `"markdown"`.
 #'
 #' @return Character string prompt.
+#' @examples
+#' sc <- Scaffolder$new()
+#' sc$evaluate_task("Check totals")
+#' prompt <- build_agent_design_prompt(sc)
+#' nchar(prompt)
 #' @export
 build_agent_design_prompt <- function(scaffolder, format = "json") {
   stopifnot(inherits(scaffolder, "Scaffolder"))
@@ -1267,6 +1281,12 @@ build_agent_design_prompt <- function(scaffolder, format = "json") {
 #' @param text Character string containing JSON or a path to a `.json` file.
 #'
 #' @return Parsed list.
+#' @examples
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' parse_scaffolder_message(msg)$actions[[1]]$method
 #' @export
 parse_scaffolder_message <- function(text) {
   if (!is.character(text) || length(text) != 1L || !nzchar(text)) {
@@ -1296,6 +1316,12 @@ parse_scaffolder_message <- function(text) {
 #' @param allowed_methods Character vector of allowed method names.
 #'
 #' @return The validated message, invisibly.
+#' @examples
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' validate_scaffolder_message(parse_scaffolder_message(msg))
 #' @export
 validate_scaffolder_message <- function(
   x,
@@ -1333,6 +1359,15 @@ validate_scaffolder_message <- function(
 #'
 #' @return A standardized list with `applied_actions`, `workflow_after`,
 #'   `human_prompts`, and `errors`.
+#' @examples
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' sc <- Scaffolder$new()
+#' sc$evaluate_task("Check totals")
+#' result <- apply_scaffolder_message(sc, msg)
+#' names(result)
 #' @export
 apply_scaffolder_message <- function(
   scaffolder,
@@ -1374,6 +1409,15 @@ apply_scaffolder_message <- function(
 #'
 #' @return A standardized list with `proposal_id`, `proposal`, `preview_dispatch`,
 #'   `workflow_after`, `human_prompts`, and `errors`.
+#' @examples
+#' msg <- paste0(
+#'   '{"actions":[{"method":"decompose_task","args":{"nodes":',
+#'   '[{"id":"check","label":"Check totals"}]}}]}'
+#' )
+#' sc <- Scaffolder$new()
+#' sc$evaluate_task("Check totals")
+#' result <- preview_scaffolder_message(sc, msg)
+#' names(result)
 #' @export
 preview_scaffolder_message <- function(
   scaffolder,
@@ -1428,6 +1472,12 @@ preview_scaffolder_message <- function(
 #'   [apply_scaffolder_message()].
 #'
 #' @return Data frame of human-facing prompts.
+#' @examples
+#' sc <- Scaffolder$new()
+#' sc$evaluate_task("Check totals")
+#' sc$decompose_task(nodes = list(list(id = "check", label = "Check totals")))
+#' sc$ask_human_rule("check")
+#' collect_scaffolder_questions(sc)
 #' @export
 collect_scaffolder_questions <- function(scaffolder, dispatch_result = NULL) {
   stopifnot(inherits(scaffolder, "Scaffolder"))

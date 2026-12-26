@@ -20,6 +20,10 @@ interface, and optional subsystem diagnostic labels.
 }
 }
 
+\examples{
+spec <- AgentSpec$new(task = "Audit", agent_name = "Reviewer")
+spec$agent_name
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

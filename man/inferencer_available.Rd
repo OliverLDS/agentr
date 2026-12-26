@@ -12,3 +12,6 @@ Logical scalar.
 \description{
 Check whether \code{inferencer} is available
 }
+\examples{
+inferencer_available()
+}

@@ -15,3 +15,10 @@ A \code{\link{SubsystemSpec}} object.
 \description{
 Loads a saved \code{\link{SubsystemSpec}} object from an \code{.rds} file.
 }
+\examples{
+design <- SubsystemSpec$new(ae = AEConfig$new())
+path <- tempfile(fileext = ".rds")
+save_subsystem_spec(design, path)
+restored <- load_subsystem_spec(path)
+class(restored)
+}

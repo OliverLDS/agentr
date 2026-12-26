@@ -29,3 +29,8 @@ Output prompt path.
 \description{
 Build an initial design prompt into a workspace
 }
+\examples{
+root <- tempfile("workspace")
+paths <- init_agentr_workspace(root)
+build_initial_spec_prompt(root, "workflow", "Review monthly totals.")
+}

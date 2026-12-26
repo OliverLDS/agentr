@@ -17,3 +17,11 @@ Converts the article-level JSON object produced from
 \code{\link[=build_article_workflow_extraction_prompt]{build_article_workflow_extraction_prompt()}} into one validated workflow
 specification per element of \code{workflows}.
 }
+\examples{
+text <- paste0(
+  '{"task":"Audit","nodes":[{"id":"check","label":"Check totals"}],',
+  '"edges":[],"metadata":{}}'
+)
+article <- paste0('{"article_task":"Audit","metadata":{},"workflows":[', text, ']}')
+article_workflow_specs_from_json(article)[[1]]$task
+}

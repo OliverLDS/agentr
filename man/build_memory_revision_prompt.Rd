@@ -23,3 +23,7 @@ Prompt string.
 \description{
 Build a memory revision prompt
 }
+\examples{
+prompt <- build_memory_revision_prompt(MemoryProposalState$new(), "Track draft IDs.")
+nchar(prompt)
+}

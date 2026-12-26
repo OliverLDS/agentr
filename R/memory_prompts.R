@@ -1,6 +1,8 @@
 #' List LLM-callable memory methods
 #'
 #' @return Character vector of allowed memory methods.
+#' @examples
+#' memory_action_methods()
 #' @export
 memory_action_methods <- function() {
   c(
@@ -23,6 +25,9 @@ memory_action_methods <- function() {
 #' @param format Output format, `"markdown"` or `"json"`.
 #'
 #' @return Prompt string.
+#' @examples
+#' prompt <- build_memory_schema_prompt("Remember the last draft.")
+#' nchar(prompt)
 #' @export
 build_memory_schema_prompt <- function(context = NULL, current_memory = NULL, format = c("markdown", "json")) {
   format <- match.arg(format)
@@ -74,6 +79,9 @@ build_memory_schema_prompt <- function(context = NULL, current_memory = NULL, fo
 #' @param format Output format, `"markdown"` or `"json"`.
 #'
 #' @return Prompt string.
+#' @examples
+#' prompt <- build_memory_revision_prompt(MemoryProposalState$new(), "Track draft IDs.")
+#' nchar(prompt)
 #' @export
 build_memory_revision_prompt <- function(memory_state, feedback = NULL, format = c("markdown", "json")) {
   format <- match.arg(format)
@@ -114,6 +122,13 @@ build_memory_revision_prompt <- function(memory_state, feedback = NULL, format =
 #' @param x JSON string, parsed list, or `.json` file path.
 #'
 #' @return Parsed memory message list.
+#' @examples
+#' msg <- paste0(
+#'   '{"actions":[{"method":"propose_memory_schema","args":{"memory_spec":',
+#'   '{"fields":[{"id":"draft","label":"Draft","memory_type":"context",',
+#'   '"persistence":"session"}]}}}]}'
+#' )
+#' parse_memory_message(msg)$actions[[1]]$method
 #' @export
 parse_memory_message <- function(x) {
   x <- .parse_workflow_json_input(x, label = "Memory JSON")
@@ -141,6 +156,15 @@ parse_memory_message <- function(x) {
 #' @param message Parsed or raw memory message.
 #'
 #' @return Preview list.
+#' @examples
+#' msg <- paste0(
+#'   '{"actions":[{"method":"propose_memory_schema","args":{"memory_spec":',
+#'   '{"fields":[{"id":"draft","label":"Draft","memory_type":"context",',
+#'   '"persistence":"session"}]}}}]}'
+#' )
+#' state <- MemoryProposalState$new()
+#' result <- preview_memory_message(state, msg)
+#' names(result)
 #' @export
 preview_memory_message <- function(state, message) {
   if (!inherits(state, "MemoryProposalState")) {
@@ -160,6 +184,15 @@ preview_memory_message <- function(state, message) {
 #' @param message Parsed or raw memory message.
 #'
 #' @return Mutated state object.
+#' @examples
+#' msg <- paste0(
+#'   '{"actions":[{"method":"propose_memory_schema","args":{"memory_spec":',
+#'   '{"fields":[{"id":"draft","label":"Draft","memory_type":"context",',
+#'   '"persistence":"session"}]}}}]}'
+#' )
+#' state <- MemoryProposalState$new()
+#' result <- apply_memory_message(state, msg)
+#' length(result$proposals)
 #' @export
 apply_memory_message <- function(state, message) {
   if (!inherits(state, "MemoryProposalState")) {

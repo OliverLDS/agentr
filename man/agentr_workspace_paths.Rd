@@ -15,3 +15,6 @@ Named list of workspace paths.
 \description{
 Return standard \code{agentr} workspace paths
 }
+\examples{
+agentr_workspace_paths(tempfile())$reviews
+}

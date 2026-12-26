@@ -17,3 +17,9 @@ Named list containing initialized state objects.
 \description{
 Initialize proposal-state artifacts for an \code{agentr} workspace
 }
+\examples{
+root <- tempfile("workspace")
+paths <- init_agentr_workspace(root)
+states <- init_agentr_proposal_states(root)
+names(states)
+}

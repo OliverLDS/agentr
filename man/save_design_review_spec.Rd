@@ -17,3 +17,10 @@ Invisibly returns \code{TRUE}.
 \description{
 Save a design-review specification
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+review <- build_design_review_data(flow)
+path <- tempfile(fileext = ".rds")
+save_design_review_spec(review, path)
+file.exists(path)
+}

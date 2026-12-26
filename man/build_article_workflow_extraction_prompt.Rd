@@ -52,3 +52,7 @@ Creates a prompt for a reasoning model to infer one or more
 \code{agentr}-compatible workflow specifications from an article describing
 agentic AI application cases, demonstrations, or methods.
 }
+\examples{
+prompt <- build_article_workflow_extraction_prompt("An editor checks units before release.")
+nchar(prompt)
+}

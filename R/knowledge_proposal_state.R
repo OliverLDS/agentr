@@ -31,6 +31,17 @@
 #' @field approved_knowledge_spec Approved [`KnowledgeSpec`].
 #' @field proposals Named list of [`KnowledgeProposal`] objects.
 #' @field history Proposal-state history.
+#' @param proposal A knowledge proposal object or its serialized record.
+#' @param proposal_id Identifier of a stored proposal.
+#' @param status Optional status filter for listing proposals.
+#' @param note Discussion or decision note.
+#' @param source Author of a discussion note.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' proposal <- KnowledgeProposal$new(item)
+#' state <- KnowledgeProposalState$new()
+#' state$add_proposal(proposal)
+#' state$get_proposal(proposal$id)$status
 #' @export
 KnowledgeProposalState <- R6::R6Class(
   classname = "KnowledgeProposalState",
@@ -172,6 +183,12 @@ KnowledgeProposalState <- R6::R6Class(
 #' @param format File format, either `rds`, `json`, or `yaml`.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' rules <- KnowledgeSpec$new(items = list(item))
+#' path <- tempfile(fileext = ".rds")
+#' save_knowledge_spec(rules, path)
+#' file.exists(path)
 #' @export
 save_knowledge_spec <- function(x, path, format = c("rds", "json", "yaml")) {
   validate_knowledge_spec(x)
@@ -193,6 +210,12 @@ save_knowledge_spec <- function(x, path, format = c("rds", "json", "yaml")) {
 #' @param path File path.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' rules <- KnowledgeSpec$new(items = list(item))
+#' path <- tempfile(fileext = ".json")
+#' save_knowledge_spec_json(rules, path)
+#' file.exists(path)
 #' @export
 save_knowledge_spec_json <- function(x, path) {
   save_knowledge_spec(x, path, format = "json")
@@ -204,6 +227,12 @@ save_knowledge_spec_json <- function(x, path) {
 #' @param path File path.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' rules <- KnowledgeSpec$new(items = list(item))
+#' path <- tempfile(fileext = ".yaml")
+#' save_knowledge_spec_yaml(rules, path)
+#' file.exists(path)
 #' @export
 save_knowledge_spec_yaml <- function(x, path) {
   save_knowledge_spec(x, path, format = "yaml")
@@ -215,6 +244,13 @@ save_knowledge_spec_yaml <- function(x, path) {
 #' @param format File format, either `rds`, `json`, or `yaml`.
 #'
 #' @return A [`KnowledgeSpec`] object.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' rules <- KnowledgeSpec$new(items = list(item))
+#' path <- tempfile(fileext = ".rds")
+#' save_knowledge_spec(rules, path)
+#' restored <- load_knowledge_spec(path)
+#' class(restored)
 #' @export
 load_knowledge_spec <- function(path, format = c("rds", "json", "yaml")) {
   if (!file.exists(path)) {
@@ -237,6 +273,13 @@ load_knowledge_spec <- function(path, format = c("rds", "json", "yaml")) {
 #' @param path File path.
 #'
 #' @return A [`KnowledgeSpec`] object.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' rules <- KnowledgeSpec$new(items = list(item))
+#' path <- tempfile(fileext = ".json")
+#' save_knowledge_spec_json(rules, path)
+#' restored <- load_knowledge_spec_json(path)
+#' class(restored)
 #' @export
 load_knowledge_spec_json <- function(path) {
   if (!file.exists(path)) {
@@ -252,6 +295,13 @@ load_knowledge_spec_json <- function(path) {
 #' @param path File path.
 #'
 #' @return A [`KnowledgeSpec`] object.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' rules <- KnowledgeSpec$new(items = list(item))
+#' path <- tempfile(fileext = ".yaml")
+#' save_knowledge_spec_yaml(rules, path)
+#' restored <- load_knowledge_spec_yaml(path)
+#' class(restored)
 #' @export
 load_knowledge_spec_yaml <- function(path) {
   if (!file.exists(path)) {
@@ -268,6 +318,12 @@ load_knowledge_spec_yaml <- function(path) {
 #' @param path File path.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' proposal <- KnowledgeProposal$new(item)
+#' path <- tempfile(fileext = ".rds")
+#' save_knowledge_proposal(proposal, path)
+#' file.exists(path)
 #' @export
 save_knowledge_proposal <- function(x, path) {
   x <- .as_knowledge_proposal_object(x)
@@ -281,6 +337,13 @@ save_knowledge_proposal <- function(x, path) {
 #' @param path File path.
 #'
 #' @return A [`KnowledgeProposal`] object.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' proposal <- KnowledgeProposal$new(item)
+#' path <- tempfile(fileext = ".rds")
+#' save_knowledge_proposal(proposal, path)
+#' restored <- load_knowledge_proposal(path)
+#' class(restored)
 #' @export
 load_knowledge_proposal <- function(path) {
   if (!file.exists(path)) {

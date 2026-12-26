@@ -6,6 +6,12 @@
 \description{
 State container for approved memory schema plus candidate proposals.
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+state <- MemoryProposalState$new(memory)
+state$approved_spec()$get_field("draft")
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

@@ -31,6 +31,12 @@
 #' @param reusable_rule_candidate Whether this trace suggests a reusable rule.
 #'
 #' @return Trace list.
+#' @examples
+#' trace <- create_decision_trace(
+#'   "review_1", "editor", "release",
+#'   human_decision = "Hold draft", rationale = "Units missing."
+#' )
+#' trace$workflow_node_id
 #' @export
 create_decision_trace <- function(
   trace_id,
@@ -65,6 +71,14 @@ create_decision_trace <- function(
 #' @param path JSONL or RDS path.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' trace <- create_decision_trace(
+#'   "review_1", "editor", "release",
+#'   human_decision = "Hold draft", rationale = "Units missing."
+#' )
+#' path <- tempfile(fileext = ".jsonl")
+#' append_decision_trace(trace, path)
+#' file.exists(path)
 #' @export
 append_decision_trace <- function(trace, path) {
   if (grepl("\\.jsonl$", path, ignore.case = TRUE)) {
@@ -81,6 +95,14 @@ append_decision_trace <- function(trace, path) {
 #' @param path JSONL or RDS path.
 #'
 #' @return List of traces.
+#' @examples
+#' trace <- create_decision_trace(
+#'   "review_1", "editor", "release",
+#'   human_decision = "Hold draft", rationale = "Units missing."
+#' )
+#' path <- tempfile(fileext = ".jsonl")
+#' append_decision_trace(trace, path)
+#' read_decision_traces(path)[[1]]$rationale
 #' @export
 read_decision_traces <- function(path) {
   if (grepl("\\.jsonl$", path, ignore.case = TRUE)) {
@@ -101,6 +123,12 @@ read_decision_traces <- function(path) {
 #' @param outcome Optional outcome text.
 #'
 #' @return Trace list.
+#' @examples
+#' trace <- create_reflection_trace(
+#'   "review_1", "editor", "release",
+#'   reflection = "Check units before release."
+#' )
+#' trace$workflow_node_id
 #' @export
 create_reflection_trace <- function(trace_id, agent_id, workflow_node_id, reflection, outcome = NULL) {
   list(
@@ -119,6 +147,14 @@ create_reflection_trace <- function(trace_id, agent_id, workflow_node_id, reflec
 #' @param path JSONL or RDS path.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' trace <- create_reflection_trace(
+#'   "review_1", "editor", "release",
+#'   reflection = "Check units before release."
+#' )
+#' path <- tempfile(fileext = ".jsonl")
+#' append_reflection_trace(trace, path)
+#' file.exists(path)
 #' @export
 append_reflection_trace <- function(trace, path) {
   append_decision_trace(trace, path)
@@ -129,6 +165,14 @@ append_reflection_trace <- function(trace, path) {
 #' @param path JSONL or RDS path.
 #'
 #' @return List of traces.
+#' @examples
+#' trace <- create_reflection_trace(
+#'   "review_1", "editor", "release",
+#'   reflection = "Check units before release."
+#' )
+#' path <- tempfile(fileext = ".jsonl")
+#' append_reflection_trace(trace, path)
+#' read_reflection_traces(path)[[1]]$reflection
 #' @export
 read_reflection_traces <- function(path) {
   read_decision_traces(path)
@@ -141,6 +185,9 @@ read_reflection_traces <- function(path) {
 #' @param owner Owner value.
 #'
 #' @return Updated workflow specification.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' set_workflow_node_owner(flow, "check", "script")$nodes$owner
 #' @export
 set_workflow_node_owner <- function(workflow, node_id, owner) {
   validate_workflow_spec(workflow)
@@ -162,6 +209,9 @@ set_workflow_node_owner <- function(workflow, node_id, owner) {
 #' @param target_automation_status Optional target automation-status value.
 #'
 #' @return Updated workflow specification.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' set_workflow_node_automation_status(flow, "check", "manual")$nodes$automation_status
 #' @export
 set_workflow_node_automation_status <- function(workflow, node_id, automation_status, target_automation_status = NULL) {
   validate_workflow_spec(workflow)
@@ -190,6 +240,9 @@ set_workflow_node_automation_status <- function(workflow, node_id, automation_st
 #' @param trace_required Whether traces are required.
 #'
 #' @return Updated workflow specification.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' mark_node_human_owned(flow, "check", "Verify units.")$nodes$owner
 #' @export
 mark_node_human_owned <- function(workflow, node_id, reason, target_automation_status = NULL, trace_required = TRUE) {
   workflow <- set_workflow_node_owner(workflow, node_id, "human")
@@ -206,6 +259,9 @@ mark_node_human_owned <- function(workflow, node_id, reason, target_automation_s
 #' @param node_id Node identifier.
 #'
 #' @return Updated workflow specification.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' mark_node_agent_owned(flow, "check")$nodes$owner
 #' @export
 mark_node_agent_owned <- function(workflow, node_id) {
   workflow <- set_workflow_node_owner(workflow, node_id, "agent")

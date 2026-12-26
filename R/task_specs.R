@@ -9,6 +9,8 @@
 #'   absolute path.
 #'
 #' @return Named list of task-local paths.
+#' @examples
+#' task_spec_paths(file.path(tempdir(), "audit"))$workflow
 #' @export
 task_spec_paths <- function(task_dir, docs_dir = "docs") {
   task_dir <- path.expand(as.character(task_dir)[1])
@@ -63,6 +65,13 @@ discover_task_specs <- function(task_dir, docs_dir = "docs") {
 #'
 #' @return Named list containing loaded specs, path metadata, and discovery
 #'   manifest.
+#' @examples
+#' root <- tempfile()
+#' folder <- file.path(root, "tasks", "audit")
+#' dir.create(file.path(folder, "docs"), recursive = TRUE)
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' save_workflow_spec_yaml(flow, task_spec_paths(folder)$workflow)
+#' load_task_specs(folder)$workflow$task
 #' @export
 load_task_specs <- function(task_dir, docs_dir = "docs", missing = c("null", "error")) {
   missing <- match.arg(missing)
@@ -118,6 +127,13 @@ load_task_specs <- function(task_dir, docs_dir = "docs", missing = c("null", "er
 #' @param ... Additional arguments passed to [export_design_review_html()].
 #'
 #' @return Invisibly returns the normalized output HTML path.
+#' @examples
+#' root <- tempfile()
+#' folder <- file.path(root, "tasks", "audit")
+#' dir.create(file.path(folder, "docs"), recursive = TRUE)
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' save_workflow_spec_yaml(flow, task_spec_paths(folder)$workflow)
+#' render_task_preview(folder)
 #' @export
 render_task_preview <- function(
   task_dir,
@@ -241,6 +257,13 @@ render_task_preview <- function(
 #' @param ... Additional arguments passed to [render_task_preview()].
 #'
 #' @return Data frame with rendered task directories and review paths.
+#' @examples
+#' root <- tempfile()
+#' folder <- file.path(root, "tasks", "audit")
+#' dir.create(file.path(folder, "docs"), recursive = TRUE)
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' save_workflow_spec_yaml(flow, task_spec_paths(folder)$workflow)
+#' render_task_previews(root)
 #' @export
 render_task_previews <- function(
   root,
@@ -306,6 +329,13 @@ render_task_previews <- function(
 #'   invalid.
 #'
 #' @return Data frame with one row per spec type.
+#' @examples
+#' root <- tempfile()
+#' folder <- file.path(root, "tasks", "audit")
+#' dir.create(file.path(folder, "docs"), recursive = TRUE)
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' save_workflow_spec_yaml(flow, task_spec_paths(folder)$workflow)
+#' validate_task_specs(folder)
 #' @export
 validate_task_specs <- function(
   task_dir,

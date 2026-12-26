@@ -15,3 +15,8 @@ Character string entered by the user.
 \description{
 Prompt for terminal input during scaffolding
 }
+\examples{
+if (interactive()) {
+  terminal_scaffold_input("Review comments?")
+}
+}

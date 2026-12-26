@@ -6,6 +6,12 @@
 \description{
 Proposal object for one candidate knowledge item.
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+proposal <- KnowledgeProposal$new(item)
+proposal$discuss("Specify which units to check.")
+proposal$status
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{
@@ -22,6 +28,18 @@ Proposal object for one candidate knowledge item.
     \item{\code{history}}{Lifecycle history.}
 
     \item{\code{metadata}}{Free-form metadata.}
+
+    \item{\code{created_at}}{Creation timestamp.}
+
+    \item{\code{updated_at}}{Most recent update timestamp.}
+
+    \item{\code{approved_at}}{Approval timestamp, or \code{NA}.}
+
+    \item{\code{rejected_at}}{Rejection timestamp, or \code{NA}.}
+
+    \item{\code{superseded_by}}{ID of the replacement proposal, if any.}
+
+    \item{\code{supersedes}}{ID of the proposal replaced by this one, if any.}
   }
   \if{html}{\out{</div>}}
 }
@@ -69,11 +87,17 @@ Proposal object for one candidate knowledge item.
     \describe{
       \item{\code{item}}{Proposed knowledge item.}
       \item{\code{id}}{Proposal identifier.}
-      \item{\code{status}}{Proposal status.}
+      \item{\code{status}}{Initial or requested lifecycle status.}
       \item{\code{notes}}{Optional notes.}
       \item{\code{conflict_report}}{Optional conflict report.}
       \item{\code{history}}{Lifecycle history.}
       \item{\code{metadata}}{Free-form metadata.}
+      \item{\code{created_at}}{Creation timestamp.}
+      \item{\code{updated_at}}{Most recent update timestamp.}
+      \item{\code{approved_at}}{Approval timestamp, or \code{NA}.}
+      \item{\code{rejected_at}}{Rejection timestamp, or \code{NA}.}
+      \item{\code{superseded_by}}{ID of the replacement proposal, if any.}
+      \item{\code{supersedes}}{ID of the proposal replaced by this one, if any.}
     }
     \if{html}{\out{</div>}}
   }
@@ -106,6 +130,16 @@ Proposal object for one candidate knowledge item.
 )}
     \if{html}{\out{</div>}}
   }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{note}}{Human-readable discussion or transition note.}
+      \item{\code{source}}{Author of the discussion note.}
+      \item{\code{confidence}}{Optional confidence label for the discussion.}
+      \item{\code{timestamp}}{Time of the discussion or transition.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
@@ -116,6 +150,15 @@ Proposal object for one candidate knowledge item.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{KnowledgeProposal$transition(status, note = NULL, timestamp = Sys.time())}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{status}}{Initial or requested lifecycle status.}
+      \item{\code{note}}{Human-readable discussion or transition note.}
+      \item{\code{timestamp}}{Time of the discussion or transition.}
+    }
     \if{html}{\out{</div>}}
   }
 }
@@ -130,6 +173,13 @@ Proposal object for one candidate knowledge item.
     \preformatted{KnowledgeProposal$approve(note = NULL)}
     \if{html}{\out{</div>}}
   }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{note}}{Human-readable discussion or transition note.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
@@ -140,6 +190,13 @@ Proposal object for one candidate knowledge item.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{KnowledgeProposal$reject(note = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{note}}{Human-readable discussion or transition note.}
+    }
     \if{html}{\out{</div>}}
   }
 }
@@ -164,6 +221,13 @@ Proposal object for one candidate knowledge item.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{KnowledgeProposal$print(...)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{...}}{Unused print arguments.}
+    }
     \if{html}{\out{</div>}}
   }
 }

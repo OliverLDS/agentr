@@ -15,3 +15,8 @@ Validated proposal, invisibly.
 \description{
 Validate a knowledge proposal
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+proposal <- KnowledgeProposal$new(item)
+validate_knowledge_proposal(proposal)
+}

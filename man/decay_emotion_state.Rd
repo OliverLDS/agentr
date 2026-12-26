@@ -18,3 +18,8 @@ Updated affective state list.
 \description{
 Apply time-based decay to an affective state
 }
+\examples{
+mood <- default_emotion_state()
+mood$primary["joy"] <- 0.8
+decay_emotion_state(mood, mood$last_update + 3600)$primary
+}

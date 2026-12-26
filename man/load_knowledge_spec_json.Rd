@@ -15,3 +15,11 @@ A \code{\link{KnowledgeSpec}} object.
 \description{
 Load a knowledge specification from JSON
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+rules <- KnowledgeSpec$new(items = list(item))
+path <- tempfile(fileext = ".json")
+save_knowledge_spec_json(rules, path)
+restored <- load_knowledge_spec_json(path)
+class(restored)
+}

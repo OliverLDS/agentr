@@ -17,3 +17,12 @@ Invisibly returns \code{TRUE}.
 \description{
 Append a reflection trace
 }
+\examples{
+trace <- create_reflection_trace(
+  "review_1", "editor", "release",
+  reflection = "Check units before release."
+)
+path <- tempfile(fileext = ".jsonl")
+append_reflection_trace(trace, path)
+file.exists(path)
+}

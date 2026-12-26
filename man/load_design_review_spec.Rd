@@ -15,3 +15,11 @@ A \code{\link{DesignReviewSpec}} object.
 \description{
 Load a design-review specification
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+review <- build_design_review_data(flow)
+path <- tempfile(fileext = ".rds")
+save_design_review_spec(review, path)
+restored <- load_design_review_spec(path)
+class(restored)
+}

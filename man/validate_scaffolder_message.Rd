@@ -17,3 +17,10 @@ The validated message, invisibly.
 \description{
 Validate a machine-readable scaffolder message
 }
+\examples{
+msg <- paste0(
+  '{"actions":[{"method":"decompose_task","args":{"nodes":',
+  '[{"id":"check","label":"Check totals"}]}}]}'
+)
+validate_scaffolder_message(parse_scaffolder_message(msg))
+}

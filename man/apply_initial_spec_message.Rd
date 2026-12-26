@@ -26,3 +26,13 @@ Mutated state object.
 \description{
 Apply an initial LLM response into a workspace proposal state
 }
+\examples{
+root <- tempfile("workspace")
+paths <- init_agentr_workspace(root)
+msg <- paste0(
+  '{"actions":[{"method":"decompose_task","args":{"nodes":',
+  '[{"id":"check","label":"Check totals"}]}}]}'
+)
+apply_initial_spec_message(root, "workflow", msg)
+list_workspace_proposals(root, "workflow")
+}

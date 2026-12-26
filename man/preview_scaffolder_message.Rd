@@ -42,3 +42,13 @@ Applies a message to a deep clone of the scaffolder, returns the preview
 result, and optionally stores the resulting workflow as a proposal on the
 original scaffolder for later approval or discussion.
 }
+\examples{
+msg <- paste0(
+  '{"actions":[{"method":"decompose_task","args":{"nodes":',
+  '[{"id":"check","label":"Check totals"}]}}]}'
+)
+sc <- Scaffolder$new()
+sc$evaluate_task("Check totals")
+result <- preview_scaffolder_message(sc, msg)
+names(result)
+}

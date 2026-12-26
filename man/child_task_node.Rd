@@ -58,3 +58,7 @@ Creates a workflow node that represents one child task inside a parent
 task-family workflow. The child task can point to a saved workflow through
 \code{subworkflow_ref} and/or embed a reviewable \code{nested_workflow}.
 }
+\examples{
+child <- child_task_node("audit", "Audit", subworkflow_ref = "audit/docs/workflow_spec.yaml")
+child$label
+}

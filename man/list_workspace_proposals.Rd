@@ -23,3 +23,13 @@ Data frame summary.
 \description{
 List workspace proposals
 }
+\examples{
+root <- tempfile("workspace")
+paths <- init_agentr_workspace(root)
+msg <- paste0(
+  '{"actions":[{"method":"decompose_task","args":{"nodes":',
+  '[{"id":"check","label":"Check totals"}]}}]}'
+)
+apply_initial_spec_message(root, "workflow", msg)
+list_workspace_proposals(root, "workflow", status = "pending")
+}

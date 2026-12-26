@@ -15,3 +15,10 @@ Workflow specification.
 \description{
 Load a workflow specification from JSON
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+path <- tempfile(fileext = ".json")
+save_workflow_spec_json(flow, path)
+restored <- load_workflow_spec_json(path)
+class(restored)
+}

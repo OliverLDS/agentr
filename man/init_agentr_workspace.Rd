@@ -28,3 +28,7 @@ Named workspace paths; operating mode returns \code{root} and \code{agents}.
 Lifecycle mode creates directories for design and review artifacts.
 Operating mode installs a minimal AGENTS.md for coding-assistant sessions.
 }
+\examples{
+paths <- init_agentr_workspace(tempfile(), mode = "operating")
+file.exists(paths$agents)
+}

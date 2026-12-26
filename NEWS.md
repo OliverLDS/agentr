@@ -1,5 +1,16 @@
 # agentr news
 
+## agentr 0.2.8.7
+
+Released: 2026-12-26
+
+- Added self-contained examples across the exported functions and R6 classes,
+  documented knowledge proposal lifecycle fields and method arguments, and
+  added a source-tree check for public example coverage.
+- Added entry-point and compatibility guidance to the function index.
+- Fixed single-node workflow construction with omitted edges and normalization
+  of zero-row edge tables missing branch columns.
+
 ## agentr 0.2.8.6
 
 Released: 2026-12-24

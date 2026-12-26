@@ -4,6 +4,9 @@
 #' @param format Output format, `"markdown"` or `"json"`.
 #'
 #' @return Prompt string.
+#' @examples
+#' prompt <- build_knowledge_elicitation_prompt("Review monthly reports.")
+#' nchar(prompt)
 #' @export
 build_knowledge_elicitation_prompt <- function(context = NULL, format = c("markdown", "json")) {
   format <- match.arg(format)
@@ -37,6 +40,9 @@ build_knowledge_elicitation_prompt <- function(context = NULL, format = c("markd
 #' @param format Output format, `"markdown"` or `"json"`.
 #'
 #' @return Prompt string.
+#' @examples
+#' prompt <- build_knowledge_normalization_prompt("Always state units.")
+#' nchar(prompt)
 #' @export
 build_knowledge_normalization_prompt <- function(raw_statement, format = c("markdown", "json")) {
   format <- match.arg(format)
@@ -82,6 +88,10 @@ build_knowledge_normalization_prompt <- function(raw_statement, format = c("mark
 #' @param format Output format, `"markdown"` or `"json"`.
 #'
 #' @return Prompt string.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' prompt <- build_knowledge_conflict_check_prompt(KnowledgeSpec$new(), item)
+#' nchar(prompt)
 #' @export
 build_knowledge_conflict_check_prompt <- function(knowledge_spec = NULL, candidate, format = c("markdown", "json")) {
   format <- match.arg(format)
@@ -116,6 +126,9 @@ build_knowledge_conflict_check_prompt <- function(knowledge_spec = NULL, candida
 #' @param format Output format, `"markdown"` or `"json"`.
 #'
 #' @return Prompt string.
+#' @examples
+#' prompt <- build_knowledge_design_prompt(KnowledgeProposalState$new())
+#' nchar(prompt)
 #' @export
 build_knowledge_design_prompt <- function(knowledge_state, format = c("markdown", "json")) {
   format <- match.arg(format)
@@ -140,6 +153,8 @@ build_knowledge_design_prompt <- function(knowledge_state, format = c("markdown"
 #' List LLM-callable knowledge methods
 #'
 #' @return Character vector of allowed knowledge methods.
+#' @examples
+#' knowledge_action_methods()
 #' @export
 knowledge_action_methods <- function() {
   c(
@@ -161,6 +176,12 @@ knowledge_action_methods <- function() {
 #' @param x JSON string, parsed list, or `.json` file path.
 #'
 #' @return Parsed knowledge message list.
+#' @examples
+#' msg <- paste0(
+#'   '{"actions":[{"method":"propose_knowledge","args":',
+#'   '{"id":"units","type":"rule","raw_statement":"Check units."}}]}'
+#' )
+#' parse_knowledge_message(msg)$actions[[1]]$method
 #' @export
 parse_knowledge_message <- function(x) {
   x <- .parse_workflow_json_input(x, label = "Knowledge JSON")
@@ -188,6 +209,14 @@ parse_knowledge_message <- function(x) {
 #' @param message Parsed or raw knowledge message.
 #'
 #' @return Preview list.
+#' @examples
+#' msg <- paste0(
+#'   '{"actions":[{"method":"propose_knowledge","args":',
+#'   '{"id":"units","type":"rule","raw_statement":"Check units."}}]}'
+#' )
+#' state <- KnowledgeProposalState$new()
+#' result <- preview_knowledge_message(state, msg)
+#' names(result)
 #' @export
 preview_knowledge_message <- function(state, message) {
   if (!inherits(state, "KnowledgeProposalState")) {
@@ -207,6 +236,14 @@ preview_knowledge_message <- function(state, message) {
 #' @param message Parsed or raw knowledge message.
 #'
 #' @return Mutated state object.
+#' @examples
+#' msg <- paste0(
+#'   '{"actions":[{"method":"propose_knowledge","args":',
+#'   '{"id":"units","type":"rule","raw_statement":"Check units."}}]}'
+#' )
+#' state <- KnowledgeProposalState$new()
+#' result <- apply_knowledge_message(state, msg)
+#' length(result$proposals)
 #' @export
 apply_knowledge_message <- function(state, message) {
   if (!inherits(state, "KnowledgeProposalState")) {

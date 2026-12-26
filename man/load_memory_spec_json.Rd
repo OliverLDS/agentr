@@ -15,3 +15,11 @@ A \code{\link{MemorySpec}} object.
 \description{
 Load a \code{MemorySpec} from JSON
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+path <- tempfile(fileext = ".json")
+save_memory_spec_json(memory, path)
+restored <- load_memory_spec_json(path)
+class(restored)
+}

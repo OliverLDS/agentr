@@ -17,3 +17,10 @@ Invisibly returns \code{TRUE}.
 \description{
 Save a knowledge specification as YAML
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+rules <- KnowledgeSpec$new(items = list(item))
+path <- tempfile(fileext = ".yaml")
+save_knowledge_spec_yaml(rules, path)
+file.exists(path)
+}

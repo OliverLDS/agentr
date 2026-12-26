@@ -20,3 +20,10 @@ Invisibly returns \code{TRUE}.
 Saves a \code{\link{MemorySpec}} object to a specified \code{.rds}, \code{.json}, or \code{.yaml}
 file.
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+path <- tempfile(fileext = ".rds")
+save_memory_spec(memory, path)
+file.exists(path)
+}

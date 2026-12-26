@@ -26,3 +26,15 @@ Rejected proposal.
 \description{
 Reject a workspace proposal
 }
+\examples{
+root <- tempfile("workspace")
+paths <- init_agentr_workspace(root)
+msg <- paste0(
+  '{"actions":[{"method":"decompose_task","args":{"nodes":',
+  '[{"id":"check","label":"Check totals"}]}}]}'
+)
+apply_initial_spec_message(root, "workflow", msg)
+id <- list_workspace_proposals(root, "workflow")$id[1]
+reject_workspace_proposal(root, "workflow", id)
+list_workspace_proposals(root, "workflow")$status
+}

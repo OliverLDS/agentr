@@ -43,3 +43,7 @@ Creates a root workflow whose nodes are child tasks. By default the root
 workflow has no edges because sibling child tasks are interpreted as
 independent unless explicit dependencies are supplied.
 }
+\examples{
+family <- new_task_family_workflow("reports", "Reports", "Prepare reports")
+family$metadata$task_family
+}

@@ -36,3 +36,10 @@ A \code{DiagrammeR} graph object.
 Creates a DiagrammeR graph from a workflow. This is preferred over base
 \code{igraph} plotting for readable workflow DAG visualization.
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+if (requireNamespace("DiagrammeR", quietly = TRUE)) {
+  graph <- plot_workflow_graph(flow)
+  class(graph)
+}
+}

@@ -26,3 +26,11 @@ A list containing the prompt and recorded response.
 \description{
 Capture free-form terminal feedback and record it in the scaffolder
 }
+\examples{
+sc <- Scaffolder$new()
+sc$evaluate_task("Check totals")
+sc$decompose_task(nodes = list(list(id = "check", label = "Check totals")))
+if (interactive()) {
+  terminal_discuss_task(sc)
+}
+}

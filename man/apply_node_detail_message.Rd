@@ -23,3 +23,17 @@ This is a convenience wrapper for \code{apply_revision_message(target = "workflo
 workflow edits and stores them as a workflow proposal; approved workflow state
 is not mutated until the proposal is explicitly approved.
 }
+\examples{
+root <- tempfile("workspace")
+paths <- init_agentr_workspace(root)
+msg <- paste0(
+  '{"actions":[{"method":"decompose_task","args":{"nodes":',
+  '[{"id":"check","label":"Check totals"}]}}]}'
+)
+apply_initial_spec_message(root, "workflow", msg)
+change <- paste0(
+  '{"actions":[{"method":"set_node_schema","args":{"node_id":"check",',
+  '"output_schema":{"type":"number"}}}]}'
+)
+apply_node_detail_message(root, "check", change)
+}

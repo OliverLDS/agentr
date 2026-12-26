@@ -93,3 +93,6 @@ One-row data frame.
 \description{
 Create a workflow node record
 }
+\examples{
+workflow_node("check", "Check totals", owner = "human")
+}

@@ -6,6 +6,12 @@
 \description{
 Proposal object for a candidate memory schema.
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+proposal <- MemoryProposal$new(memory)
+proposal$status
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

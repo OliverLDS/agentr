@@ -23,3 +23,7 @@ Creates a prompt that describes the scaffolder's available methods, the task
 context, the current workflow state, and the required machine-readable JSON
 response format.
 }
+\examples{
+prompt <- build_scaffolder_prompt(Scaffolder$new(), task = "Check totals")
+nchar(prompt)
+}

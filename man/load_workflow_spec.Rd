@@ -17,3 +17,10 @@ Workflow specification.
 \description{
 Load a workflow specification
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+path <- tempfile(fileext = ".rds")
+save_workflow_spec(flow, path)
+restored <- load_workflow_spec(path)
+class(restored)
+}

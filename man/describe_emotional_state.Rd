@@ -27,3 +27,8 @@ Character string.
 \description{
 Describe an affective state in natural language
 }
+\examples{
+mood <- default_emotion_state()
+mood$primary["joy"] <- 0.8
+describe_emotional_state(mood)
+}

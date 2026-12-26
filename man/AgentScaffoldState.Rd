@@ -17,6 +17,11 @@ Top-level state container for approved agent designs and nested workflow state.
 }
 }
 
+\examples{
+spec <- AgentSpec$new(task = "Audit", agent_name = "Reviewer")
+state <- AgentScaffoldState$new(approved_agent_spec = spec)
+state$approved_agent_spec$task
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

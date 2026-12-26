@@ -15,3 +15,10 @@ Parsed knowledge message list.
 \description{
 Parse a knowledge message
 }
+\examples{
+msg <- paste0(
+  '{"actions":[{"method":"propose_knowledge","args":',
+  '{"id":"units","type":"rule","raw_statement":"Check units."}}]}'
+)
+parse_knowledge_message(msg)$actions[[1]]$method
+}

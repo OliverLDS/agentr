@@ -45,6 +45,9 @@
 #'   \item{`$record_update(type, key, value, confidence = NULL)`}{Append a structured update record to the update log.}
 #' }
 #'
+#' @examples
+#' mind <- CognitiveState$new(goals = "Review totals")
+#' mind$goals
 #' @export
 CognitiveState <- R6::R6Class(
   classname = "CognitiveState",

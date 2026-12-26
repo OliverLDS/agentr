@@ -17,3 +17,9 @@ Invisibly returns \code{TRUE}.
 \description{
 Saves an \code{\link{AgentSpec}} object to a specified \code{.rds} file.
 }
+\examples{
+spec <- AgentSpec$new(task = "Audit", agent_name = "Reviewer")
+path <- tempfile(fileext = ".rds")
+save_agent_spec(spec, path)
+file.exists(path)
+}

@@ -20,3 +20,9 @@ Invisibly returns the normalized output path.
 \description{
 Export standalone design-review HTML
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+path <- tempfile(fileext = ".html")
+export_design_review_html(flow, path)
+file.exists(path)
+}

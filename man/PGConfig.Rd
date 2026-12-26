@@ -15,6 +15,10 @@ Configuration for the Perception & Grounding subsystem.
 }
 }
 
+\examples{
+config <- PGConfig$new()
+config$as_list()
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

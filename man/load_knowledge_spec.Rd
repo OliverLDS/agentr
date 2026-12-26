@@ -17,3 +17,11 @@ A \code{\link{KnowledgeSpec}} object.
 \description{
 Load a knowledge specification
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+rules <- KnowledgeSpec$new(items = list(item))
+path <- tempfile(fileext = ".rds")
+save_knowledge_spec(rules, path)
+restored <- load_knowledge_spec(path)
+class(restored)
+}

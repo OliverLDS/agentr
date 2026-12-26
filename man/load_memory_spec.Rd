@@ -18,3 +18,11 @@ A \code{\link{MemorySpec}} object.
 Loads a saved \code{\link{MemorySpec}} object from an \code{.rds}, \code{.json}, or \code{.yaml}
 file.
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+path <- tempfile(fileext = ".rds")
+save_memory_spec(memory, path)
+restored <- load_memory_spec(path)
+class(restored)
+}

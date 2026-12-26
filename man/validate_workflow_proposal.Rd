@@ -16,3 +16,8 @@ The validated proposal, invisibly.
 Checks that a workflow proposal has the expected structure, valid lifecycle
 status, and a valid embedded workflow specification.
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+proposal <- WorkflowProposal$new("draft", flow)
+validate_workflow_proposal(proposal)
+}

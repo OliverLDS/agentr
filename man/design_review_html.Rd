@@ -62,3 +62,8 @@ review bundle or supported design object. The page is review-only: it renders
 design artifacts and exports structured feedback JSON, but it does not run
 workflow nodes, call LLM providers, or mutate saved R objects.
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+html <- design_review_html(flow)
+nchar(html)
+}

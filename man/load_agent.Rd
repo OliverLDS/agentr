@@ -15,3 +15,10 @@ An object created by \code{agentr}.
 \description{
 Loads an \code{agentr} core object from a saved \code{.rds} file.
 }
+\examples{
+core <- AgentCore$new(name = "Reviewer")
+path <- tempfile(fileext = ".rds")
+save_agent(core, path)
+restored <- load_agent(path)
+class(restored)
+}

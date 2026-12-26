@@ -15,3 +15,12 @@ List of traces.
 \description{
 Read reflection traces
 }
+\examples{
+trace <- create_reflection_trace(
+  "review_1", "editor", "release",
+  reflection = "Check units before release."
+)
+path <- tempfile(fileext = ".jsonl")
+append_reflection_trace(trace, path)
+read_reflection_traces(path)[[1]]$reflection
+}

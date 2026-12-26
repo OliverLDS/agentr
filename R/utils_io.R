@@ -81,6 +81,11 @@
 #' @param file_path File path where the object should be saved.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' core <- AgentCore$new(name = "Reviewer")
+#' path <- tempfile(fileext = ".rds")
+#' save_agent(core, path)
+#' file.exists(path)
 #' @export
 save_agent <- function(agent, file_path) {
   valid_classes <- c(
@@ -115,6 +120,11 @@ save_agent <- function(agent, file_path) {
 #' @param file_path File path where the object should be saved.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' spec <- AgentSpec$new(task = "Audit", agent_name = "Reviewer")
+#' path <- tempfile(fileext = ".rds")
+#' save_agent_spec(spec, path)
+#' file.exists(path)
 #' @export
 save_agent_spec <- function(spec, file_path) {
   if (!inherits(spec, "AgentSpec")) {
@@ -132,6 +142,12 @@ save_agent_spec <- function(spec, file_path) {
 #' @param file_path File path from which to load the object.
 #'
 #' @return An [`AgentSpec`] object.
+#' @examples
+#' spec <- AgentSpec$new(task = "Audit", agent_name = "Reviewer")
+#' path <- tempfile(fileext = ".rds")
+#' save_agent_spec(spec, path)
+#' restored <- load_agent_spec(path)
+#' class(restored)
 #' @export
 load_agent_spec <- function(file_path) {
   if (!file.exists(file_path)) {
@@ -153,6 +169,11 @@ load_agent_spec <- function(file_path) {
 #' @param file_path File path where the object should be saved.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' design <- SubsystemSpec$new(ae = AEConfig$new())
+#' path <- tempfile(fileext = ".rds")
+#' save_subsystem_spec(design, path)
+#' file.exists(path)
 #' @export
 save_subsystem_spec <- function(spec, file_path) {
   if (!inherits(spec, "SubsystemSpec")) {
@@ -170,6 +191,12 @@ save_subsystem_spec <- function(spec, file_path) {
 #' @param file_path File path from which to load the object.
 #'
 #' @return A [`SubsystemSpec`] object.
+#' @examples
+#' design <- SubsystemSpec$new(ae = AEConfig$new())
+#' path <- tempfile(fileext = ".rds")
+#' save_subsystem_spec(design, path)
+#' restored <- load_subsystem_spec(path)
+#' class(restored)
 #' @export
 load_subsystem_spec <- function(file_path) {
   if (!file.exists(file_path)) {
@@ -193,6 +220,12 @@ load_subsystem_spec <- function(file_path) {
 #' @param format File format, either `rds`, `json`, or `yaml`.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' path <- tempfile(fileext = ".rds")
+#' save_memory_spec(memory, path)
+#' file.exists(path)
 #' @export
 save_memory_spec <- function(spec, file_path, format = c("rds", "json", "yaml")) {
   if (!inherits(spec, "MemorySpec")) {
@@ -217,6 +250,12 @@ save_memory_spec <- function(spec, file_path, format = c("rds", "json", "yaml"))
 #' @param file_path File path where the JSON should be saved.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' path <- tempfile(fileext = ".json")
+#' save_memory_spec_json(memory, path)
+#' file.exists(path)
 #' @export
 save_memory_spec_json <- function(spec, file_path) {
   save_memory_spec(spec, file_path, format = "json")
@@ -228,6 +267,12 @@ save_memory_spec_json <- function(spec, file_path) {
 #' @param file_path File path where the YAML should be saved.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' path <- tempfile(fileext = ".yaml")
+#' save_memory_spec_yaml(memory, path)
+#' file.exists(path)
 #' @export
 save_memory_spec_yaml <- function(spec, file_path) {
   save_memory_spec(spec, file_path, format = "yaml")
@@ -242,6 +287,13 @@ save_memory_spec_yaml <- function(spec, file_path) {
 #' @param format File format, either `rds`, `json`, or `yaml`.
 #'
 #' @return A [`MemorySpec`] object.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' path <- tempfile(fileext = ".rds")
+#' save_memory_spec(memory, path)
+#' restored <- load_memory_spec(path)
+#' class(restored)
 #' @export
 load_memory_spec <- function(file_path, format = c("rds", "json", "yaml")) {
   if (!file.exists(file_path)) {
@@ -267,6 +319,13 @@ load_memory_spec <- function(file_path, format = c("rds", "json", "yaml")) {
 #' @param file_path File path from which to load the JSON.
 #'
 #' @return A [`MemorySpec`] object.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' path <- tempfile(fileext = ".json")
+#' save_memory_spec_json(memory, path)
+#' restored <- load_memory_spec_json(path)
+#' class(restored)
 #' @export
 load_memory_spec_json <- function(file_path) {
   if (!file.exists(file_path)) {
@@ -280,6 +339,13 @@ load_memory_spec_json <- function(file_path) {
 #' @param file_path File path from which to load the YAML.
 #'
 #' @return A [`MemorySpec`] object.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' path <- tempfile(fileext = ".yaml")
+#' save_memory_spec_yaml(memory, path)
+#' restored <- load_memory_spec_yaml(path)
+#' class(restored)
 #' @export
 load_memory_spec_yaml <- function(file_path) {
   if (!file.exists(file_path)) {
@@ -295,6 +361,12 @@ load_memory_spec_yaml <- function(file_path) {
 #' @param file_path File path from which to load the object.
 #'
 #' @return An object created by `agentr`.
+#' @examples
+#' core <- AgentCore$new(name = "Reviewer")
+#' path <- tempfile(fileext = ".rds")
+#' save_agent(core, path)
+#' restored <- load_agent(path)
+#' class(restored)
 #' @export
 load_agent <- function(file_path) {
   if (!file.exists(file_path)) {
@@ -333,6 +405,9 @@ load_agent <- function(file_path) {
 #' @param dir Backup directory. Must be supplied explicitly.
 #'
 #' @return Invisibly returns the backup file path.
+#' @examples
+#' path <- backup_agent(AgentCore$new(), tempfile())
+#' file.exists(path)
 #' @export
 backup_agent <- function(agent, dir) {
   if (missing(dir) || !nzchar(dir)) {

@@ -16,6 +16,11 @@ Runtime-oriented container for an approved agent design.
 }
 }
 
+\examples{
+spec <- AgentSpec$new(task = "Audit", agent_name = "Reviewer")
+agent <- IntelligentAgent$new(spec = spec)
+agent$name
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

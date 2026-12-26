@@ -29,3 +29,10 @@ Trace list.
 \description{
 Create a reflection trace
 }
+\examples{
+trace <- create_reflection_trace(
+  "review_1", "editor", "release",
+  reflection = "Check units before release."
+)
+trace$workflow_node_id
+}

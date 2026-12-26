@@ -1,6 +1,8 @@
 #' Memory types
 #'
 #' @return Character vector of supported memory type labels.
+#' @examples
+#' memory_types()
 #' @export
 memory_types <- function() {
   c("context", "semantic", "episodic", "procedural")
@@ -9,6 +11,8 @@ memory_types <- function() {
 #' Memory persistence policies
 #'
 #' @return Character vector of supported memory persistence policies.
+#' @examples
+#' memory_persistence_policies()
 #' @export
 memory_persistence_policies <- function() {
   c("session", "cold_start_rds", "jsonl_trace", "external_store", "none")
@@ -60,6 +64,9 @@ memory_persistence_policies <- function() {
 #' @param metadata Additional metadata list.
 #'
 #' @return A validated memory field list.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' field$memory_type
 #' @export
 memory_field <- function(
   id,
@@ -97,6 +104,9 @@ memory_field <- function(
 #' @param x Memory field list.
 #'
 #' @return The validated field, invisibly.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' validate_memory_field(field)
 #' @export
 validate_memory_field <- function(x) {
   required <- c(
@@ -176,6 +186,10 @@ validate_memory_field <- function(x) {
 #'   \item{`$to_list()`}{Return a serializable list.}
 #'   \item{`$print(...)`}{Print a compact summary.}
 #' }
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' memory$get_field("draft")
 #' @export
 MemorySpec <- R6::R6Class(
   classname = "MemorySpec",
@@ -294,6 +308,10 @@ MemorySpec <- R6::R6Class(
 #' @param x A [`MemorySpec`] object.
 #'
 #' @return The validated object, invisibly.
+#' @examples
+#' field <- memory_field("draft", "Current draft", "context", persistence = "session")
+#' memory <- MemorySpec$new(fields = list(field))
+#' validate_memory_spec(memory)
 #' @export
 validate_memory_spec <- function(x) {
   if (!inherits(x, "MemorySpec")) {

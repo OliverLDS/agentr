@@ -44,3 +44,10 @@ Trace list.
 \description{
 Create a decision trace
 }
+\examples{
+trace <- create_decision_trace(
+  "review_1", "editor", "release",
+  human_decision = "Hold draft", rationale = "Units missing."
+)
+trace$workflow_node_id
+}

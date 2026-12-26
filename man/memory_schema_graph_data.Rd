@@ -20,3 +20,8 @@ Converts memory fields and their optional schema shapes into graph-ready node
 and edge data. This is a design-review projection of memory structure, not a
 runtime memory store.
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+memory_schema_graph_data(memory)$vertices
+}

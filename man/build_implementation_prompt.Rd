@@ -52,3 +52,8 @@ Character string prompt.
 Creates a second-stage prompt that turns workflow scaffolding output into an
 implementation-oriented handoff for a coding assistant.
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+prompt <- build_implementation_prompt(flow, language = "R")
+nchar(prompt)
+}

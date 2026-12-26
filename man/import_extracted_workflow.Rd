@@ -35,3 +35,10 @@ A workflow specification or a list containing \code{workflow},
 Imports workflow JSON from a reasoning model into a workflow specification and
 optionally stores it as a workflow proposal on a \code{\link{Scaffolder}}.
 }
+\examples{
+text <- paste0(
+  '{"task":"Audit","nodes":[{"id":"check","label":"Check totals"}],',
+  '"edges":[],"metadata":{}}'
+)
+import_extracted_workflow(text)
+}

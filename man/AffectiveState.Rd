@@ -17,6 +17,10 @@ Minimal structured affective layer with inertia-aware updates.
 }
 }
 
+\examples{
+affect <- AffectiveState$new()
+affect$state$primary
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

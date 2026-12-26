@@ -15,3 +15,11 @@ A \code{\link{MemorySpec}} object.
 \description{
 Load a \code{MemorySpec} from YAML
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+path <- tempfile(fileext = ".yaml")
+save_memory_spec_yaml(memory, path)
+restored <- load_memory_spec_yaml(path)
+class(restored)
+}

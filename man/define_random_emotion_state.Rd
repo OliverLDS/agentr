@@ -26,3 +26,7 @@ A named list.
 \description{
 Create a randomized affective state
 }
+\examples{
+set.seed(42)
+define_random_emotion_state(sparsity = 0.5)$primary
+}

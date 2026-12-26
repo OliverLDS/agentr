@@ -18,3 +18,9 @@ Character string prompt.
 Creates a prompt that targets subsystem-first agent design while keeping the
 workflow as a nested component inside the proposed agent specification.
 }
+\examples{
+sc <- Scaffolder$new()
+sc$evaluate_task("Check totals")
+prompt <- build_agent_design_prompt(sc)
+nchar(prompt)
+}

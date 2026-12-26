@@ -15,3 +15,7 @@ A \code{\link{DesignReviewSpec}} object.
 \description{
 Convenience constructor matching the public plan API.
 }
+\examples{
+review <- new_design_review_spec(agent_name = "Reviewer")
+review$agent_name
+}

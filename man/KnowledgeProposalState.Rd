@@ -6,6 +6,13 @@
 \description{
 State container for approved knowledge plus active and historical proposals.
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+proposal <- KnowledgeProposal$new(item)
+state <- KnowledgeProposalState$new()
+state$add_proposal(proposal)
+state$get_proposal(proposal$id)$status
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{
@@ -80,6 +87,13 @@ State container for approved knowledge plus active and historical proposals.
     \preformatted{KnowledgeProposalState$add_proposal(proposal)}
     \if{html}{\out{</div>}}
   }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{proposal}}{A knowledge proposal object or its serialized record.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
@@ -90,6 +104,13 @@ State container for approved knowledge plus active and historical proposals.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{KnowledgeProposalState$get_proposal(proposal_id)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{proposal_id}}{Identifier of a stored proposal.}
+    }
     \if{html}{\out{</div>}}
   }
 }
@@ -104,6 +125,13 @@ State container for approved knowledge plus active and historical proposals.
     \preformatted{KnowledgeProposalState$list_proposals(status = NULL)}
     \if{html}{\out{</div>}}
   }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{status}}{Optional status filter for listing proposals.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
@@ -114,6 +142,15 @@ State container for approved knowledge plus active and historical proposals.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{KnowledgeProposalState$discuss_proposal(proposal_id, note, source = "human")}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{proposal_id}}{Identifier of a stored proposal.}
+      \item{\code{note}}{Discussion or decision note.}
+      \item{\code{source}}{Author of a discussion note.}
+    }
     \if{html}{\out{</div>}}
   }
 }
@@ -128,6 +165,14 @@ State container for approved knowledge plus active and historical proposals.
     \preformatted{KnowledgeProposalState$approve_proposal(proposal_id, note = NULL)}
     \if{html}{\out{</div>}}
   }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{proposal_id}}{Identifier of a stored proposal.}
+      \item{\code{note}}{Discussion or decision note.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
 \if{html}{\out{<hr>}}
@@ -138,6 +183,14 @@ State container for approved knowledge plus active and historical proposals.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{KnowledgeProposalState$reject_proposal(proposal_id, note = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{proposal_id}}{Identifier of a stored proposal.}
+      \item{\code{note}}{Discussion or decision note.}
+    }
     \if{html}{\out{</div>}}
   }
 }

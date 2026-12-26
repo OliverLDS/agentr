@@ -15,3 +15,10 @@ Workflow specification.
 \description{
 Load a workflow specification from YAML
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+path <- tempfile(fileext = ".yaml")
+save_workflow_spec_yaml(flow, path)
+restored <- load_workflow_spec_yaml(path)
+class(restored)
+}

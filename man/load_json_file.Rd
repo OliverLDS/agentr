@@ -17,3 +17,8 @@ Parsed JSON content.
 \description{
 Load a JSON file
 }
+\examples{
+path <- tempfile(fileext = ".json")
+writeLines('{"units":"kg"}', path)
+load_json_file(path)$units
+}

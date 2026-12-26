@@ -32,3 +32,8 @@ Creates a constrained prompt for revising only one workflow node's interface
 schema or nested workflow detail. The expected response uses
 \code{set_node_schema()} and/or \code{set_node_nested_workflow()} actions.
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+prompt <- build_node_detail_prompt(flow, "check")
+nchar(prompt)
+}

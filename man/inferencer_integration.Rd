@@ -17,3 +17,6 @@ Named list.
 \description{
 Returns a lightweight descriptor rather than a duplicated provider client.
 }
+\examples{
+inferencer_integration(profile = "editorial")
+}

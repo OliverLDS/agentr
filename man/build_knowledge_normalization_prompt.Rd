@@ -20,3 +20,7 @@ Prompt string.
 \description{
 Build a knowledge normalization prompt
 }
+\examples{
+prompt <- build_knowledge_normalization_prompt("Always state units.")
+nchar(prompt)
+}

@@ -15,3 +15,11 @@ Parsed memory message list.
 \description{
 Parse a memory message
 }
+\examples{
+msg <- paste0(
+  '{"actions":[{"method":"propose_memory_schema","args":{"memory_spec":',
+  '{"fields":[{"id":"draft","label":"Draft","memory_type":"context",',
+  '"persistence":"session"}]}}}]}'
+)
+parse_memory_message(msg)$actions[[1]]$method
+}

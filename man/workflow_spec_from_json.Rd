@@ -17,3 +17,10 @@ Converts reasoning-model output produced from
 \code{\link[=build_workflow_extraction_prompt]{build_workflow_extraction_prompt()}} into a validated
 \code{agentr_workflow_spec} object.
 }
+\examples{
+text <- paste0(
+  '{"task":"Audit","nodes":[{"id":"check","label":"Check totals"}],',
+  '"edges":[],"metadata":{}}'
+)
+workflow_spec_from_json(text)$nodes$label
+}

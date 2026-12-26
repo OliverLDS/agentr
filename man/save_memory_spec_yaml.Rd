@@ -17,3 +17,10 @@ Invisibly returns \code{TRUE}.
 \description{
 Save a \code{MemorySpec} as YAML
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+path <- tempfile(fileext = ".yaml")
+save_memory_spec_yaml(memory, path)
+file.exists(path)
+}

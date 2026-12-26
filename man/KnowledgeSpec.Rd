@@ -22,6 +22,11 @@ external vector stores.
 }
 }
 
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+rules <- KnowledgeSpec$new(items = list(item))
+rules$get_item("units")
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{

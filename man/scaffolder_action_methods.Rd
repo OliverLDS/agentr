@@ -13,3 +13,6 @@ Character vector of allowed method names.
 Returns the method names that an external reasoning system is allowed to
 request through a machine-readable scaffolding message.
 }
+\examples{
+scaffolder_action_methods()
+}

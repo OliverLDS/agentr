@@ -12,3 +12,6 @@ Character vector of allowed knowledge methods.
 \description{
 List LLM-callable knowledge methods
 }
+\examples{
+knowledge_action_methods()
+}

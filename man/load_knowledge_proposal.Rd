@@ -15,3 +15,11 @@ A \code{\link{KnowledgeProposal}} object.
 \description{
 Load a knowledge proposal
 }
+\examples{
+item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+proposal <- KnowledgeProposal$new(item)
+path <- tempfile(fileext = ".rds")
+save_knowledge_proposal(proposal, path)
+restored <- load_knowledge_proposal(path)
+class(restored)
+}

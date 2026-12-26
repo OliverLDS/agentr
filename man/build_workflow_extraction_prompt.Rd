@@ -44,3 +44,7 @@ Creates a prompt for a reasoning model to infer an \code{agentr}-compatible
 workflow specification from ad hoc code, scripts, or module summaries that
 already exist.
 }
+\examples{
+prompt <- build_workflow_extraction_prompt("total <- sum(1:5)", language = "R")
+nchar(prompt)
+}

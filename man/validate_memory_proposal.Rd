@@ -15,3 +15,8 @@ The validated proposal, invisibly.
 \description{
 Validate a memory proposal
 }
+\examples{
+field <- memory_field("draft", "Current draft", "context", persistence = "session")
+memory <- MemorySpec$new(fields = list(field))
+validate_memory_proposal(MemoryProposal$new(memory))
+}

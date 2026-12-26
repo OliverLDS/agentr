@@ -3,6 +3,8 @@
 #' @param txt Character string.
 #'
 #' @return Rendered character string with ANSI styling.
+#' @examples
+#' cat(render_markdown_terminal("## Review totals"))
 #' @export
 render_markdown_terminal <- function(txt) {
   if (!is.character(txt)) {
@@ -57,6 +59,10 @@ render_markdown_terminal <- function(txt) {
 #' @param prompt Character string shown to the human.
 #'
 #' @return Character string entered by the user.
+#' @examples
+#' if (interactive()) {
+#'   terminal_scaffold_input("Review comments?")
+#' }
 #' @export
 terminal_scaffold_input <- function(prompt) {
   readline(prompt = paste0(render_markdown_terminal(prompt), "\n> "))
@@ -70,6 +76,13 @@ terminal_scaffold_input <- function(prompt) {
 #' @param node_id Optional workflow node identifier.
 #'
 #' @return A list containing the prompt and recorded response.
+#' @examples
+#' sc <- Scaffolder$new()
+#' sc$evaluate_task("Check totals")
+#' sc$decompose_task(nodes = list(list(id = "check", label = "Check totals")))
+#' if (interactive()) {
+#'   terminal_discuss_task(sc)
+#' }
 #' @export
 terminal_discuss_task <- function(
   scaffolder,
@@ -99,6 +112,13 @@ terminal_discuss_task <- function(
 #' @param node_id Workflow node identifier.
 #'
 #' @return A list containing the prompt and response.
+#' @examples
+#' sc <- Scaffolder$new()
+#' sc$evaluate_task("Check totals")
+#' sc$decompose_task(nodes = list(list(id = "check", label = "Check totals")))
+#' if (interactive()) {
+#'   terminal_ask_node_complete(sc, "check")
+#' }
 #' @export
 terminal_ask_node_complete <- function(scaffolder, node_id) {
   stopifnot(inherits(scaffolder, "Scaffolder"))
@@ -124,6 +144,13 @@ terminal_ask_node_complete <- function(scaffolder, node_id) {
 #' @param scaffolder A [`Scaffolder`] instance.
 #'
 #' @return A list containing the prompt and response.
+#' @examples
+#' sc <- Scaffolder$new()
+#' sc$evaluate_task("Check totals")
+#' sc$decompose_task(nodes = list(list(id = "check", label = "Check totals")))
+#' if (interactive()) {
+#'   terminal_ask_workflow_changes(sc)
+#' }
 #' @export
 terminal_ask_workflow_changes <- function(scaffolder) {
   stopifnot(inherits(scaffolder, "Scaffolder"))
@@ -141,6 +168,13 @@ terminal_ask_workflow_changes <- function(scaffolder) {
 #' @param node_id Workflow node identifier.
 #'
 #' @return A list containing the prompt and response.
+#' @examples
+#' sc <- Scaffolder$new()
+#' sc$evaluate_task("Check totals")
+#' sc$decompose_task(nodes = list(list(id = "check", label = "Check totals")))
+#' if (interactive()) {
+#'   terminal_ask_node_rule(sc, "check")
+#' }
 #' @export
 terminal_ask_node_rule <- function(scaffolder, node_id) {
   stopifnot(inherits(scaffolder, "Scaffolder"))

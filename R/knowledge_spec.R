@@ -58,6 +58,9 @@
 #' @param item Knowledge-item list.
 #'
 #' @return Validated item, invisibly.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' validate_knowledge_item(item)
 #' @export
 validate_knowledge_item <- function(item) {
   item <- .coerce_knowledge_item(item)
@@ -120,6 +123,10 @@ validate_knowledge_item <- function(item) {
 #'   \item{`$to_list()`}{Return a serializable list.}
 #'   \item{`$print(...)`}{Print a compact summary.}
 #' }
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' rules <- KnowledgeSpec$new(items = list(item))
+#' rules$get_item("units")
 #' @export
 KnowledgeSpec <- R6::R6Class(
   classname = "KnowledgeSpec",
@@ -231,6 +238,10 @@ KnowledgeSpec <- R6::R6Class(
 #' @param x A [`KnowledgeSpec`] object.
 #'
 #' @return The validated object, invisibly.
+#' @examples
+#' item <- list(id = "units", type = "rule", raw_statement = "Check units.")
+#' rules <- KnowledgeSpec$new(items = list(item))
+#' validate_knowledge_spec(rules)
 #' @export
 validate_knowledge_spec <- function(x) {
   if (!inherits(x, "KnowledgeSpec")) {

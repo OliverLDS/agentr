@@ -60,6 +60,10 @@
 #'   `x` is not already a [`DesignReviewSpec`].
 #'
 #' @return HTML string.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' html <- design_review_html(flow)
+#' nchar(html)
 #' @export
 design_review_html <- function(
   x,
@@ -141,6 +145,11 @@ design_review_html <- function(
 #' @param ... Arguments passed to [design_review_html()].
 #'
 #' @return Invisibly returns the normalized output path.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' path <- tempfile(fileext = ".html")
+#' export_design_review_html(flow, path)
+#' file.exists(path)
 #' @export
 export_design_review_html <- function(x, path, ...) {
   html <- design_review_html(x, ...)

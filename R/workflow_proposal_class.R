@@ -52,6 +52,10 @@
 #'   \item{`$save(file_path)`}{Save the proposal to disk.}
 #' }
 #'
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' proposal <- WorkflowProposal$new("draft", flow)
+#' proposal$status
 #' @export
 WorkflowProposal <- R6::R6Class(
   classname = "WorkflowProposal",

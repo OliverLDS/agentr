@@ -18,3 +18,6 @@ A named list.
 Initializes a minimal affective state with Plutchik-style primary dimensions,
 an inertia factor, and a timestamp for time-based decay.
 }
+\examples{
+default_emotion_state(inertia = 0.7)$primary
+}

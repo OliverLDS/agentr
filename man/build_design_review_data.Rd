@@ -54,3 +54,8 @@ Packages an agent design and optional proposal states into a stable,
 JSON-ready review bundle. This prepares the data contract for a future
 JS/HTML review interface; it does not render a UI.
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+review <- build_design_review_data(flow)
+review$workflow_graph$nodes
+}

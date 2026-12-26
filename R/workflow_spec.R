@@ -31,6 +31,8 @@
 #'   `edges`, used by review UIs for drilldown.
 #'
 #' @return One-row data frame.
+#' @examples
+#' workflow_node("check", "Check totals", owner = "human")
 #' @export
 workflow_node <- function(
   id,
@@ -108,6 +110,8 @@ workflow_node <- function(
 #'   edges in the same branch group.
 #'
 #' @return One-row data frame.
+#' @examples
+#' workflow_edge("collect", "check", relation = "depends_on")
 #' @export
 workflow_edge <- function(
   from,
@@ -264,15 +268,13 @@ workflow_edge <- function(
 #' @param metadata Additional metadata list.
 #'
 #' @return An object of class `agentr_workflow_spec`.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' flow$nodes$label
 #' @export
 new_workflow_spec <- function(
   nodes = workflow_node("task", "Task"),
-  edges = data.frame(
-    from = character(),
-    to = character(),
-    relation = character(),
-    stringsAsFactors = FALSE
-  ),
+  edges = .empty_workflow_edges(),
   task = NULL,
   metadata = list()
 ) {
@@ -429,13 +431,13 @@ new_workflow_spec <- function(
     stop("Workflow spec `edges` must be a data frame.", call. = FALSE)
   }
   if (!"condition" %in% names(edges)) {
-    edges$condition <- NA_character_
+    edges$condition <- rep(NA_character_, nrow(edges))
   }
   if (!"branch_group" %in% names(edges)) {
-    edges$branch_group <- NA_character_
+    edges$branch_group <- rep(NA_character_, nrow(edges))
   }
   if (!"mutually_exclusive" %in% names(edges)) {
-    edges$mutually_exclusive <- NA
+    edges$mutually_exclusive <- rep(NA, nrow(edges))
   }
   edges$condition <- as.character(edges$condition)
   edges$branch_group <- as.character(edges$branch_group)
@@ -452,6 +454,9 @@ new_workflow_spec <- function(
 #'   knowledge references when `knowledge_spec` is supplied.
 #'
 #' @return The validated object, invisibly.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' validate_workflow_spec(flow)
 #' @export
 validate_workflow_spec <- function(x, knowledge_spec = NULL, warn_missing_knowledge = TRUE) {
   required_nodes <- .workflow_node_required_columns()
@@ -711,6 +716,12 @@ print.agentr_workflow_spec <- function(x, ...) {
 #' @param x Parsed list, raw JSON string, or path to a `.json` file.
 #'
 #' @return A validated workflow specification.
+#' @examples
+#' text <- paste0(
+#'   '{"task":"Audit","nodes":[{"id":"check","label":"Check totals"}],',
+#'   '"edges":[],"metadata":{}}'
+#' )
+#' workflow_spec_from_json(text)$nodes$label
 #' @export
 workflow_spec_from_json <- function(x) {
   .workflow_spec_from_list(.parse_workflow_json_input(x, label = "Workflow JSON"))
@@ -721,6 +732,11 @@ workflow_spec_from_json <- function(x) {
 #' @param file_path Path to a `.yaml` or `.yml` workflow specification file.
 #'
 #' @return A validated workflow specification.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' path <- tempfile(fileext = ".yaml")
+#' save_workflow_spec_yaml(flow, path)
+#' workflow_spec_from_yaml(path)$nodes$label
 #' @export
 workflow_spec_from_yaml <- function(file_path) {
   if (!file.exists(file_path)) {
@@ -736,6 +752,11 @@ workflow_spec_from_yaml <- function(file_path) {
 #' @param format File format, either `rds`, `json`, or `yaml`.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' path <- tempfile(fileext = ".rds")
+#' save_workflow_spec(flow, path)
+#' file.exists(path)
 #' @export
 save_workflow_spec <- function(workflow, file_path, format = c("rds", "json", "yaml")) {
   validate_workflow_spec(workflow)
@@ -757,6 +778,11 @@ save_workflow_spec <- function(workflow, file_path, format = c("rds", "json", "y
 #' @param file_path File path where the JSON should be saved.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' path <- tempfile(fileext = ".json")
+#' save_workflow_spec_json(flow, path)
+#' file.exists(path)
 #' @export
 save_workflow_spec_json <- function(workflow, file_path) {
   save_workflow_spec(workflow, file_path, format = "json")
@@ -768,6 +794,11 @@ save_workflow_spec_json <- function(workflow, file_path) {
 #' @param file_path File path where the YAML should be saved.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' path <- tempfile(fileext = ".yaml")
+#' save_workflow_spec_yaml(flow, path)
+#' file.exists(path)
 #' @export
 save_workflow_spec_yaml <- function(workflow, file_path) {
   save_workflow_spec(workflow, file_path, format = "yaml")
@@ -779,6 +810,12 @@ save_workflow_spec_yaml <- function(workflow, file_path) {
 #' @param format File format, either `rds`, `json`, or `yaml`.
 #'
 #' @return Workflow specification.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' path <- tempfile(fileext = ".rds")
+#' save_workflow_spec(flow, path)
+#' restored <- load_workflow_spec(path)
+#' class(restored)
 #' @export
 load_workflow_spec <- function(file_path, format = c("rds", "json", "yaml")) {
   if (!file.exists(file_path)) {
@@ -801,6 +838,12 @@ load_workflow_spec <- function(file_path, format = c("rds", "json", "yaml")) {
 #' @param file_path File path from which to load the workflow JSON.
 #'
 #' @return Workflow specification.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' path <- tempfile(fileext = ".json")
+#' save_workflow_spec_json(flow, path)
+#' restored <- load_workflow_spec_json(path)
+#' class(restored)
 #' @export
 load_workflow_spec_json <- function(file_path) {
   if (!file.exists(file_path)) {
@@ -814,6 +857,12 @@ load_workflow_spec_json <- function(file_path) {
 #' @param file_path File path from which to load the workflow YAML.
 #'
 #' @return Workflow specification.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' path <- tempfile(fileext = ".yaml")
+#' save_workflow_spec_yaml(flow, path)
+#' restored <- load_workflow_spec_yaml(path)
+#' class(restored)
 #' @export
 load_workflow_spec_yaml <- function(file_path) {
   if (!file.exists(file_path)) {
@@ -831,6 +880,13 @@ load_workflow_spec_yaml <- function(file_path) {
 #' @param x Parsed list, raw JSON string, or path to a `.json` file.
 #'
 #' @return A named list of validated workflow specifications.
+#' @examples
+#' text <- paste0(
+#'   '{"task":"Audit","nodes":[{"id":"check","label":"Check totals"}],',
+#'   '"edges":[],"metadata":{}}'
+#' )
+#' article <- paste0('{"article_task":"Audit","metadata":{},"workflows":[', text, ']}')
+#' article_workflow_specs_from_json(article)[[1]]$task
 #' @export
 article_workflow_specs_from_json <- function(x) {
   x <- .parse_workflow_json_input(x, label = "Article workflow JSON")
@@ -886,6 +942,12 @@ article_workflow_specs_from_json <- function(x) {
 #'
 #' @return A workflow specification or a list containing `workflow`,
 #'   `proposal_id`, and `proposal`.
+#' @examples
+#' text <- paste0(
+#'   '{"task":"Audit","nodes":[{"id":"check","label":"Check totals"}],',
+#'   '"edges":[],"metadata":{}}'
+#' )
+#' import_extracted_workflow(text)
 #' @export
 import_extracted_workflow <- function(
   x,

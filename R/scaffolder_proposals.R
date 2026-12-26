@@ -60,6 +60,10 @@ new_workflow_proposal <- function(
 #' @param x Workflow proposal object.
 #'
 #' @return The validated proposal, invisibly.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' proposal <- WorkflowProposal$new("draft", flow)
+#' validate_workflow_proposal(proposal)
 #' @export
 validate_workflow_proposal <- function(x) {
   x <- .proposal_record(x)
@@ -233,6 +237,12 @@ append_workflow_proposal_discussion <- function(
 #' @param file_path File path where the proposal should be saved.
 #'
 #' @return Invisibly returns `TRUE`.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' proposal <- WorkflowProposal$new("draft", flow)
+#' path <- tempfile(fileext = ".rds")
+#' save_workflow_proposal(proposal, path)
+#' file.exists(path)
 #' @export
 save_workflow_proposal <- function(proposal, file_path) {
   proposal <- .proposal_record(proposal)
@@ -248,6 +258,13 @@ save_workflow_proposal <- function(proposal, file_path) {
 #' @param file_path File path from which to load the proposal.
 #'
 #' @return Workflow proposal object.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' proposal <- WorkflowProposal$new("draft", flow)
+#' path <- tempfile(fileext = ".rds")
+#' save_workflow_proposal(proposal, path)
+#' restored <- load_workflow_proposal(path)
+#' class(restored)
 #' @export
 load_workflow_proposal <- function(file_path) {
   if (!file.exists(file_path)) {
@@ -268,6 +285,10 @@ load_workflow_proposal <- function(file_path) {
 #' @param proposal_id Optional proposal id when `x` is a [`Scaffolder`].
 #'
 #' @return A list with `vertices` and `edges`.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+#' proposal <- WorkflowProposal$new("draft", flow)
+#' workflow_proposal_graph_data(proposal)$vertices
 #' @export
 workflow_proposal_graph_data <- function(x, proposal_id = NULL) {
   if (inherits(x, "Scaffolder")) {

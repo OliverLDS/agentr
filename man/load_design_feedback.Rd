@@ -15,3 +15,13 @@ A design-feedback item or list of items.
 \description{
 Load structured design feedback
 }
+\examples{
+note <- design_feedback_item(
+  target = "workflow_node", target_id = "check", field = "workflow.nodes.check",
+  issue = "Missing units", suggestion = "Show units.", issue_type = "unclear"
+)
+path <- tempfile(fileext = ".json")
+save_design_feedback(list(note), path)
+restored <- load_design_feedback(path)
+class(restored)
+}

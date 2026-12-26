@@ -29,3 +29,7 @@ Updated workflow specification.
 \description{
 Mark a workflow node as human-owned
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+mark_node_human_owned(flow, "check", "Verify units.")$nodes$owner
+}

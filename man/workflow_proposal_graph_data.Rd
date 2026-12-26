@@ -19,3 +19,8 @@ Exports graph-ready vertex and edge tables for a stored workflow proposal.
 This accepts either a workflow proposal object directly or a \code{Scaffolder}
 plus a proposal id.
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+proposal <- WorkflowProposal$new("draft", flow)
+workflow_proposal_graph_data(proposal)$vertices
+}

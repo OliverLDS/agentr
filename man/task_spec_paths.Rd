@@ -20,3 +20,6 @@ Coding-assistant workflows commonly keep editable \code{agentr} specs under a
 task-local \verb{docs/} directory. This helper returns the conventional paths
 without creating or modifying files.
 }
+\examples{
+task_spec_paths(file.path(tempdir(), "audit"))$workflow
+}

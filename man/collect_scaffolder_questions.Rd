@@ -19,3 +19,10 @@ Data frame of human-facing prompts.
 Extracts pending human questions from a standardized dispatch result or, if no
 dispatch result is supplied, from the scaffolder interaction log.
 }
+\examples{
+sc <- Scaffolder$new()
+sc$evaluate_task("Check totals")
+sc$decompose_task(nodes = list(list(id = "check", label = "Check totals")))
+sc$ask_human_rule("check")
+collect_scaffolder_questions(sc)
+}

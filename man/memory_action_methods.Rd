@@ -12,3 +12,6 @@ Character vector of allowed memory methods.
 \description{
 List LLM-callable memory methods
 }
+\examples{
+memory_action_methods()
+}

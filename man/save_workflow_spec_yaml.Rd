@@ -17,3 +17,9 @@ Invisibly returns \code{TRUE}.
 \description{
 Save a workflow specification as YAML
 }
+\examples{
+flow <- new_workflow_spec(workflow_node("check", "Check totals"), task = "Audit")
+path <- tempfile(fileext = ".yaml")
+save_workflow_spec_yaml(flow, path)
+file.exists(path)
+}

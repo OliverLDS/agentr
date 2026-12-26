@@ -17,3 +17,13 @@ Mutated state object.
 \description{
 Apply a memory message
 }
+\examples{
+msg <- paste0(
+  '{"actions":[{"method":"propose_memory_schema","args":{"memory_spec":',
+  '{"fields":[{"id":"draft","label":"Draft","memory_type":"context",',
+  '"persistence":"session"}]}}}]}'
+)
+state <- MemoryProposalState$new()
+result <- apply_memory_message(state, msg)
+length(result$proposals)
+}

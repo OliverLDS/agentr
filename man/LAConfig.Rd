@@ -15,6 +15,10 @@ Configuration for Learning & Adaptation.
 }
 }
 
+\examples{
+config <- LAConfig$new()
+config$as_list()
+}
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{
