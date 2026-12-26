@@ -34,7 +34,7 @@ state. See [Spec Formats](spec_formats.md).
 ```r
 render_task_preview(
   "tasks/write_new_blog_article",
-  output_path = "tasks/write_new_blog_article/docs/review.html",
+  out = "tasks/write_new_blog_article/docs/review.html",
   graph_layout = "process",
   edge_style = "orthogonal"
 )

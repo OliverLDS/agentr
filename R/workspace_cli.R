@@ -79,7 +79,7 @@ init_agentr_workspace <- function(workspace, comment = NULL, create_readme = TRU
       "This workspace stores design artifacts created by the agentr scaffolding lifecycle.",
       "",
       "- `specs/`: approved design specs.",
-      "- `proposal_states/`: workflow, memory, knowledge, graph, and scaffolder proposal states.",
+      "- `proposal_states/`: workflow, memory, knowledge, and scaffolder states.",
       "- `prompts/`: prompt files for manual LLM calls.",
       "- `responses/`: JSON responses saved from external LLM calls.",
       "- `reviews/`: exported design-review HTML.",

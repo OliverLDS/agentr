@@ -1,11 +1,9 @@
 # agentr Documentation
 
-`agentr` is a scaffolding, specification, and review package for agentic AI
-systems. The recommended end-to-end path is coding-assistant scaffolding:
-the assistant inspects existing code, infers task-local specs, renders review
-artifacts, and implements code against approved designs. `agentr` supplies the
-standardized spec shapes, validators, renderers, and guidance for that loop. It
-is not a runtime execution engine.
+`agentr` helps humans establish persistent agent workspaces and review
+repeatable tasks. Start with an assignment in a coding-assistant session.
+When a procedure merits review, use the R helpers to describe its steps,
+validate the specification and inspect the design before implementation.
 
 ## Start Here
 
@@ -23,6 +21,7 @@ A single workspace can support open-ended assignments and repeatable tasks.
 - [R Function Examples](r_function_examples.md)
 - [Offline vignette: reviewing article-structure decisions](../vignettes/editorial-review.Rmd)
 - [Case selection and public reproduction commands](editorial_case_selection.md)
+- [Package capability and evidence inventory](artifact_inventory.csv)
 
 ## Review And Lifecycle
 

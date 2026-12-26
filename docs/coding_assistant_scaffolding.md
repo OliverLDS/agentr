@@ -1,19 +1,13 @@
 # Coding Assistant Scaffolding
 
-Coding-assistant workflows give `agentr` a second practical scaffolding path.
-The package can still run a proposal-state loop through constrained JSON
-messages, but a coding assistant can also inspect a full repository, infer
-editable specs from existing code, render review artifacts, revise specs and
-code, and let Git record the evolution.
+For open-ended work, start at the [workspace root](../inst/guides/operating_workspace.md)
+and name the assignment. A session can use persistent records without a
+predefined workflow. For a repeatable task, the human sets goals and reviews
+outputs. An assistant can infer editable specs from code, use R helpers to
+render them, and implement approved changes. Git records file revisions.
+Proposal states can additionally record discussions and explicit approvals.
 
-Because coding-assistant models are improving quickly, the recommended
-end-to-end use case is not for a human to hand-write the implementation code.
-Instead, the human provides goals, reviews specs and outputs, and asks the
-assistant to infer or revise code. The R functions and standardized spec shapes
-remain important because the guidance asks the assistant to consume them,
-conform to them, and generate artifacts that humans can inspect.
-
-## Two Complementary Modes
+## Two Ways to Review a Task Design
 
 Proposal-state mode:
 

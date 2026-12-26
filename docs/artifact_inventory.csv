@@ -1,0 +1,16 @@
+artifact_type,file_path,human_review_role,coding_ai_role,status,notes
+operating_workspace,inst/templates/operating/AGENTS.md,Set purpose and permissions,Follow relevant local references,shipped,Operating mode copies the template. An external session interprets it.
+workspace_initialization,tests/testthat/test-workspace-cli.R,Check the scope of initialization,Initialize an operating workspace,tested,Existing instructions are preserved on repeat initialization.
+adoption_trial,docs/adoption_trials/README.md,Choose a representative assignment,Trace entry points and report friction,observed,Two independent read-only application reports. Neither measured productivity or live runtime performance.
+workflow_spec,inst/extdata/editorial-review/workflow_spec.yaml,Inspect the three steps and human release gate,Load and validate the task,synthetic,Original MIT fixture for the offline vignette. Two directed edges.
+memory_spec,tests/testthat/test-memory-spec.R,Choose what persists,Construct and validate a memory schema,tested,Separate package tests. The editorial example needs no memory schema.
+knowledge_spec,tests/testthat/test-knowledge-spec.R,Review proposed rules,Construct and inspect knowledge items,tested,Separate package tests. The editorial example needs no curated knowledge schema.
+review_page,vignettes/editorial-review.Rmd,Inspect the two HTML previews,Render the original and revised workflow,reproduced,The inspect and revision chunks generate temporary pages. Browser interaction is optional.
+structured_feedback,vignettes/editorial-review.Rmd,Identify the ambiguous comparison label,Preview and apply node feedback,replayed,The feedback chunk constructs synthetic JSON. The node is marked needs_revision.
+workflow_revision,vignettes/editorial-review.Rmd,Choose wording and approve the design,Save and reload the accepted YAML,replayed,The revision chunk checks the pending edit leaves the active label intact before approval.
+publication_decision,inst/extdata/editorial-review/decisions.jsonl,Determine which records may be shared,Retrieve the decision by node ID,synthetic,Fictional prior decision for the release gate. No real publication takes place.
+analysis_input,inst/extdata/editorial-review/choices.csv,Check eligibility,Calculate agreement using R,synthetic,Five original examples under the package MIT license.
+comparison,vignettes/editorial-review.Rmd,Check the completed-case rule,Compare the two R calculations,reproduced,Three matches among four completed cases. The targets dependency discussion is illustrative.
+numerical_checks,tests/testthat/test-editorial-review.R,Review expected values,Run fixture checks,tested,Verifies the decision link and counts independently of the vignette.
+external_exhibition,docs/editorial_case_selection.md,Review public evidence and scope,Run the separate upstream example,observed,Five matches on six synthetic holdout cases. Private operational logs are outside this package.
+implementation_patch,inst/guides/code_construction/task_code_construction.md,Review implementation against the approved task,Implement in the application repository,guidance,The offline example stops at specification review and analysis. It produces no application patch.

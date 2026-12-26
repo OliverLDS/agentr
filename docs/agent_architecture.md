@@ -1,7 +1,10 @@
 # agentr Architecture
 
-`agentr` is the specification, scaffolding, and review layer for agentic AI
-systems. It is not the execution layer.
+An [operating workspace](../inst/guides/operating_workspace.md) can start
+with just AGENTS.md. An external assistant follows project instructions
+and reads relevant records for each assignment. The human decides which
+procedures deserve repeatable tasks. The optional layers below support
+design and review. Application code owns execution and publication.
 
 For diagram-oriented summaries generated from current package-native renderers,
 see [conceptual_figures.md](conceptual_figures.md). Start from the

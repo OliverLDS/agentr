@@ -1,5 +1,15 @@
 # agentr news
 
+## agentr 0.2.8.8
+
+Released: 2026-12-26
+
+- Extended the offline editorial vignette from workspace setup through
+  task validation, HTML review, feedback, revision and decision retrieval.
+- Aligned workspace, graph and preview documentation with the public API.
+- Added a manuscript evidence inventory covering reproducible artifacts,
+  application observations and limits on interpretation.
+
 ## agentr 0.2.8.7
 
 Released: 2026-12-26

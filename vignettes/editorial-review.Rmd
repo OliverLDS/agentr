@@ -10,16 +10,100 @@ vignette: >
 An editor asks: *How often did the local prediction match the selected
 article structure, and what did we agree to share?* The counts come from R;
 the scope of the answer comes from a workflow and its recorded decision.
-The package ships all three inputs. Try this in a fresh R session.
+Run the chunks in order in a fresh R session. All writes go to a new
+temporary workspace.
+
+## Start with a human assignment
+
+An operating workspace starts with instructions for future sessions. A human
+can ask an assistant to investigate the question before defining any task.
+Here we replay a recurring review using the supplied task design.
 
 ```{r inputs}
 library(agentr)
+workspace <- init_agentr_workspace(tempfile("editor-"), mode = "operating")
+head(readLines(workspace$agents), 4)
 case_dir <- system.file("extdata", "editorial-review", package = "agentr",
                         mustWork = TRUE)
-workflow <- workflow_spec_from_yaml(file.path(case_dir, "workflow_spec.yaml"))
+task <- file.path(workspace$root, "tasks", "editorial")
+paths <- task_spec_paths(task)
+dir.create(dirname(paths$workflow), recursive = TRUE)
+stopifnot(file.copy(file.path(case_dir, "workflow_spec.yaml"), paths$workflow))
+```
+
+In a persistent project, fill in the workspace purpose and delegated
+authority and tell the assistant which task to inspect. For this task only
+the workflow is required. The trace below records a past decision.
+A memory schema would describe the kinds of records to keep across runs.
+
+## Inspect the task and render a review
+
+```{r inspect}
+manifest <- discover_task_specs(task)
+manifest[, c("type", "exists")]
+checks <- validate_task_specs(task, require = "workflow", stop_on_error = TRUE)
+workflow <- load_task_specs(task)$workflow
 workflow$nodes[, c("id", "label", "human_required")]
 workflow$edges[, c("from", "to")]
+page <- render_task_preview(task, graph_layout = "process")
+stopifnot(file.exists(page))
 ```
+
+Open the path in `page` in a browser while R is running. Click the summary
+node. An editor wants to know what the prediction is compared with.
+Use **Add feedback** and **Download JSON** to capture a comment. The offline
+replay below supplies a synthetic comment in the browser's JSON envelope.
+
+## Review and revise one node
+
+Here the editor has already accepted the original task as a baseline.
+The explicit approval below loads that baseline into a Scaffolder.
+
+```{r feedback}
+sc <- Scaffolder$new()
+original <- sc$propose_workflow(workflow, source = "human")
+sc$approve_workflow_proposal(original$id)
+note <- design_feedback_item(
+  target = "workflow_node", target_id = "summarize",
+  field = "workflow.nodes.summarize.label", issue_type = "unclear",
+  issue = "What is the reference label?",
+  suggestion = "Name the selected structure in the comparison."
+)
+payload <- jsonlite::toJSON(list(feedback = list(note)), auto_unbox = TRUE)
+feedback <- parse_design_feedback_json(payload)
+plan <- preview_design_feedback(sc, feedback)
+stopifnot(!plan$mutates, plan$action_count == 1L)
+plan$actions[[1]]$route
+apply_design_feedback(sc, feedback)
+row <- match("summarize", sc$workflow$nodes$id)
+stopifnot(sc$workflow$nodes$review_status[row] == "needs_revision")
+```
+
+Applying feedback flags the node for revision. The editor chooses the
+wording below. Inspect the proposed label before replaying approval.
+
+```{r revision}
+candidate <- sc$workflow_spec()
+candidate$nodes$label[row] <- "Compare predicted and selected structures for completed articles"
+candidate$nodes$review_status[row] <- "pending"
+revision <- sc$propose_workflow(candidate, source = "human")
+revision$workflow$nodes$label[row]
+stopifnot(sc$workflow$nodes$label[row] == workflow$nodes$label[row])
+approved <- sc$approve_workflow_proposal(revision$id)
+save_workflow_spec_yaml(approved, paths$workflow)
+workflow <- load_task_specs(task)$workflow
+stopifnot(workflow$nodes$label[row] == candidate$nodes$label[row])
+revised_page <- render_task_preview(task, out = file.path(task, "revised.html"),
+                                    graph_layout = "process")
+stopifnot(file.exists(revised_page))
+```
+
+The original preview remains available for comparison. In a real project
+review the YAML diff and commit the accepted change under the project's
+Git policy. Design approval and permission to share results are separate
+decisions.
+
+## Recover the publication decision
 
 The first two nodes capture choices and compute agreement. The release node
 requires human review. An assistant resuming the assignment can use that

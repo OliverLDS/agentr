@@ -29,7 +29,7 @@ The default lifecycle mode creates the following directories.
 | Directory | Purpose |
 | --- | --- |
 | `specs/` | Approved design specs such as `workflow_spec.yaml`, `memory_spec.yaml`, and `knowledge_spec.yaml` (with JSON or `.rds` cache copies optional) |
-| `proposal_states/` | Workflow, memory, knowledge, graph, and scaffolder proposal states |
+| `proposal_states/` | Workflow, memory, knowledge, and scaffolder states. Graph data belongs to knowledge or memory specs. |
 | `prompts/initial/` | Initial prompt files for manual LLM calls |
 | `prompts/revision/` | Revision prompt files from current state plus human feedback |
 | `prompts/implementation/` | Implementation handoff prompts |
@@ -105,8 +105,10 @@ Workflow revision responses are previewed and stored as workflow proposals. They
 
 ```r
 list_workspace_proposals(workspace, type = "workflow")
-approve_workspace_proposal(workspace, type = "workflow", proposal_id = "workflow_proposal_1")
-reject_workspace_proposal(workspace, type = "memory", proposal_id = "memory_proposal_2")
+list_workspace_proposals(workspace, type = "memory")
+# After review, use the exact IDs returned by your workspace. For example:
+# approve_workspace_proposal(workspace, type = "workflow", proposal_id = "proposal_1")
+# reject_workspace_proposal(workspace, type = "memory", proposal_id = "memory_proposal_2")
 ```
 
 Review and handoff artifacts are generated from approved specs and available proposal states:
@@ -118,7 +120,9 @@ build_workspace_implementation_prompt(workspace, language = "R")
 
 ## CLI Wrapper
 
-The installed script lives at:
+From R, locate the installed script with
+`system.file("scripts", "agentr-cli.R", package = "agentr")`.
+The examples below use its source checkout path:
 
 ```text
 inst/scripts/agentr-cli.R
@@ -163,7 +167,8 @@ The design-review workflow graph wraps long SVG node labels with `<tspan>`
 lines and increases node height by wrapped line count. Node ids remain internal
 keys and appear in the detail inspector, not as visible graph labels. Clicking
 a node or edge populates the inspector. Nested workflows are marked with a
-small badge and can render a local chart below the detail panel.
+small badge. Click the badge to open an embedded subworkflow in a modal
+with its own inspector, resource panel and feedback form.
 
 Wide graphs retain their intrinsic SVG width and scroll horizontally inside
 the workflow panel. Use `--graph-layout process` for workflows with branches

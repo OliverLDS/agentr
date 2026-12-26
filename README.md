@@ -80,7 +80,9 @@ Use the format that matches the boundary:
 - JSON is for LLM responses, browser feedback, and machine interchange.
 - RDS/R6 is for R-native helper objects, proposal state, validation, and cache artifacts.
 
-Typical task-local layout:
+For a repeatable task, keep the editable workflow in its own folder.
+Add memory and knowledge specs when the task uses those resources. Generate
+the preview from the specs and record inference uncertainties as needed.
 
 ```text
 tasks/<task_id>/docs/
@@ -127,7 +129,7 @@ Key pages:
 ## Installation
 
 ```r
-remotes::install_github("OliverLDS/agentr")
+remotes::install_github("OliverLDS/agentr", build_vignettes = TRUE)
 ```
 
 ## Minimal R Inspection Example
@@ -138,13 +140,14 @@ but R helpers are useful for inspection:
 ```r
 library(agentr)
 
-specs <- load_task_specs("tasks/write_new_blog_article")
-validate_task_specs("tasks/write_new_blog_article", require = "workflow")
-
-render_task_preview(
-  "tasks/write_new_blog_article",
-  output_path = file.path(tempdir(), "review.html")
-)
+fixture <- system.file("extdata", "editorial-review", package = "agentr",
+                       mustWork = TRUE)
+task <- tempfile("editorial-")
+dir.create(file.path(task, "docs"), recursive = TRUE)
+stopifnot(file.copy(file.path(fixture, "workflow_spec.yaml"),
+                    task_spec_paths(task)$workflow))
+validate_task_specs(task, require = "workflow", stop_on_error = TRUE)
+render_task_preview(task, out = file.path(task, "review.html"))
 ```
 
 For more snippets, see [R Function Examples](https://github.com/OliverLDS/agentr/blob/main/docs/r_function_examples.md).

@@ -5,7 +5,9 @@ Do not keep multiple editable copies as competing sources of truth.
 
 ## YAML: Editable Source
 
-Prefer YAML for task-local human-maintained specs:
+Prefer YAML for task-local human-maintained specs. The example shows a
+task using both knowledge and memory. Include each optional schema only
+when it describes resources the task uses.
 
 ```text
 tasks/<task_id>/docs/
