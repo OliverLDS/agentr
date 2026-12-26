@@ -277,6 +277,17 @@ deprecation schedule.
 | `append_reflection_trace()` | Append a reflection trace to JSONL or RDS storage |
 | `read_reflection_traces()` | Read stored reflection traces |
 
+## Observed Execution
+
+| Function | Purpose |
+| --- | --- |
+| `create_execution_record()` | Describe one external run or node observation |
+| `append_execution_record()` | Append a record to a single-writer JSONL or RDS log |
+| `read_execution_records()` | Import JSONL or RDS observations |
+| `as_execution_data_frame()` | Validate records and derive elapsed minutes |
+| `execution_summary()` | Summarize measured outcomes by workflow version or node |
+| `compare_automation()` | Compare two versions with metric-specific denominators |
+
 ## Scaffolder Design Flow
 
 | Method | Purpose |

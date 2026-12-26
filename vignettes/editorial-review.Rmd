@@ -276,6 +276,32 @@ The return edge creates a cycle without changing the shortest route from
 capture to release. Summarize lies between the other two nodes on that
 route. Its structural position is not evidence that it delays publication.
 
+## Do fewer interventions mean less work?
+
+Decision records alone omit runs with no intervention. For this question
+use a separate fictional draft-checking task with four recorded runs per
+version. These are not executions of the editorial designs above.
+
+```{r observed-runs}
+log_path <- system.file("extdata", "execution", "runs.jsonl", package = "agentr",
+                        mustWork = TRUE)
+runs <- read_execution_records(log_path)
+observed <- execution_summary(runs)
+observed[, c("workflow_version", "observations", "interventions",
+             "intervention_rate", "mean_human_minutes", "completion_rate")]
+comparison <- compare_automation(runs, "v1", "v2")
+comparison[, c("metric", "before_n", "before", "after_n", "after", "change")]
+stopifnot(all(observed$intervention_rate == c(0.75, 0.25)),
+          all(observed$mean_human_minutes == c(3, 4)))
+```
+
+The first version required three four-minute interventions. The second
+required one sixteen-minute intervention. The intervention rate fell by
+50 percentage points, but human work rose from 12 to 16 minutes across
+four attempts. One failed attempt is included in the first version.
+These eight synthetic observations illustrate the calculation, not a
+causal effect of redesign. The package only reads records; it runs no task.
+
 ## Relationship to the public exhibition
 
 This miniature uses original synthetic fixtures distributed with agentr

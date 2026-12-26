@@ -1,5 +1,17 @@
 # agentr news
 
+## agentr 0.2.14
+
+Released: 2026-12-26
+
+- Added execution records for externally observed runs and nodes, with
+  validation, JSONL and RDS storage, and conversion to R data frames.
+- Added `execution_summary()` and `compare_automation()` for completion,
+  interventions, human time, elapsed time, LLM calls and retries. Each
+  measure reports its own observation count.
+- Added a synthetic example where the intervention rate falls but mean
+  human time per run increases. No workflow execution is required.
+
 ## agentr 0.2.13
 
 Released: 2026-12-26

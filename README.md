@@ -42,6 +42,9 @@ to find splits, joins, cycles and shortest directed routes.
 The [longitudinal example](https://github.com/OliverLDS/agentr/blob/main/docs/longitudinal_analysis.md)
 shows how to track recorded decisions and approved designs over time
 without treating gaps in the log as zero interventions.
+With [external run records](https://github.com/OliverLDS/agentr/blob/main/docs/execution_analysis.md),
+compare intervention rates and person-minutes across versions. Fewer
+interruptions do not necessarily mean less human work.
 
 Start with:
 

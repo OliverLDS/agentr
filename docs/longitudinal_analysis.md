@@ -3,6 +3,8 @@
 These offline examples use the installed editorial fixtures. They describe
 records, not agent execution. Keep one workflow lineage per analysis and
 unique trace IDs within each agent.
+For intervention rates and human time, use [external run records](execution_analysis.md)
+that include runs without human decisions.
 
 ## Which periods have recorded reviews?
 
