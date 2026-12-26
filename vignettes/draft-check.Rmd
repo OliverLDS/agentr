@@ -1,0 +1,139 @@
+---
+title: "Did fewer interruptions save human time?"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Did fewer interruptions save human time?}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+A team replaces routine manual checks of numerical claims with an LLM
+comparison. A person still resolves ambiguous evidence. Did the change
+reduce human work? Three different records answer different parts of
+that question: the workflow says where review is required, decisions say
+why someone intervened, and run logs measure time across all attempts.
+
+This is a **synthetic** example. The package ships two designs, five
+decisions and eight run observations for one fictional task, `draft_check`.
+No model, external workspace or running workflow is needed.
+
+## Reproduce the analysis
+
+```{r setup}
+library(agentr)
+script <- system.file("examples", "draft_check_analysis.R", package = "agentr",
+                      mustWork = TRUE)
+source(script, local = TRUE)
+out <- tempfile("draft-check-")
+case <- draft_check_analysis(out)
+case$overview
+```
+
+Open `v1.html` and `v2.html` under `out` to inspect the two designs
+interactively. To keep the files after the session, pass a new directory
+under an existing parent instead of a temporary path. The script refuses
+to overwrite an existing directory.
+
+## Locate the review gate
+
+```{r roles}
+case$versions[, c("version", "timestamp", "actions", "human_gates")]
+case$roles[, c("id", "change", "owner_before", "owner_after",
+               "human_required_before", "human_required_after")]
+```
+
+In v1, drafts without numerical claims bypass the human check. In v2,
+an LLM checks the claims and a new human step handles exceptions.
+Both designs contain one gate. Counting gates alone would miss the transfer.
+
+```{r graph}
+if (!is.null(case$topology)) {
+  print(subset(case$topology, metric %in% c("nodes", "edges", "splits", "joins")))
+  print(subset(case$centrality, id == "check"))
+}
+```
+
+With optional igraph, the check's directed betweenness increases from
+zero to two. It now lies on the shortest routes from screening to both
+escalation and completion. This describes position, not processing time.
+
+## Trace a rule to prior decisions
+
+```{r provenance}
+rule <- load_knowledge_proposal(file.path(out, "rule.rds"))
+evidence <- subset(case$decisions, trace_id %in% rule$metadata$source_trace_ids)
+evidence[, c("trace_id", "human_decision", "rationale")]
+rule$item$normalized_statement
+rule_evolution(rule)[, c("timestamp", "event", "status", "note")]
+stopifnot(all(evidence$timestamp < rule$created_at),
+          rule$approved_at < case$versions$timestamp[2])
+```
+
+One reviewer corrected a claim; another check accepted it. Both records
+were tagged for unit verification. The script replays a fictional human
+decision to approve a hand-written rule. The v2 check references that rule.
+The tags neither establish agreement nor authorize approval. No v2 outcomes
+were used to propose it.
+
+## Count the right unit
+
+```{r links}
+case$monthly
+case$runs[, c("workflow_version", "run_id", "execution_status",
+              "decision_count", "human_intervention", "human_minutes")]
+```
+
+The node changes from `check` to `escalate`, so neither monthly node series
+has a preceding observation. The missing changes are intentional. Run IDs
+also restart in each version. The script matches workflow, version and run,
+checks node membership and event times, then counts decisions **within**
+each run. The third run in v2 has two decisions but only one intervention
+flag. Joining time directly onto those two decisions and summing would
+double-count sixteen minutes. Dropping runs without decisions would also
+give the wrong denominator.
+
+```{r results}
+case$comparison[, c("metric", "before_n", "before", "after_n", "after", "change")]
+aggregate(human_minutes ~ workflow_version, case$runs, sum)
+stopifnot(identical(case$overview$observations, c(4L, 4L)),
+          all(case$overview$intervention_rate == c(0.75, 0.25)),
+          all(case$overview$mean_human_minutes == c(3, 4)))
+```
+
+```{r comparison, fig.width=7, fig.height=3, fig.alt="Decision records decline from three to two and intervened runs from three to one, but person-minutes increase from twelve to sixteen."}
+local({
+  old <- par(mfrow = c(1, 3), mar = c(3, 2, 3, 1))
+  on.exit(par(old))
+  measures <- list("Decision records" = case$overview$decision_records,
+                   "Runs with review" = case$overview$interventions,
+                   "Person-minutes" = as.numeric(tapply(case$runs$human_minutes,
+                                                        case$runs$workflow_version, sum)))
+  for (label in names(measures)) {
+    values <- measures[[label]]
+    at <- barplot(values, names.arg = case$overview$version, main = label,
+                  col = c("#42657B", "#B95720"), border = NA, axes = FALSE,
+                  ylim = c(0, max(values) * 1.25), cex.main = 0.95)
+    text(at, values, labels = values, pos = 3)
+  }
+})
+```
+
+Each panel uses its own scale. Across four attempts per version, intervention
+fell from 75% to 25%, yet one sixteen-minute review took more human time
+than three four-minute reviews. Mean human time rose from three to four
+minutes per attempt. Counting the failed v1 attempt matters: it consumed
+four minutes too.
+
+## Limits
+
+The records are complete by construction. On real projects, missing logs,
+different workloads or changed review policies can change the result.
+Check the denominators for each measurement. A decision trace is not a
+time sheet, and the presence of a rule reference does not prove an external
+system followed it. These examples demonstrate a method, not a causal
+effect or a performance estimate for a deployed system.
+
+The fixtures under `inst/extdata/execution/` are original synthetic data
+distributed under the package MIT license. The run log is the same one
+used for the workload comparison in the editorial vignette. It is **not**
+a log of that vignette's separate article-structure workflow.

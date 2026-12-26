@@ -2,7 +2,7 @@
 
 Snapshot: 2026-12-26. The audit used v0.2.10. The scripts and tables
 were first published in the v0.2.11 repository, not the installed package.
-Both source extractions reproduced the saved tables with v0.2.11 through v0.2.14.
+Both source extractions reproduced the saved tables with v0.2.11 through v0.2.15.
 They run no application tasks.
 
 ## 1. Application coverage
@@ -77,7 +77,7 @@ variables pointing to the three workspace roots and the case input root:
 
 ```r
 library(agentr)
-stopifnot(as.character(packageVersion("agentr")) %in% c("0.2.10", "0.2.11", "0.2.12", "0.2.13", "0.2.14"))
+stopifnot(as.character(packageVersion("agentr")) %in% c("0.2.10", "0.2.11", "0.2.12", "0.2.13", "0.2.14", "0.2.15"))
 source("audit_workspaces.R")
 source("extract_pairs.R")
 roots <- c(Xiaowei = Sys.getenv("XIAOWEI_ROOT"), Zelina = Sys.getenv("ZELINA_ROOT"),

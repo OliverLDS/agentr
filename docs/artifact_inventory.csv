@@ -14,6 +14,11 @@ workflow_revision,vignettes/editorial-review.Rmd,Choose wording and approve the 
 publication_decision,inst/extdata/editorial-review/decisions.jsonl,Determine which records may be shared,Retrieve the decision by node ID,synthetic,Fictional prior decision for the release gate. No real publication takes place.
 analysis_input,inst/extdata/editorial-review/choices.csv,Check eligibility,Calculate agreement using R,synthetic,Five original examples under the package MIT license.
 execution_records,inst/extdata/execution/runs.jsonl,Compare intervention frequency with human time,Calculate per-version metrics and denominators,synthetic,Eight fictional draft-checking runs independent of the editorial designs.
+draft_check_v1,inst/extdata/execution/v1.yaml,Locate manual review,Read baseline design,synthetic,Conditional human check.
+draft_check_v2,inst/extdata/execution/v2.yaml,Locate escalation,Compare changed responsibilities,synthetic,LLM check with human exception review.
+draft_decisions,inst/extdata/execution/decisions.jsonl,Inspect rationales,Match traces to runs and versions,synthetic,Five traces across four reviewed runs.
+draft_analysis,inst/examples/draft_check_analysis.R,Check evidence links,Export analysis tables and review HTML,tested,See docs/draft_check.md.
+draft_vignette,vignettes/draft-check.Rmd,Distinguish review frequency from effort,Reproduce the linked example,synthetic,No live model or execution.
 comparison,vignettes/editorial-review.Rmd,Check the completed-case rule,Compare the two R calculations,reproduced,Three matches among four completed cases. The targets dependency discussion is illustrative.
 numerical_checks,tests/testthat/test-editorial-review.R,Review expected values,Run fixture checks,tested,Verifies the decision link and counts independently of the vignette.
 external_exhibition,docs/editorial_case_selection.md,Review public evidence and scope,Run the separate upstream example,observed,Five matches on six synthetic holdout cases. Private operational logs are outside this package.

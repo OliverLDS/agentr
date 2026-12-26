@@ -1,5 +1,15 @@
 # agentr news
 
+## agentr 0.2.15
+
+Released: 2026-12-26
+
+- Added an offline draft-check case study linking workflow revisions,
+  reviewer decisions, rule history and execution measurements. The installed
+  example exports review pages and tables with optional graph metrics.
+- Added checks for version boundaries, trace-to-run links and time windows.
+  No new public functions or dependencies are required.
+
 ## agentr 0.2.14
 
 Released: 2026-12-26

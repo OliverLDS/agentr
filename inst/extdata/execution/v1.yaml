@@ -1,0 +1,30 @@
+task: Check a draft before returning a review result
+metadata:
+  workflow_id: draft_check
+  workflow_version: v1
+  effective_from: "2025-12-31T00:00:00Z"
+nodes:
+  - id: screen
+    label: Flag drafts with numerical claims
+    owner: script
+    human_required: false
+  - id: check
+    label: Check numerical claims against the source
+    owner: human
+    automation_status: manual
+    human_required: true
+  - id: finish
+    label: Return the review result
+    owner: script
+    human_required: false
+edges:
+  - from: screen
+    to: check
+    relation: exclusive_branch
+    condition: Numerical claims present
+  - from: screen
+    to: finish
+    relation: exclusive_branch
+    condition: No numerical claims
+  - from: check
+    to: finish

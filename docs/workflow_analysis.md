@@ -6,7 +6,7 @@ with a table of responsibilities and a record of the editor's reasoning.
 
 ## Reproduce the example
 
-Use a clean [v0.2.14 checkout](https://github.com/OliverLDS/agentr/tree/v0.2.14)
+Use a clean [v0.2.15 checkout](https://github.com/OliverLDS/agentr/tree/v0.2.15)
 to reproduce the extended [example](../inst/examples/editorial_analysis.R).
 Record the Git revision and the checksum of the archive you build.
 Build with Imports, Suggests and Pandoc available. Use a fresh build directory
@@ -15,7 +15,7 @@ if retaining previous checks.
 ```sh
 git rev-parse HEAD
 R CMD build .
-archive="agentr_0.2.14.tar.gz"
+archive="agentr_0.2.15.tar.gz"
 shasum -a 256 "$archive"
 R CMD check --no-manual "$archive"
 ```
@@ -25,7 +25,7 @@ In a fresh R session from the build directory, use the checked installation:
 ```r
 .libPaths(c(normalizePath("agentr.Rcheck"), .libPaths()))
 library(agentr)
-stopifnot(as.character(packageVersion("agentr")) == "0.2.14")
+stopifnot(as.character(packageVersion("agentr")) == "0.2.15")
 source(system.file("examples", "editorial_analysis.R", package = "agentr",
                    mustWork = TRUE))
 out <- tempfile("editorial-results-")
@@ -128,10 +128,11 @@ counts; it would not supply the human rationale.
 
 ## Handoff to agentr_intro
 
-The [five editorial inputs](../inst/extdata/editorial-review/) and the
-separate [eight-run log](../inst/extdata/execution/runs.jsonl) used in the
-vignette's [workload comparison](execution_analysis.md) are original synthetic
-fixtures under the package MIT license (Oliver Zhou, 2025). Retain the
+The [five editorial inputs](../inst/extdata/editorial-review/) and
+[four draft-check inputs](../inst/extdata/execution/) are original synthetic
+fixtures under the package MIT license (Oliver Zhou, 2025). The editorial
+vignette's [workload comparison](execution_analysis.md) reuses the same
+eight runs as the [integrated case study](draft_check.md), not a second sample. Retain the
 copyright and MIT permission notice when redistributing substantial portions.
 No application checkout, private log, API key or LLM call is needed.
 

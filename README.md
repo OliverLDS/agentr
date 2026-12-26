@@ -46,6 +46,11 @@ With [external run records](https://github.com/OliverLDS/agentr/blob/main/docs/e
 compare intervention rates and person-minutes across versions. Fewer
 interruptions do not necessarily mean less human work.
 
+**Integrated example:** Run `vignette("draft-check", package = "agentr")`
+or follow the [offline walkthrough](https://github.com/OliverLDS/agentr/blob/main/docs/draft_check.md).
+Two synthetic designs each have one human gate. Why did fewer reviewed
+runs still consume more human time?
+
 Start with:
 
 - Run the offline editorial decision-trace example with `vignette("editorial-review", package = "agentr")` in an installation with vignettes.

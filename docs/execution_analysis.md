@@ -6,6 +6,9 @@ A workflow describes **where review is required**. A decision trace records
 including unsuccessful attempts and runs that need no review. agentr
 neither launches the task nor automatically instruments it.
 
+For the same eight runs linked to two designs, five decisions and a
+reviewed rule, see the [integrated draft-check case](draft_check.md).
+
 ## Compare two versions
 
 ```r

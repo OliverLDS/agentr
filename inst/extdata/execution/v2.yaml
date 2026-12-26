@@ -1,0 +1,38 @@
+task: Check a draft before returning a review result
+metadata:
+  workflow_id: draft_check
+  workflow_version: v2
+  effective_from: "2026-02-01T00:00:00Z"
+nodes:
+  - id: screen
+    label: Prepare the draft and source
+    owner: script
+    human_required: false
+  - id: check
+    label: Compare numerical claims and units with the source
+    owner: llm
+    automation_status: llm_assisted
+    human_required: false
+    knowledge_refs: [verify_units]
+  - id: escalate
+    label: Resolve ambiguous or conflicting evidence
+    owner: human
+    automation_status: manual
+    human_required: true
+  - id: finish
+    label: Return the review result
+    owner: script
+    human_required: false
+edges:
+  - from: screen
+    to: check
+  - from: check
+    to: escalate
+    relation: exclusive_branch
+    condition: Unresolved evidence
+  - from: check
+    to: finish
+    relation: exclusive_branch
+    condition: Evidence consistent
+  - from: escalate
+    to: finish
