@@ -2,7 +2,7 @@
 
 ## Choosing an entry point
 
-The 0.2.8.7 audit covers 149 exported functions and 24 R6 classes. Each
+Each exported function and R6 class
 has an example in R help. For example, run `example(new_workflow_spec)`
 or `example(KnowledgeProposalState)` in a session with agentr attached.
 
@@ -72,6 +72,8 @@ deprecation schedule.
 | `workflow_node()` | Create a workflow node record |
 | `workflow_edge()` | Create a workflow edge record |
 | `new_workflow_spec()` | Build a workflow specification object |
+| `workflow_summary()` | Count top-level design features; also available via `summary()` |
+| `compare_workflows()` | Compare before and after counts without matching IDs |
 | `workflow_spec_from_json()` | Build a workflow specification from extracted JSON |
 | `workflow_spec_from_yaml()` | Build a workflow specification from YAML |
 | `article_workflow_specs_from_json()` | Build workflow specifications from article extraction JSON |
@@ -257,6 +259,7 @@ deprecation schedule.
 | `create_decision_trace()` | Build a decision trace record |
 | `append_decision_trace()` | Append a decision trace to JSONL or RDS storage |
 | `read_decision_traces()` | Read stored decision traces |
+| `as_decision_data_frame()` | Tabulate decisions and rationales for analysis by workflow node |
 | `create_reflection_trace()` | Build a reflection trace record |
 | `append_reflection_trace()` | Append a reflection trace to JSONL or RDS storage |
 | `read_reflection_traces()` | Read stored reflection traces |

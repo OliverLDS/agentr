@@ -14,6 +14,7 @@ A single workspace can support open-ended assignments and repeatable tasks.
 - [Evaluate adoption in Xiaowei and Vox](adoption_trials/README.md)
 - [Architecture](agent_architecture.md)
 - [Workflow Spec](workflow_spec.md)
+- [Analyze workflows and reproduce the editorial evidence](workflow_analysis.md)
 - [MemorySpec](memory_spec.md)
 - [KnowledgeSpec Lifecycle](knowledge_spec_lifecycle.md)
 - [Graph Representations](graph_representations.md)

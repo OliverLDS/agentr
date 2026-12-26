@@ -43,6 +43,7 @@ manifest <- discover_task_specs(task)
 manifest[, c("type", "exists")]
 checks <- validate_task_specs(task, require = "workflow", stop_on_error = TRUE)
 workflow <- load_task_specs(task)$workflow
+summary(workflow)
 workflow$nodes[, c("id", "label", "human_required")]
 workflow$edges[, c("from", "to")]
 page <- render_task_preview(task, graph_layout = "process")
@@ -90,6 +91,8 @@ revision <- sc$propose_workflow(candidate, source = "human")
 revision$workflow$nodes$label[row]
 stopifnot(sc$workflow$nodes$label[row] == workflow$nodes$label[row])
 approved <- sc$approve_workflow_proposal(revision$id)
+comparison <- compare_workflows(workflow, approved)
+stopifnot(all(comparison$change == 0))
 save_workflow_spec_yaml(approved, paths$workflow)
 workflow <- load_task_specs(task)$workflow
 stopifnot(workflow$nodes$label[row] == candidate$nodes$label[row])
@@ -98,7 +101,10 @@ revised_page <- render_task_preview(task, out = file.path(task, "revised.html"),
 stopifnot(file.exists(revised_page))
 ```
 
-The original preview remains available for comparison. In a real project
+The counts did not change, but the revised label now limits the comparison
+to completed articles. Counts describe a design, not how often review
+occurs or how much work it saves. The previews show what changed in context.
+In a real project
 review the YAML diff and commit the accepted change under the project's
 Git policy. Design approval and permission to share results are separate
 decisions.
@@ -112,9 +118,9 @@ node ID to retrieve the earlier reviewer's decision.
 ```{r review}
 records <- read_decision_traces(file.path(case_dir, "decisions.jsonl"))
 gate <- workflow$nodes$id[workflow$nodes$human_required]
-reviews <- Filter(function(x) x$workflow_node_id %in% gate, records)
-stopifnot(length(reviews) == 1L)
-decision <- reviews[[1L]]
+decisions <- as_decision_data_frame(records)
+decision <- decisions[decisions$workflow_node_id %in% gate, ]
+stopifnot(nrow(decision) == 1L)
 decision$human_decision
 decision$rationale
 ```
@@ -170,6 +176,43 @@ the summary, the workflow YAML and the review JSONL. Editing the review
 rationale alone would then invalidate that report while leaving the count
 available from cache. A human still supplies the decision. This is a
 possible division of work; the example above runs directly in R.
+
+## Compare responsibilities and recover a candidate rule
+
+The wording edit above changed no counts. Now compare the original three-step
+design with a **different**, manual baseline. The installed example writes
+two interactive HTML previews and analysis tables to a new temporary directory.
+It uses a separate fictional review history, not the publication permission
+from the earlier example.
+
+```{r responsibilities}
+source(system.file("examples", "editorial_analysis.R", package = "agentr",
+                   mustWork = TRUE), local = TRUE)
+out <- tempfile("editorial-analysis-")
+analysis <- editorial_analysis(out)
+subset(analysis$counts, change != 0)
+analysis$roles
+```
+
+The revised design adds a capture step and assigns the tally to a script.
+The release decision stays with a human. The blank baseline for capture
+means that step did not exist. Matching by ID works here because the two
+designs intentionally share IDs. The counts alone cannot establish this.
+
+```{r candidate}
+with(analysis$decisions, table(workflow_node_id, human_decision))
+proposal <- load_knowledge_proposal(file.path(out, "candidate.rds"))
+sources <- proposal$metadata$source_trace_ids
+subset(analysis$decisions, trace_id %in% sources, c(trace_id, rationale))
+proposal$item$normalized_statement
+stopifnot(proposal$status == "pending", identical(sources, c("h1", "h3")))
+```
+
+Two reviews flagged unfinished articles. The example uses explicit reviewer
+tags and a hand-written rule, not text mining. Inspect both rationales and
+ask the reviewer about exceptions before considering approval. Neither
+repetition nor a candidate flag establishes correctness or consent for
+training. Do not share private decision logs without permission.
 
 ## Relationship to the public exhibition
 

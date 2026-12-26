@@ -1,7 +1,7 @@
 Package: agentr
 Type: Package
 Title: Specification and Review Scaffolding for AI Agent Workflows
-Version: 0.2.8.8
+Version: 0.2.9
 URL: https://github.com/OliverLDS/agentr
 BugReports: https://github.com/OliverLDS/agentr/issues
 Authors@R: 
@@ -15,7 +15,9 @@ Description:
     assignments across sessions, with or without predefined workflows.
     The package standardizes workflow, memory, knowledge, interface, proposal,
     and review artifacts so humans and coding assistants can infer, inspect,
-    revise, and hand off task designs. It intentionally excludes communication
+    revise, and hand off task designs. Analytical helpers compare workflow
+    structures and tabulate human decisions and their rationales for review.
+    The package intentionally excludes communication
     layers, provider-specific model client code, and full runtime execution
     engines so that design artifacts and implementation transport remain
     cleanly separated.

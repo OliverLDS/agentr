@@ -3,6 +3,9 @@ operating_workspace,inst/templates/operating/AGENTS.md,Set purpose and permissio
 workspace_initialization,tests/testthat/test-workspace-cli.R,Check the scope of initialization,Initialize an operating workspace,tested,Existing instructions are preserved on repeat initialization.
 adoption_trial,docs/adoption_trials/README.md,Choose a representative assignment,Trace entry points and report friction,observed,Two independent read-only application reports. Neither measured productivity or live runtime performance.
 workflow_spec,inst/extdata/editorial-review/workflow_spec.yaml,Inspect the three steps and human release gate,Load and validate the task,synthetic,Original MIT fixture for the offline vignette. Two directed edges.
+manual_baseline,inst/extdata/editorial-review/manual.yaml,Compare responsibilities,Match stable node IDs,synthetic,Two manual steps and one directed edge.
+review_history,inst/extdata/editorial-review/review_history.jsonl,Review repeat judgments,Link a pending rule to two of three traces,synthetic,Separate from the publication permission.
+analysis_export,inst/examples/editorial_analysis.R,Inspect paired previews and source decisions,Export tables and a pending proposal,tested,See docs/workflow_analysis.md for reproduction.
 memory_spec,tests/testthat/test-memory-spec.R,Choose what persists,Construct and validate a memory schema,tested,Separate package tests. The editorial example needs no memory schema.
 knowledge_spec,tests/testthat/test-knowledge-spec.R,Review proposed rules,Construct and inspect knowledge items,tested,Separate package tests. The editorial example needs no curated knowledge schema.
 review_page,vignettes/editorial-review.Rmd,Inspect the two HTML previews,Render the original and revised workflow,reproduced,The inspect and revision chunks generate temporary pages. Browser interaction is optional.

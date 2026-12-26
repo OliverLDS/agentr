@@ -1,0 +1,17 @@
+task: Review article structure choices before sharing aggregate results
+metadata:
+  source: synthetic manual baseline
+nodes:
+  - id: summarize
+    label: Manually tally completed articles and compare structure choices
+    human_required: true
+    owner: human
+    automation_status: manual
+  - id: release
+    label: Review the proposed public summary
+    human_required: true
+    owner: human
+    automation_status: manual
+edges:
+  - from: summarize
+    to: release

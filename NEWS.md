@@ -1,5 +1,15 @@
 # agentr news
 
+## agentr 0.2.9
+
+Released: 2026-12-26
+
+- Summarize top-level workflow designs with `summary()` or `workflow_summary()`
+  and compare their counts with `compare_workflows()`.
+- Convert recorded human judgments to rows with `as_decision_data_frame()`.
+- Reproduce paired HTML reviews, responsibility changes and a pending rule
+  linked to synthetic source decisions in the editorial vignette.
+
 ## agentr 0.2.8.8
 
 Released: 2026-12-26

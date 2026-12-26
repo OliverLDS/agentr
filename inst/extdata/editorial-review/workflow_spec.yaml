@@ -4,12 +4,15 @@ metadata:
 nodes:
   - id: capture
     label: Record the selected structure and local prediction
+    owner: script
     human_required: false
   - id: summarize
     label: Compare predictions for completed articles
+    owner: script
     human_required: false
   - id: release
     label: Review the proposed public summary
+    owner: human
     human_required: true
     rule_spec: Share aggregate counts only after human review.
 edges:

@@ -1,10 +1,9 @@
 # agentr
 
-`agentr` is an R package for specifying, reviewing, and scaffolding agentic AI
-systems. It standardizes task-local specs for workflows, memory, knowledge,
-interfaces, proposals, and review artifacts so a coding assistant can inspect a
-project, infer or revise specs, render review HTML, and implement code against
-approved designs.
+`agentr` helps people inspect and compare agentic workflows in R. Interactive
+diagrams show where human review is required. R data frames let an analyst
+compare designs and trace proposed rules back to recorded decisions.
+Coding assistants can read the same specifications to implement approved changes.
 
 A persistent agent can also operate directly from a human assignment in a
 fresh coding-assistant session. Open-ended assignments and repeatable tasks
@@ -32,12 +31,10 @@ existing task code and docs
 -> Git records the evolution
 ```
 
-Humans generally should not need to write the implementation code by hand. The
-R functions remain important because the shipped guidance asks coding assistants
-to consume package helpers, conform to standardized spec shapes, validate
-artifacts, and render review pages. Function examples are still documented so
-humans can inspect what the assistant is using and debug the workflow when
-needed.
+Use `summary(workflow)` to inspect a design, `compare_workflows(before, after)`
+to quantify changes, and `as_decision_data_frame(records)` to examine the
+reasons behind human decisions. The [offline analysis example](https://github.com/OliverLDS/agentr/blob/main/docs/workflow_analysis.md)
+shows how a design can gain a step while retaining just one human gate.
 
 Start with:
 
