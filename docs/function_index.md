@@ -73,6 +73,9 @@ deprecation schedule.
 | `workflow_edge()` | Create a workflow edge record |
 | `new_workflow_spec()` | Build a workflow specification object |
 | `workflow_summary()` | Count top-level design features; also available via `summary()` |
+| `workflow_responsibility()` | Inspect declared action owners and human gates separately |
+| `diff_workflows()` | Compare roles, labels and rules for stable node IDs |
+| `summarize_workflows()` | Bind design counts across tasks with optional domain labels |
 | `compare_workflows()` | Compare before and after counts without matching IDs |
 | `workflow_spec_from_json()` | Build a workflow specification from extracted JSON |
 | `workflow_spec_from_yaml()` | Build a workflow specification from YAML |
@@ -260,6 +263,8 @@ deprecation schedule.
 | `append_decision_trace()` | Append a decision trace to JSONL or RDS storage |
 | `read_decision_traces()` | Read stored decision traces |
 | `as_decision_data_frame()` | Tabulate decisions and rationales for analysis by workflow node |
+| `decision_summary()` | Count recorded judgments by agent and workflow node |
+| `rule_candidate_summary()` | Trace recurring candidate tags to their evidence |
 | `create_reflection_trace()` | Build a reflection trace record |
 | `append_reflection_trace()` | Append a reflection trace to JSONL or RDS storage |
 | `read_reflection_traces()` | Read stored reflection traces |

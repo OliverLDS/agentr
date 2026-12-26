@@ -7,21 +7,21 @@ editorial_analysis <- function(out) {
   counts <- agentr::compare_workflows(before, after)
 
   # In these paired designs, shared IDs denote the same responsibilities.
-  fields <- c("id", "human_required", "owner")
-  roles <- merge(before$nodes[fields], after$nodes[fields], by = "id",
-                 all = TRUE, suffixes = c("_before", "_after"))
+  designs <- agentr::summarize_workflows(list(manual = before, revised = after),
+                                         domains = rep("editorial", 2))
+  roles <- agentr::diff_workflows(before, after)
+  responsibilities <- agentr::workflow_responsibility(after)
   records <- agentr::read_decision_traces(file.path(case, "review_history.jsonl"))
   decisions <- agentr::as_decision_data_frame(records)
-  gates <- after$nodes$id[after$nodes$human_required %in% TRUE]
+  gates <- responsibilities$id[responsibilities$human_required %in% TRUE]
   stopifnot(!anyDuplicated(decisions$trace_id),
             all(decisions$workflow_node_id %in% gates))
 
   # A reviewer supplied the candidate tags. Frequency does not imply approval.
-  tagged <- vapply(decisions$candidate_knowledge_refs, function(ids) {
-    "completed_only" %in% ids
-  }, logical(1))
-  evidence <- decisions[decisions$reusable_rule_candidate %in% TRUE & tagged, ]
-  stopifnot(nrow(evidence) > 0L)
+  history <- agentr::decision_summary(decisions)
+  candidates <- agentr::rule_candidate_summary(decisions)
+  stopifnot(identical(candidates$candidate_id, "completed_only"))
+  evidence <- decisions[decisions$trace_id %in% candidates$source_trace_ids[[1]], ]
   proposal <- agentr::KnowledgeProposal$new(
     item = list(id = "completed_only", type = "rule",
                 raw_statement = evidence$rationale[1],
@@ -34,6 +34,10 @@ editorial_analysis <- function(out) {
   }
   utils::write.csv(counts, file.path(out, "counts.csv"), row.names = FALSE)
   utils::write.csv(roles, file.path(out, "roles.csv"), row.names = FALSE)
+  utils::write.csv(designs, file.path(out, "designs.csv"), row.names = FALSE)
+  utils::write.csv(history, file.path(out, "history.csv"), row.names = FALSE)
+  utils::write.csv(responsibilities, file.path(out, "responsibilities.csv"), row.names = FALSE)
+  saveRDS(candidates, file.path(out, "candidates.rds"))
   columns <- c("trace_id", "workflow_node_id", "human_decision", "rationale")
   utils::write.csv(decisions[columns], file.path(out, "decisions.csv"), row.names = FALSE)
   agentr::save_knowledge_proposal(proposal, file.path(out, "candidate.rds"))
@@ -43,5 +47,7 @@ editorial_analysis <- function(out) {
                                     title = "Revised review", graph_layout = "process")
   writeLines(c(paste("agentr", utils::packageVersion("agentr")),
                capture.output(utils::sessionInfo())), file.path(out, "session.txt"))
-  list(counts = counts, roles = roles, decisions = decisions, proposal = proposal)
+  list(counts = counts, roles = roles, decisions = decisions, proposal = proposal,
+       designs = designs, history = history, responsibilities = responsibilities,
+       candidates = candidates)
 }

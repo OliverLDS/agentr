@@ -93,6 +93,8 @@ stopifnot(sc$workflow$nodes$label[row] == workflow$nodes$label[row])
 approved <- sc$approve_workflow_proposal(revision$id)
 comparison <- compare_workflows(workflow, approved)
 stopifnot(all(comparison$change == 0))
+edits <- diff_workflows(workflow, approved)
+subset(edits, change == "modified", c(id, changed_fields, label_before, label_after))
 save_workflow_spec_yaml(approved, paths$workflow)
 workflow <- load_task_specs(task)$workflow
 stopifnot(workflow$nodes$label[row] == candidate$nodes$label[row])
@@ -191,7 +193,10 @@ source(system.file("examples", "editorial_analysis.R", package = "agentr",
 out <- tempfile("editorial-analysis-")
 analysis <- editorial_analysis(out)
 subset(analysis$counts, change != 0)
-analysis$roles
+analysis$designs[, c("workflow_id", "actions", "human_gates")]
+subset(analysis$roles, change != "unchanged",
+       c(id, change, owner_before, owner_after, owner_transferred))
+subset(analysis$responsibilities, human_required, c(id, owner, rule_spec))
 ```
 
 The revised design adds a capture step and assigns the tally to a script.
@@ -200,12 +205,16 @@ means that step did not exist. Matching by ID works here because the two
 designs intentionally share IDs. The counts alone cannot establish this.
 
 ```{r candidate}
+decision_summary(analysis$decisions)
+recurring <- rule_candidate_summary(analysis$decisions)
+recurring
 with(analysis$decisions, table(workflow_node_id, human_decision))
 proposal <- load_knowledge_proposal(file.path(out, "candidate.rds"))
 sources <- proposal$metadata$source_trace_ids
 subset(analysis$decisions, trace_id %in% sources, c(trace_id, rationale))
 proposal$item$normalized_statement
-stopifnot(proposal$status == "pending", identical(sources, c("h1", "h3")))
+stopifnot(proposal$status == "pending", identical(sources, c("h1", "h3")),
+          identical(sources, recurring$source_trace_ids[[1]]))
 ```
 
 Two reviews flagged unfinished articles. The example uses explicit reviewer

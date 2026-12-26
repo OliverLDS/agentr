@@ -1,5 +1,16 @@
 # agentr news
 
+## agentr 0.2.10
+
+Released: 2026-12-26
+
+- Inspect action owners separately from human gates with `workflow_responsibility()`.
+  Compare stable node IDs with `diff_workflows()`, or compare counts across
+  unrelated designs with `summarize_workflows()`.
+- Use `decision_summary()` and `rule_candidate_summary()` to locate repeated
+  judgments and inspect the records behind recurring candidate tags.
+- Extended the offline editorial example with role, history and evidence tables.
+
 ## agentr 0.2.9
 
 Released: 2026-12-26

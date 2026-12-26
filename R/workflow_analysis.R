@@ -68,3 +68,109 @@ compare_workflows <- function(before, after) {
   data.frame(metric = names(old), before = old, after = new,
              change = new - old, row.names = NULL)
 }
+
+.role_nodes <- function(x) {
+  nodes <- validate_workflow_spec(x, warn_missing_knowledge = FALSE)$nodes
+  nodes$owner[!nzchar(trimws(nodes$owner))] <- NA_character_
+  nodes[c("id", "node_kind", "label", "owner", "human_required", "automation_status",
+          "human_owned_reason", "target_automation_status", "trace_required", "rule_spec")]
+}
+
+#' Inspect who is responsible for workflow actions
+#'
+#' An owner describes who carries out a step. A human gate is a separate
+#' requirement, not proof of ownership. Missing owners remain unknown.
+#' This reads declared top-level roles, not observed runtime decisions.
+#'
+#' @param x A workflow specification.
+#' @return One row per action in design order, with ID, label, owner, gate,
+#'   automation, rationale, trace requirement and rule.
+#' @examples
+#' flow <- new_workflow_spec(workflow_node("check", "Check", owner = "script"))
+#' workflow_responsibility(flow)
+#' @export
+workflow_responsibility <- function(x) {
+  nodes <- .role_nodes(x)
+  result <- nodes[nodes$node_kind %in% "action", names(nodes) != "node_kind", drop = FALSE]
+  rownames(result) <- NULL
+  result
+}
+
+#' Compare workflow nodes by stable ID
+#'
+#' A renamed ID appears as removal and addition. Compares top-level kind,
+#' label, rule and responsibility fields, not edges, schemas or child designs.
+#' Inspect [compare_workflows()] for structural counts.
+#'
+#' @param before,after Workflow specifications with consistent node identifiers.
+#' @return One row per ID with change (added, removed, modified, unchanged),
+#'   comma-separated changed fields for matched nodes, paired field values,
+#'   and owner_transferred. Transfer is NA unless both sides are actions
+#'   with known owners. It describes declared roles, not observed execution.
+#' @examples
+#' old <- new_workflow_spec(workflow_node("check", "Check", owner = "human"))
+#' new <- old
+#' new$nodes$owner <- "script"
+#' diff_workflows(old, new)[c("id", "change", "owner_transferred")]
+#' @export
+diff_workflows <- function(before, after) {
+  a <- .role_nodes(before)
+  b <- .role_nodes(after)
+  fields <- setdiff(names(a), "id")
+  ids <- union(a$id, b$id)
+  left <- match(ids, a$id)
+  right <- match(ids, b$id)
+  old <- a[left, fields, drop = FALSE]
+  new <- b[right, fields, drop = FALSE]
+  matched <- !is.na(left) & !is.na(right)
+  changes <- vapply(seq_along(ids), function(i) {
+    if (!matched[i]) return(NA_character_)
+    same <- vapply(fields, function(f) identical(old[[f]][i], new[[f]][i]), logical(1))
+    paste(fields[!same], collapse = ",")
+  }, character(1))
+  status <- ifelse(is.na(left), "added", ifelse(is.na(right), "removed",
+                   ifelse(nzchar(changes), "modified", "unchanged")))
+  transfer <- old$owner != new$owner
+  transfer[!(old$node_kind %in% "action" & new$node_kind %in% "action")] <- NA
+  names(old) <- paste0(fields, "_before")
+  names(new) <- paste0(fields, "_after")
+  data.frame(id = ids, change = status, changed_fields = changes,
+             owner_transferred = transfer, old, new, row.names = NULL)
+}
+
+#' Summarize a collection of workflow designs
+#'
+#' @param workflows Nonempty list of workflow specifications. Names identify
+#'   designs; unnamed lists receive positional identifiers.
+#' @param domains Optional character vector of domain labels in input order,
+#'   one per design. No domain is inferred from task wording.
+#' @return A data frame in input order with workflow_id, task, domain and
+#'   the top-level counts from [workflow_summary()]. Node IDs need not match.
+#' @examples
+#' designs <- list(editorial = new_workflow_spec(), audit = new_workflow_spec())
+#' summarize_workflows(designs, c("publishing", "accounting"))
+#' @export
+summarize_workflows <- function(workflows, domains = NULL) {
+  if (!is.list(workflows) || !length(workflows) || inherits(workflows, "agentr_workflow_spec")) {
+    stop("Supply a nonempty list of workflow specifications.", call. = FALSE)
+  }
+  ids <- names(workflows)
+  if (is.null(ids)) ids <- paste0("workflow_", seq_along(workflows))
+  if (anyNA(ids) || any(!nzchar(trimws(ids))) || anyDuplicated(ids)) {
+    stop("Workflow names must be nonempty and unique.", call. = FALSE)
+  }
+  if (is.null(domains)) domains <- rep(NA_character_, length(ids))
+  if (!is.character(domains) || length(domains) != length(ids)) {
+    stop("Supply one domain label per workflow.", call. = FALSE)
+  }
+  counts <- lapply(seq_along(workflows), function(i) {
+    tryCatch(workflow_summary(workflows[[i]]), error = function(e) {
+      stop("Workflow ", ids[i], ": ", conditionMessage(e), call. = FALSE)
+    })
+  })
+  tasks <- vapply(workflows, function(x) {
+    if (is.null(x$task)) NA_character_ else x$task
+  }, character(1))
+  data.frame(workflow_id = ids, task = tasks, domain = domains,
+             do.call(rbind, counts), row.names = NULL)
+}

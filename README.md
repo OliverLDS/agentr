@@ -31,10 +31,9 @@ existing task code and docs
 -> Git records the evolution
 ```
 
-Use `summary(workflow)` to inspect a design, `compare_workflows(before, after)`
-to quantify changes, and `as_decision_data_frame(records)` to examine the
-reasons behind human decisions. The [offline analysis example](https://github.com/OliverLDS/agentr/blob/main/docs/workflow_analysis.md)
-shows how a design can gain a step while retaining just one human gate.
+The [offline analysis example](https://github.com/OliverLDS/agentr/blob/main/docs/workflow_analysis.md)
+uses `diff_workflows()` to identify which responsibility moved to a script
+and `rule_candidate_summary()` to retrieve the evidence for a proposed rule.
 
 Start with:
 
