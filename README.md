@@ -34,6 +34,9 @@ existing task code and docs
 The [offline analysis example](https://github.com/OliverLDS/agentr/blob/main/docs/workflow_analysis.md)
 uses `diff_workflows()` to identify which responsibility moved to a script
 and `rule_candidate_summary()` to retrieve the evidence for a proposed rule.
+The [companion analysis](https://github.com/OliverLDS/agentr/tree/main/examples/evidence)
+shows how to compare multiple designs. Its scripts live in the repository,
+not in the installed R package.
 
 Start with:
 

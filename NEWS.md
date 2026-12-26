@@ -1,5 +1,15 @@
 # agentr news
 
+## agentr 0.2.11
+
+Released: 2026-12-26
+
+- Added repository-only companion scripts for auditing workflow coverage
+  and comparing paired designs. The evidence guide distinguishes design
+  counts from observed workload and documents incomplete specifications.
+- Updated the installed editorial example's reproduction instructions.
+  The package API and runtime behavior are unchanged.
+
 ## agentr 0.2.10
 
 Released: 2026-12-26

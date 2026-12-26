@@ -1,7 +1,7 @@
 Package: agentr
 Type: Package
 Title: Specification and Review Scaffolding for AI Agent Workflows
-Version: 0.2.10
+Version: 0.2.11
 URL: https://github.com/OliverLDS/agentr
 BugReports: https://github.com/OliverLDS/agentr/issues
 Authors@R: 

@@ -6,7 +6,7 @@ with a table of responsibilities and a record of the editor's reasoning.
 
 ## Reproduce the example
 
-Use a clean [v0.2.10 checkout](https://github.com/OliverLDS/agentr/tree/v0.2.10)
+Use a clean [v0.2.11 checkout](https://github.com/OliverLDS/agentr/tree/v0.2.11)
 to reproduce the extended [example](../inst/examples/editorial_analysis.R).
 Record the Git revision and the checksum of the archive you build.
 Build with Imports, Suggests and Pandoc available. Use a fresh build directory
@@ -15,7 +15,7 @@ if retaining previous checks.
 ```sh
 git rev-parse HEAD
 R CMD build .
-archive="agentr_0.2.10.tar.gz"
+archive="agentr_0.2.11.tar.gz"
 shasum -a 256 "$archive"
 R CMD check --no-manual "$archive"
 ```
@@ -25,7 +25,7 @@ In a fresh R session from the build directory, use the checked installation:
 ```r
 .libPaths(c(normalizePath("agentr.Rcheck"), .libPaths()))
 library(agentr)
-stopifnot(as.character(packageVersion("agentr")) == "0.2.10")
+stopifnot(as.character(packageVersion("agentr")) == "0.2.11")
 source(system.file("examples", "editorial_analysis.R", package = "agentr",
                    mustWork = TRUE))
 out <- tempfile("editorial-results-")
@@ -131,5 +131,5 @@ The package owns the example, tests and expected outputs. The manuscript
 repository owns prose, interpretation and submission. For publication, pin
 the tested release and archive checksum, retain the session information and
 verify public availability of the functions actually used. The
-[0.2.8.6 handoff](paper_handoff_0.2.8.6.md) is historical, not verification
-of this analysis.
+[v0.2.10 handoff](paper_handoff_0.2.10.md) identifies the earlier archive
+delivered to the manuscript repository. Its checksum applies only to that build.

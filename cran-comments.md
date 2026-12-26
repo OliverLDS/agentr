@@ -1,32 +1,26 @@
-## Test environments
+## Update from agentr 0.2.8.4 to 0.2.11
 
-- Local macOS, R 4.2.3
-- GitHub Actions `R CMD check --no-manual --as-cran` passed on macOS release, Windows release,
-  Ubuntu release, and Ubuntu R-devel.
+This update adds workflow and decision analysis, an offline editorial
+vignette with synthetic data, and workspace and review improvements.
+The examples require no live model, credentials or application checkout.
 
-## R CMD check results
+## Checks for 0.2.11
 
-- `R CMD check --no-manual agentr_0.2.8.4.tar.gz`: not rerun separately
-- `R CMD check --no-manual --as-cran agentr_0.2.8.4.tar.gz`: not rerun separately
-- `R CMD check --as-cran agentr_0.2.8.4.tar.gz`: 0 errors, 0 warnings, 2 notes
-  in the local sandbox. The notes are from unavailable network-based CRAN/URL checks and inability
-  to verify current time.
+- Local macOS x86_64, R 4.2.3, 2026-12-26: R CMD check agentr_0.2.11.tar.gz
+  returned Status: OK, including examples, tests, vignette and PDF manual.
+  The CRAN repository index was unreachable during the dependency check.
+- Run --as-cran and verify release CI for this exact version before submission.
 
-## Checks still required before CRAN submission
+## Previous checks for 0.2.10 only
 
-- None known from local and GitHub Actions checks.
+- Local macOS x86_64, R 4.2.3, 2026-12-26, source archive agentr_0.2.10.tar.gz.
+- R CMD check: 0 errors, 0 warnings, 0 notes. Includes the PDF manual.
+- R CMD check --as-cran (headless): 0 errors, 0 warnings, 1 note:
+  checking for future file timestamps: "unable to verify current time".
+  The check could not verify the clock; it did not identify a future-dated file.
+- GitHub Actions R CMD check --no-manual --as-cran passed on macOS,
+  Windows and Ubuntu R-release and Ubuntu R-devel for the tagged commit:
+  https://github.com/OliverLDS/agentr/actions/runs/51886273890
 
-The local R 4.2.3 environment uses TinyTeX for PDF manual checks. Network-based incoming checks are
-sandbox-dependent.
-
-## Submission notes
-
-This is a resubmission fixing CRAN feedback from earlier 0.2.8.x submissions:
-
-- replaced README relative file links with absolute HTTPS links
-- replaced the MIT `LICENSE` text with the CRAN-required DCF stub for `MIT + file LICENSE`
-- simplified DESCRIPTION title/wording to avoid spell-check notes in incoming pretests
-- removed examples from internal `.safe_read_rds()` and `.safe_save_rds()` help pages
-- removed the redundant trailing "in R" from the package title
-- removed the default write path from `backup_agent()`
-- changed the README rendering example to write to `tempdir()`
+Two tests that inspect source-only documentation skip in the archive.
+Both passed separately in the checkout.
