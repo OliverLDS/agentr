@@ -73,6 +73,7 @@ deprecation schedule.
 | `workflow_edge()` | Create a workflow edge record |
 | `new_workflow_spec()` | Build a workflow specification object |
 | `workflow_summary()` | Count top-level design features; also available via `summary()` |
+| `workflow_evolution()` | Compare dated snapshots or approved workflow versions |
 | `workflow_complexity()` | Measure process connectivity, branching, and cycles with optional igraph |
 | `workflow_centrality()` | Inspect directed node degrees and shortest-path betweenness |
 | `workflow_paths()` | Trace one shortest directed route between two nodes |
@@ -268,6 +269,9 @@ deprecation schedule.
 | `read_decision_traces()` | Read stored decision traces |
 | `as_decision_data_frame()` | Tabulate decisions and rationales for analysis by workflow node |
 | `decision_summary()` | Count recorded judgments by agent and workflow node |
+| `decision_timeline()` | Order decisions and assign UTC calendar periods |
+| `intervention_trend()` | Compare consecutive observed decision counts by agent and node |
+| `rule_evolution()` | Inspect rule proposal events and linked source IDs |
 | `rule_candidate_summary()` | Trace recurring candidate tags to their evidence |
 | `create_reflection_trace()` | Build a reflection trace record |
 | `append_reflection_trace()` | Append a reflection trace to JSONL or RDS storage |

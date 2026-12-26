@@ -223,6 +223,34 @@ ask the reviewer about exceptions before considering approval. Neither
 repetition nor a candidate flag establishes correctness or consent for
 training. Do not share private decision logs without permission.
 
+## What changed over time?
+
+The history records one decision on each of three consecutive UTC days.
+The first and third records flag candidate knowledge. A constant decision
+count does not tell us how many articles or workflow runs required review.
+
+```{r timeline}
+timeline <- decision_timeline(analysis$decisions, "day")
+timeline[, c("period", "trace_id", "human_decision")]
+daily <- intervention_trend(timeline, "day")
+daily[, c("period", "decisions", "rule_candidates", "change")]
+stopifnot(identical(daily$change, c(NA_integer_, 0L, 0L)))
+rule_evolution(proposal)[, c("rule_id", "event", "current_status")]
+```
+
+The pending proposal was created by this replay, not on the dates of the
+source decisions. The dates below are illustrative snapshot dates, not
+historical deployment dates. The design loses one human gate; there is no
+matching before-and-after record of time spent by the editor.
+
+```{r versions}
+manual <- load_workflow_spec_yaml(file.path(case_dir, "manual.yaml"))
+versions <- workflow_evolution(list(manual = manual, revised = workflow),
+                               as.Date(c("2026-01-01", "2026-02-01")))
+versions[, c("version", "timestamp", "actions", "human_gates", "gate_change")]
+stopifnot(versions$gate_change[2] == -1)
+```
+
 ## What if an editor requests a revision?
 
 This optional analysis uses igraph. Add a hypothetical return edge **to a

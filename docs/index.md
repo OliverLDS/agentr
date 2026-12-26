@@ -15,6 +15,7 @@ A single workspace can support open-ended assignments and repeatable tasks.
 - [Architecture](agent_architecture.md)
 - [Workflow Spec](workflow_spec.md)
 - [Analyze workflows and reproduce the editorial evidence](workflow_analysis.md)
+- [Analyze decisions, rules and workflow versions over time](longitudinal_analysis.md)
 - [Application coverage and 46 paired designs](../examples/evidence/README.md)
 - [v0.2.10 replication and manuscript handoff](paper_handoff_0.2.10.md)
 - [MemorySpec](memory_spec.md)

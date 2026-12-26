@@ -39,6 +39,9 @@ shows how to compare multiple designs. Its scripts live in the repository,
 not in the installed R package.
 With optional `igraph`, [analyze workflow structure](https://github.com/OliverLDS/agentr/blob/main/docs/workflow_spec.md#graph-analysis)
 to find splits, joins, cycles and shortest directed routes.
+The [longitudinal example](https://github.com/OliverLDS/agentr/blob/main/docs/longitudinal_analysis.md)
+shows how to track recorded decisions and approved designs over time
+without treating gaps in the log as zero interventions.
 
 Start with:
 

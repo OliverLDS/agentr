@@ -67,6 +67,9 @@ create_decision_trace <- function(
 
 #' Append a decision trace
 #'
+#' Native date-times are written to JSONL as explicit UTC timestamps.
+#' RDS preserves native values. Existing text timestamps are not rewritten.
+#'
 #' @param trace Trace list.
 #' @param path JSONL or RDS path.
 #'
@@ -82,6 +85,9 @@ create_decision_trace <- function(
 #' @export
 append_decision_trace <- function(trace, path) {
   if (grepl("\\.jsonl$", path, ignore.case = TRUE)) {
+    if (inherits(trace$timestamp, "POSIXt")) {
+      trace$timestamp <- format(trace$timestamp, "%Y-%m-%dT%H:%M:%OS6Z", tz = "UTC")
+    }
     return(.jsonl_append(trace, path))
   }
   traces <- if (file.exists(path)) .safe_read_rds(path) else list()

@@ -1,13 +1,14 @@
-## Update from agentr 0.2.8.4 to 0.2.12
+## Update from agentr 0.2.8.4 to 0.2.13
 
 This update adds workflow and decision analysis, an offline editorial
 vignette with synthetic data, and workspace and review improvements.
-Graph analysis uses the optional igraph package.
+Graph analysis uses the optional igraph package. Longitudinal helpers
+summarize recorded decisions and proposal histories without running tasks.
 The examples require no live model, credentials or application checkout.
 
-## Checks for 0.2.12
+## Checks for 0.2.13
 
-- Local macOS x86_64, R 4.2.3, 2026-12-26: R CMD check agentr_0.2.12.tar.gz
+- Local macOS x86_64, R 4.2.3, 2026-12-26: R CMD check agentr_0.2.13.tar.gz
   returned Status: OK, including examples, tests, vignette and PDF manual.
   The CRAN repository index was unreachable during the dependency check.
 - Run --as-cran and verify release CI for this exact version before submission.

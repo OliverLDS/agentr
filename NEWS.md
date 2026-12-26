@@ -1,5 +1,16 @@
 # agentr news
 
+## agentr 0.2.13
+
+Released: 2026-12-26
+
+- Added `decision_timeline()` and `intervention_trend()` for UTC calendar
+  summaries that distinguish missing periods from observed counts.
+- Added `rule_evolution()` for proposal events and `workflow_evolution()`
+  for dated workflow snapshots or approved proposals.
+- New decision JSONL entries serialize native date-times with an explicit
+  UTC suffix. Existing files and RDS storage are unchanged.
+
 ## agentr 0.2.12
 
 Released: 2026-12-26

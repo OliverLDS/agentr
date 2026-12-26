@@ -15,7 +15,8 @@ append_decision_trace(trace, path)
 Invisibly returns \code{TRUE}.
 }
 \description{
-Append a decision trace
+Native date-times are written to JSONL as explicit UTC timestamps.
+RDS preserves native values. Existing text timestamps are not rewritten.
 }
 \examples{
 trace <- create_decision_trace(
