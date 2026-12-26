@@ -19,7 +19,7 @@ A single workspace can support open-ended assignments and repeatable tasks.
 - [Analyze decisions, rules and workflow versions over time](longitudinal_analysis.md)
 - [Measure interventions and workload from external run records](execution_analysis.md)
 - [Application coverage and 46 paired designs](../examples/evidence/README.md)
-- [v0.2.10 replication and manuscript handoff](paper_handoff_0.2.10.md)
+- [v0.2.16 replication and manuscript handoff](paper_handoff_0.2.16.md)
 - [MemorySpec](memory_spec.md)
 - [KnowledgeSpec Lifecycle](knowledge_spec_lifecycle.md)
 - [Graph Representations](graph_representations.md)

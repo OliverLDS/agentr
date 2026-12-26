@@ -24,6 +24,13 @@ Removing February 2 makes the February 3 change unknown, not zero.
 node. They are not rates: without run counts or measured durations they
 cannot demonstrate workload reductions. Candidate flags are not approvals.
 
+A recovery prompt may record a choice without asking why. From 0.2.16,
+leave the rationale absent or null; the decision still
+counts, and its rationale is NA in R. Do not infer a reason from the outcome.
+Join decisions to runs by workflow ID, version and run ID from context,
+counting each run once. Interpret intervention rates only for the observed
+prompt, not for all human work. Unknown person-minutes are not zero.
+
 Day, Monday-based week, month (default) and year boundaries use UTC.
 Text timestamps need seconds; fractions and offsets such as Z, +0800
 and +08:00 are supported. Zone-free text is interpreted as UTC.

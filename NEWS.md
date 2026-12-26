@@ -1,5 +1,14 @@
 # agentr news
 
+## agentr 0.2.16
+
+Released: 2026-12-26
+
+- Decision traces can omit rationale. Tabulation preserves decisions with
+  missing, null or blank reasons and reports the reason as NA.
+- Added repository-only replication scripts and a restricted operational
+  log adapter. No private records are included.
+
 ## agentr 0.2.15
 
 Released: 2026-12-26

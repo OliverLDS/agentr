@@ -10,7 +10,7 @@ create_decision_trace(
   workflow_node_id,
   context = list(),
   human_decision,
-  rationale,
+  rationale = NA_character_,
   outcome = NULL,
   reflection = NULL,
   candidate_knowledge_refs = character(),
@@ -28,7 +28,7 @@ create_decision_trace(
 
 \item{human_decision}{Human decision text.}
 
-\item{rationale}{Decision rationale.}
+\item{rationale}{Optional reason for the decision. Omit when not collected.}
 
 \item{outcome}{Optional outcome text.}
 

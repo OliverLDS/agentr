@@ -12,6 +12,7 @@
 *.tar.gz
 
 # Cache
+/examples/evidence/local/
 .Rcheck/
 *.Rcheck/
 .r-local-lib/

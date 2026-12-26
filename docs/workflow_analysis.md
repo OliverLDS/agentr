@@ -6,7 +6,7 @@ with a table of responsibilities and a record of the editor's reasoning.
 
 ## Reproduce the example
 
-Use a clean [v0.2.15 checkout](https://github.com/OliverLDS/agentr/tree/v0.2.15)
+Use a clean [v0.2.16 checkout](https://github.com/OliverLDS/agentr/tree/v0.2.16)
 to reproduce the extended [example](../inst/examples/editorial_analysis.R).
 Record the Git revision and the checksum of the archive you build.
 Build with Imports, Suggests and Pandoc available. Use a fresh build directory
@@ -15,7 +15,7 @@ if retaining previous checks.
 ```sh
 git rev-parse HEAD
 R CMD build .
-archive="agentr_0.2.15.tar.gz"
+archive="agentr_0.2.16.tar.gz"
 shasum -a 256 "$archive"
 R CMD check --no-manual "$archive"
 ```
@@ -25,7 +25,7 @@ In a fresh R session from the build directory, use the checked installation:
 ```r
 .libPaths(c(normalizePath("agentr.Rcheck"), .libPaths()))
 library(agentr)
-stopifnot(as.character(packageVersion("agentr")) == "0.2.15")
+stopifnot(as.character(packageVersion("agentr")) == "0.2.16")
 source(system.file("examples", "editorial_analysis.R", package = "agentr",
                    mustWork = TRUE))
 out <- tempfile("editorial-results-")

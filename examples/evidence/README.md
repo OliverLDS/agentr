@@ -77,7 +77,7 @@ variables pointing to the three workspace roots and the case input root:
 
 ```r
 library(agentr)
-stopifnot(as.character(packageVersion("agentr")) %in% c("0.2.10", "0.2.11", "0.2.12", "0.2.13", "0.2.14", "0.2.15"))
+stopifnot(as.character(packageVersion("agentr")) %in% c("0.2.10", "0.2.11", "0.2.12", "0.2.13", "0.2.14", "0.2.15", "0.2.16"))
 source("audit_workspaces.R")
 source("extract_pairs.R")
 roots <- c(Xiaowei = Sys.getenv("XIAOWEI_ROOT"), Zelina = Sys.getenv("ZELINA_ROOT"),
@@ -93,3 +93,9 @@ The owner cleared the named summaries and derived counts for this release.
 This does not grant permission to redistribute the private sources.
 The synthetic installed
 editorial example is separate and does not depend on these sources.
+
+## Private operational follow-up (v0.2.16)
+
+The [handoff](../../docs/paper_handoff_0.2.16.md) describes a separate
+observational sample. It is not part of the cleared application design
+counts. Do not publish its rows or results without separate clearance.

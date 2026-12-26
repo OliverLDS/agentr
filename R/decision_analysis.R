@@ -5,6 +5,7 @@
 #' @return One row per record in input order. Context and candidate knowledge
 #'   references are list columns. Text timestamps are retained as recorded;
 #'   native date-times are formatted in UTC. Missing optional text is NA.
+#'   An omitted, null or blank rationale becomes NA without dropping the decision.
 #'   A reusable rule candidate is not an approved rule or a training label.
 #' @examples
 #' trace <- create_decision_trace("one", "editor", "check",
@@ -25,6 +26,10 @@ as_decision_data_frame <- function(traces) {
       if (!is.list(record)) stop("Invalid decision record.", call. = FALSE)
       value <- record[[field]]
       if (is.null(value) && !required) return(NA_character_)
+      if (field == "rationale" && length(value) == 1L &&
+          (identical(value, NA) || (is.character(value) && !nzchar(trimws(value))))) {
+        return(NA_character_)
+      }
       if (inherits(value, "POSIXt")) {
         value <- format(value, "%Y-%m-%dT%H:%M:%OS6Z", tz = "UTC")
       }
@@ -41,7 +46,7 @@ as_decision_data_frame <- function(traces) {
     agent_id = column("agent_id", TRUE),
     workflow_node_id = column("workflow_node_id", TRUE),
     human_decision = column("human_decision", TRUE),
-    rationale = column("rationale", TRUE),
+    rationale = column("rationale"),
     outcome = column("outcome"),
     reflection = column("reflection"),
     reusable_rule_candidate = vapply(traces, function(record) {

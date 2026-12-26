@@ -24,7 +24,7 @@
 #' @param workflow_node_id Workflow node identifier.
 #' @param context Optional context list.
 #' @param human_decision Human decision text.
-#' @param rationale Decision rationale.
+#' @param rationale Optional reason for the decision. Omit when not collected.
 #' @param outcome Optional outcome text.
 #' @param reflection Optional reflection text.
 #' @param candidate_knowledge_refs Optional candidate knowledge ids.
@@ -44,7 +44,7 @@ create_decision_trace <- function(
   workflow_node_id,
   context = list(),
   human_decision,
-  rationale,
+  rationale = NA_character_,
   outcome = NULL,
   reflection = NULL,
   candidate_knowledge_refs = character(),

@@ -14,6 +14,7 @@ record from \code{\link[=create_decision_trace]{create_decision_trace()}}.}
 One row per record in input order. Context and candidate knowledge
 references are list columns. Text timestamps are retained as recorded;
 native date-times are formatted in UTC. Missing optional text is NA.
+An omitted, null or blank rationale becomes NA without dropping the decision.
 A reusable rule candidate is not an approved rule or a training label.
 }
 \description{
