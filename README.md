@@ -37,6 +37,8 @@ and `rule_candidate_summary()` to retrieve the evidence for a proposed rule.
 The [companion analysis](https://github.com/OliverLDS/agentr/tree/main/examples/evidence)
 shows how to compare multiple designs. Its scripts live in the repository,
 not in the installed R package.
+With optional `igraph`, [analyze workflow structure](https://github.com/OliverLDS/agentr/blob/main/docs/workflow_spec.md#graph-analysis)
+to find splits, joins, cycles and shortest directed routes.
 
 Start with:
 

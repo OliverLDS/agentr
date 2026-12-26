@@ -1,5 +1,15 @@
 # agentr news
 
+## agentr 0.2.12
+
+Released: 2026-12-26
+
+- Added `workflow_complexity()`, `workflow_centrality()`, `workflow_paths()`
+  and `compare_workflow_complexity()` using optional igraph. Process graphs
+  include actions and status nodes; resource nodes are opt-in.
+- Added an offline editorial example distinguishing review loops and
+  structural centrality from observed delays.
+
 ## agentr 0.2.11
 
 Released: 2026-12-26

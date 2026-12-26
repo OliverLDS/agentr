@@ -4,6 +4,66 @@
 depend on one another, where review gates exist, and which details still need
 human judgment or external implementation.
 
+## Graph Analysis
+
+With optional `igraph`, use these functions on a top-level workflow or
+Scaffolder. The analysis does not change the design or the HTML renderer.
+
+```r
+library(agentr)
+flow <- load_workflow_spec_yaml(system.file("extdata", "editorial-review",
+  "workflow_spec.yaml", package = "agentr", mustWork = TRUE))
+workflow_complexity(flow)
+workflow_centrality(flow)
+workflow_paths(flow, "capture", "release")$path[[1]]
+revision <- flow
+revision$edges <- rbind(flow$edges, workflow_edge("release", "summarize", "retry"))
+subset(compare_workflow_complexity(flow, revision), change != 0)
+```
+
+The original three actions form a chain. The new return edge makes
+summarize and release mutually reachable. It does not prove any retry
+actually occurred. Use observed traces for questions about frequency.
+
+- The default `scope = "process"` keeps actions and status markers.
+  `scope = "all"` also includes resources. Excluded nodes are not bypassed;
+  children are not expanded. All retained edges follow the recorded direction.
+- Parallel edges count once per ordered pair. Self-retries count once per
+  node and contribute to cyclic components, not degree or density.
+  A split has multiple successors even without branch annotations. In contrast,
+  `workflow_summary()` counts raw edges and explicitly marked branch points.
+- A diamond can have positive cycle rank but no directed cycle. Use
+  `cyclic_components` for groups permitting a return, not a count of routes.
+- Betweenness splits credit across tied shortest paths. The route helper
+  returns one example, preferring earlier nodes in design order. Neither
+  helper evaluates guards or predicts elapsed time.
+
+### Same counts, different routing
+
+Both designs below have four nodes and four edges. One splits and rejoins;
+the other can send a draft back for another pass. Counts of actions and
+edges alone cannot distinguish them.
+
+```r
+steps <- rbind(workflow_node("start", "Receive", human_required = FALSE),
+               workflow_node("draft", "Draft", human_required = FALSE),
+               workflow_node("check", "Check"),
+               workflow_node("finish", "Finish", human_required = FALSE))
+parallel_checks <- new_workflow_spec(steps, rbind(
+  workflow_edge("start", "draft"), workflow_edge("start", "check"),
+  workflow_edge("draft", "finish"), workflow_edge("check", "finish")))
+rework <- new_workflow_spec(steps, rbind(
+  workflow_edge("start", "draft"), workflow_edge("draft", "check"),
+  workflow_edge("check", "draft", "retry"), workflow_edge("check", "finish")))
+compare_workflow_complexity(parallel_checks, rework)
+workflow_paths(parallel_checks, "start", "finish")$hops  # 2
+workflow_paths(rework, "start", "finish")$hops           # 3
+```
+
+Both have cycle rank one. Only the rework design has a directed cycle.
+The shortest path is not a schedule: a join could require both upstream
+steps even though a route passes through just one.
+
 ## Nodes
 
 Create nodes with `workflow_node()`. Important fields include:

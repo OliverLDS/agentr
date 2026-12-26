@@ -73,6 +73,10 @@ deprecation schedule.
 | `workflow_edge()` | Create a workflow edge record |
 | `new_workflow_spec()` | Build a workflow specification object |
 | `workflow_summary()` | Count top-level design features; also available via `summary()` |
+| `workflow_complexity()` | Measure process connectivity, branching, and cycles with optional igraph |
+| `workflow_centrality()` | Inspect directed node degrees and shortest-path betweenness |
+| `workflow_paths()` | Trace one shortest directed route between two nodes |
+| `compare_workflow_complexity()` | Compare graph metrics between designs |
 | `workflow_responsibility()` | Inspect declared action owners and human gates separately |
 | `diff_workflows()` | Compare roles, labels and rules for stable node IDs |
 | `summarize_workflows()` | Bind design counts across tasks with optional domain labels |

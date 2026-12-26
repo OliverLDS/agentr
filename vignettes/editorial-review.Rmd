@@ -223,6 +223,31 @@ ask the reviewer about exceptions before considering approval. Neither
 repetition nor a candidate flag establishes correctness or consent for
 training. Do not share private decision logs without permission.
 
+## What if an editor requests a revision?
+
+This optional analysis uses igraph. Add a hypothetical return edge **to a
+copy**, not to the approved workflow. A path follows recorded directions,
+without evaluating the conditions under which the editor requests a retry.
+
+```{r topology}
+if (requireNamespace("igraph", quietly = TRUE)) {
+  retry <- workflow
+  retry$edges <- rbind(workflow$edges, workflow_edge("release", "summarize", "retry"))
+  changes <- compare_workflow_complexity(workflow, retry)
+  print(subset(changes, change != 0))
+  print(workflow_centrality(workflow))
+  route <- workflow_paths(retry, "capture", "release")
+  print(route$path[[1]])
+  stopifnot(workflow_complexity(workflow)$cyclic_components == 0,
+            workflow_complexity(retry)$cyclic_components == 1,
+            route$hops == 2)
+}
+```
+
+The return edge creates a cycle without changing the shortest route from
+capture to release. Summarize lies between the other two nodes on that
+route. Its structural position is not evidence that it delays publication.
+
 ## Relationship to the public exhibition
 
 This miniature uses original synthetic fixtures distributed with agentr

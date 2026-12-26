@@ -6,7 +6,7 @@ with a table of responsibilities and a record of the editor's reasoning.
 
 ## Reproduce the example
 
-Use a clean [v0.2.11 checkout](https://github.com/OliverLDS/agentr/tree/v0.2.11)
+Use a clean [v0.2.12 checkout](https://github.com/OliverLDS/agentr/tree/v0.2.12)
 to reproduce the extended [example](../inst/examples/editorial_analysis.R).
 Record the Git revision and the checksum of the archive you build.
 Build with Imports, Suggests and Pandoc available. Use a fresh build directory
@@ -15,7 +15,7 @@ if retaining previous checks.
 ```sh
 git rev-parse HEAD
 R CMD build .
-archive="agentr_0.2.11.tar.gz"
+archive="agentr_0.2.12.tar.gz"
 shasum -a 256 "$archive"
 R CMD check --no-manual "$archive"
 ```
@@ -25,7 +25,7 @@ In a fresh R session from the build directory, use the checked installation:
 ```r
 .libPaths(c(normalizePath("agentr.Rcheck"), .libPaths()))
 library(agentr)
-stopifnot(as.character(packageVersion("agentr")) == "0.2.11")
+stopifnot(as.character(packageVersion("agentr")) == "0.2.12")
 source(system.file("examples", "editorial_analysis.R", package = "agentr",
                    mustWork = TRUE))
 out <- tempfile("editorial-results-")
@@ -41,6 +41,9 @@ For persistent exports, replace `tempfile()` with a **new** directory path
 under an existing parent. The example refuses to reuse an existing directory.
 The [vignette](../vignettes/editorial-review.Rmd) also runs offline:
 `vignette("editorial-review", package = "agentr")`.
+Its optional [graph analysis](workflow_spec.md#graph-analysis) uses `igraph`
+to compare the original workflow with a hypothetical retry loop. It does
+not change the HTML renderer or the exported review files.
 
 ## Five questions using ordinary R tables
 
